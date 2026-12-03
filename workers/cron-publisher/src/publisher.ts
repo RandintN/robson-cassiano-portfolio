@@ -14,14 +14,25 @@ export interface PublishedIndex {
 export interface AutomatedPublishingOptions {
   healthCheckAttempts?: number;
   healthCheckDelayMs?: number;
+  dryRun?: boolean;
 }
 
 export interface AutomatedPublishingResult {
   success: boolean;
   message: string;
+  dryRun?: boolean;
   slug?: string;
   commitSha?: string;
   selectedType?: string;
+  videoId?: string;
+  videoTitle?: string;
+  transcriptLength?: number;
+  githubAuthOk?: boolean;
+  githubCanPush?: boolean;
+  githubAuthDetail?: string;
+  previewTitle?: string;
+  previewSummary?: string;
+  markdownLength?: number;
   broadcastSentCount?: number;
   broadcastSkipped?: boolean;
 }
@@ -613,6 +624,40 @@ async function commitArticleToGitHub(env: Env, slug: string, markdown: string, v
   return commitData.commit?.sha || 'commit-concluido';
 }
 
+async function verifyGitHubTokenPermission(env: Env): Promise<{
+  ok: boolean;
+  canPush: boolean;
+  detail: string;
+}> {
+  if (!env.GITHUB_TOKEN) {
+    return { ok: false, canPush: false, detail: 'GITHUB_TOKEN não configurado.' };
+  }
+  const owner = env.GITHUB_REPO_OWNER || 'RandintN';
+  const repo = env.GITHUB_REPO_NAME || 'robson-cassiano-portfolio';
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+      headers: {
+        'User-Agent': 'Cloudflare-Worker-Cron-Publisher',
+        Authorization: `token ${env.GITHUB_TOKEN}`,
+        Accept: 'application/vnd.github.v3+json',
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (!res.ok) {
+      const errText = (await res.text()).slice(0, 200);
+      return { ok: false, canPush: false, detail: `HTTP ${res.status}: ${errText}` };
+    }
+
+    const repoData = await res.json<{ permissions?: { push?: boolean } }>();
+    const canPush = Boolean(repoData.permissions?.push);
+    return { ok: true, canPush, detail: `HTTP ${res.status} (push=${canPush})` };
+  } catch (err: any) {
+    return { ok: false, canPush: false, detail: `Fetch error: ${err?.message || err}` };
+  }
+}
+
 export async function dispatchArticleBroadcast(env: Env, payload: BroadcastRequest): Promise<number> {
   let totalSent = 0;
   let afterId: number | undefined;
@@ -636,11 +681,25 @@ export async function processAutomatedPublishing(
   mode: PublishMode = 'AUTO',
   options?: AutomatedPublishingOptions
 ): Promise<AutomatedPublishingResult> {
+  const dryRun = Boolean(options?.dryRun);
+  const githubCheck = dryRun ? await verifyGitHubTokenPermission(env) : null;
+
   const accessToken = await getGoogleAccessToken(env);
   const videos = await fetchChannelVideos(accessToken, mode);
 
   if (videos.length === 0) {
-    return { success: false, message: 'Nenhum vídeo encontrado no canal.' };
+    return {
+      success: false,
+      message: 'Nenhum vídeo encontrado no canal.',
+      ...(dryRun
+        ? {
+            dryRun: true,
+            githubAuthOk: githubCheck?.ok,
+            githubCanPush: githubCheck?.canPush,
+            githubAuthDetail: githubCheck?.detail,
+          }
+        : {}),
+    };
   }
 
   const publishedIndex = await fetchPublishedIndex(env);
@@ -669,6 +728,16 @@ export async function processAutomatedPublishing(
     return {
       success: true,
       message: `Nenhum conteúdo pendente encontrado para o modo [${mode}]. Todos os itens recentes já possuem artigos.`,
+      ...(dryRun
+        ? {
+            dryRun: true,
+            githubAuthOk: githubCheck?.ok,
+            githubCanPush: githubCheck?.canPush,
+            githubAuthDetail: githubCheck?.detail,
+            broadcastSentCount: 0,
+            broadcastSkipped: true,
+          }
+        : {}),
     };
   }
 
@@ -677,11 +746,45 @@ export async function processAutomatedPublishing(
     return {
       success: false,
       message: `Legenda não encontrada ou insuficiente para o vídeo [${selectedVideo.id}] ${selectedVideo.title}`,
+      ...(dryRun
+        ? {
+            dryRun: true,
+            videoId: selectedVideo.id,
+            videoTitle: selectedVideo.title,
+            selectedType: selectedVideo.typeLabel,
+            transcriptLength: transcript?.length || 0,
+            githubAuthOk: githubCheck?.ok,
+            githubCanPush: githubCheck?.canPush,
+            githubAuthDetail: githubCheck?.detail,
+          }
+        : {}),
     };
   }
 
   const siteOrigin = (env.SITE_ORIGIN || DEFAULT_SITE_ORIGIN).replace(/\/+$/, '');
   const essay = await generateEssayWithAI(env, selectedVideo, transcript, publishedIndex.slugs, siteOrigin);
+
+  if (dryRun) {
+    return {
+      success: true,
+      dryRun: true,
+      message: `Dry run concluído para '${essay.title}' (${selectedVideo.id}) sem commit no GitHub, sem gravação no D1 e sem envio de e-mail.`,
+      slug: essay.slug,
+      selectedType: selectedVideo.typeLabel,
+      videoId: selectedVideo.id,
+      videoTitle: selectedVideo.title,
+      transcriptLength: transcript.length,
+      githubAuthOk: githubCheck?.ok,
+      githubCanPush: githubCheck?.canPush,
+      githubAuthDetail: githubCheck?.detail,
+      previewTitle: essay.title,
+      previewSummary: essay.summary,
+      markdownLength: essay.markdown.length,
+      broadcastSentCount: 0,
+      broadcastSkipped: true,
+    };
+  }
+
   const commitSha = await commitArticleToGitHub(env, essay.slug, essay.markdown, selectedVideo.title);
 
   if (env.DB) {

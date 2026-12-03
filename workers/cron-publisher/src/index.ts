@@ -34,7 +34,7 @@ export default {
       ctx.waitUntil(
         processSequenceDispatch(env)
           .then(res => console.log('[Cron Sequence Dispatch Result]:', JSON.stringify(res)))
-          .catch(err => console.error('[Cron Sequence Dispatch Error]:', err))
+          .catch(err => console.error('[Cron Sequence Dispatch Error]:', err?.message || String(err), err?.stack || ''))
       );
       if (!isDailySequenceCron && !isPublishCron) {
         console.warn('[Cron Warning]: Gatilho cron não reconhecido, executada a sequência diária:', event.cron);
@@ -53,7 +53,7 @@ export default {
       ctx.waitUntil(
         processAutomatedPublishing(env, mode)
           .then(res => console.log(`[Cron Auto-Publish ${mode} Result]:`, JSON.stringify(res)))
-          .catch(err => console.error(`[Cron Auto-Publish ${mode} Error]:`, err))
+          .catch(err => console.error(`[Cron Auto-Publish ${mode} Error]:`, err?.message || String(err), err?.stack || ''))
       );
     }
   },
@@ -236,15 +236,17 @@ export default {
       }
     }
 
-    // Disparo manual da publicação de artigos (?mode=latest-live ou ?mode=random-archive)
+    // Disparo manual da publicação de artigos (?mode=latest-live ou ?mode=random-archive, opcional ?dryRun=true)
     if (path === '/publish' || path === '/api/publish') {
       const modeParam = url.searchParams.get('mode');
       let mode: PublishMode = 'AUTO';
       if (modeParam === 'latest-live') mode = 'LATEST_LIVE';
       if (modeParam === 'random-archive') mode = 'RANDOM_ARCHIVE';
+      const dryRunParam = url.searchParams.get('dryRun') ?? url.searchParams.get('dry-run');
+      const dryRun = dryRunParam === 'true' || dryRunParam === '1';
 
       try {
-        const result = await processAutomatedPublishing(env, mode);
+        const result = await processAutomatedPublishing(env, mode, { dryRun });
         return new Response(JSON.stringify(result, null, 2), {
           status: result.success ? 200 : 400,
           headers: {
@@ -253,8 +255,9 @@ export default {
           },
         });
       } catch (err: any) {
-        console.error('[Automated Publishing Error]:', err);
-        return new Response(JSON.stringify({ error: 'Erro na esteira de publicação automatizada.' }), {
+        const detail = err?.message || String(err);
+        console.error('[Automated Publishing Error]:', detail, err?.stack || '');
+        return new Response(JSON.stringify({ error: 'Erro na esteira de publicação automatizada.', detail }), {
           status: 500,
           headers: {
             'Content-Type': 'application/json',

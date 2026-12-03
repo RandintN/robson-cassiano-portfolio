@@ -253,6 +253,9 @@ describe('processAutomatedPublishing', () => {
           { status: 200 }
         );
       }
+      if (url.endsWith('/repos/RandintN/robson-cassiano-portfolio')) {
+        return new Response(JSON.stringify({ permissions: { push: true } }), { status: 200 });
+      }
       if (url.includes('/contents/content/articles') && (!init?.method || init.method === 'GET')) {
         const files = options.githubFiles ?? [
           {
@@ -370,6 +373,68 @@ describe('processAutomatedPublishing', () => {
     expect(state.sentEmails).toHaveLength(205);
     expect(state.newslettersSent).toHaveLength(2);
     expect(state.newslettersSent.map(n => n.count)).toEqual([200, 5]);
+  });
+
+  it('executa RANDOM_ARCHIVE em dryRun validando GitHub e Gemini sem commit, D1 ou broadcast', async () => {
+    const committedBodies: Array<{ path: string; markdown: string }> = [];
+    const state: MockDbState = {
+      publishedVideos: [{ video_id: 'vidD13', slug: 'live-no-d1', title: 'Live no D1' }],
+      subscribers: [{ id: 1, email: 'inscrito@exemplo.com', name: 'Ana' }],
+      sentEmails: [],
+      newslettersSent: [],
+    };
+
+    setupMockFetch({ healthStatus: 200, committedBodies });
+
+    const result = await processAutomatedPublishing(createMockEnv(state), 'RANDOM_ARCHIVE', {
+      dryRun: true,
+    });
+
+    expect(result.success).toBe(true);
+    expect(result.dryRun).toBe(true);
+    expect(result.githubAuthOk).toBe(true);
+    expect(result.githubCanPush).toBe(true);
+    expect(result.videoId).toBe('vidNew4');
+    expect(result.slug).toBe('java-e-virtual-threads-na-pratica');
+    expect(result.markdownLength).toBeGreaterThan(100);
+    expect(result.broadcastSentCount).toBe(0);
+    expect(result.broadcastSkipped).toBe(true);
+    expect(committedBodies).toHaveLength(0);
+    expect(state.publishedVideos.some(v => v.video_id === 'vidNew4')).toBe(false);
+    expect(state.sentEmails).toHaveLength(0);
+    expect(state.newslettersSent).toHaveLength(0);
+  });
+
+  it('rota GET /api/publish?mode=random-archive&dryRun=true exige Bearer token e retorna diagnóstico', async () => {
+    const state: MockDbState = {
+      publishedVideos: [{ video_id: 'vidD13', slug: 'live-no-d1', title: 'Live no D1' }],
+      subscribers: [],
+      sentEmails: [],
+      newslettersSent: [],
+    };
+    const env = createMockEnv(state);
+    const ctx = { waitUntil: () => {}, passThroughOnException: () => {} } as unknown as ExecutionContext;
+
+    const unauthorized = await worker.fetch(
+      new Request('https://worker.local/api/publish?mode=random-archive&dryRun=true'),
+      env,
+      ctx
+    );
+    expect(unauthorized.status).toBe(401);
+
+    setupMockFetch({ healthStatus: 200 });
+    const authorized = await worker.fetch(
+      new Request('https://worker.local/api/publish?mode=random-archive&dryRun=true', {
+        headers: { Authorization: 'Bearer admin-secret' },
+      }),
+      env,
+      ctx
+    );
+    expect(authorized.status).toBe(200);
+    const json = (await authorized.json()) as { dryRun?: boolean; githubCanPush?: boolean; videoId?: string };
+    expect(json.dryRun).toBe(true);
+    expect(json.githubCanPush).toBe(true);
+    expect(json.videoId).toBe('vidNew4');
   });
 });
 
