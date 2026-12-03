@@ -106,11 +106,14 @@ for (const art of articles) {
   const targetDir = path.join(distDir, 'artigos', art.slug);
   fs.mkdirSync(targetDir, { recursive: true });
 
+  const toAbsoluteUrl = (value = '') =>
+    /^https?:\/\//i.test(value)
+      ? value
+      : `https://eu.robsoncassiano.software/${String(value).replace(/^\/+/, '')}`;
+
   const canonicalUrl = `https://eu.robsoncassiano.software/artigos/${art.slug}/`;
-  const cleanCoverImage = (art.coverImage || '').replace(/^\/+/, '');
-  const coverImageUrl = `https://eu.robsoncassiano.software/${cleanCoverImage}`;
-  const cleanOgImage = (art.ogImage || art.coverImage || '').replace(/^\/+/, '');
-  const ogImageUrl = `https://eu.robsoncassiano.software/${cleanOgImage}`;
+  const coverImageUrl = toAbsoluteUrl(art.coverImage || '');
+  const ogImageUrl = toAbsoluteUrl(art.ogImage || art.coverImage || '');
   const publisherLogoUrl = 'https://eu.robsoncassiano.software/assets/icons/logo-header.webp';
 
   // Keep the <title> within the 50-60 char SERP budget: append the brand only if it still fits.

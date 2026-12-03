@@ -11,6 +11,17 @@ const ARTICLES_DIR = path.join(BASE_DIR, 'content', 'articles');
 interface PublishedArticle {
   slug: string;
   title: string;
+  youtubeVideoId?: string;
+}
+
+function normalizeTitle(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function parseDurationInSeconds(isoDuration?: string): number {
@@ -89,22 +100,24 @@ async function main() {
     ? JSON.parse(fs.readFileSync(ARTICLES_JSON, 'utf-8'))
     : [];
 
-  const existingTitles = existingArticles.map(a => a.title.toLowerCase());
-  const existingSlugs = existingArticles.map(a => a.slug.toLowerCase());
+  const existingTitles = new Set(existingArticles.map(a => normalizeTitle(a.title)).filter(Boolean));
+  const existingVideoIds = new Set(existingArticles.map(a => a.youtubeVideoId).filter(Boolean));
 
   const videos = (videoDetailsRes.data.items || []).map(v => {
     const durationSeconds = parseDurationInSeconds(v.contentDetails?.duration || '');
     const isLive = !!v.liveStreamingDetails;
-    const isShort = !isLive && durationSeconds > 0 && durationSeconds <= 60;
+    const rawTitle = v.snippet?.title || 'Sem Título';
+    const isShort = !isLive && ((durationSeconds > 0 && durationSeconds <= 180) || /#shorts?\b/i.test(rawTitle));
     const typeLabel = isLive ? '🔴 LIVE' : isShort ? '⚡ SHORT' : '🎬 VÍDEO LONGO';
 
-    const cleanTitle = (v.snippet?.title || '').toLowerCase();
-    const isPublished = existingTitles.some(t => t.includes(cleanTitle.slice(0, 20))) ||
-                        existingSlugs.some(s => cleanTitle.includes(s.slice(0, 15)));
+    const cleanTitle = normalizeTitle(rawTitle);
+    const isPublished =
+      existingVideoIds.has(v.id!) ||
+      (cleanTitle.length >= 12 && existingTitles.has(cleanTitle));
 
     return {
       id: v.id!,
-      title: v.snippet?.title || 'Sem Título',
+      title: rawTitle,
       date: v.snippet?.publishedAt?.slice(0, 10) || '',
       isLive,
       isShort,

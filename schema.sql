@@ -91,6 +91,14 @@ CREATE TABLE IF NOT EXISTS sequence_dispatch_locks (
     locked_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Registro permanente de vídeos do YouTube já convertidos em artigos
+CREATE TABLE IF NOT EXISTS published_videos (
+    video_id TEXT PRIMARY KEY,
+    slug TEXT NOT NULL,
+    title TEXT NOT NULL,
+    published_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Índices para consultas rápidas e garantia de unicidade na borda
 CREATE INDEX IF NOT EXISTS idx_subscribers_email ON subscribers(email);
 CREATE INDEX IF NOT EXISTS idx_subscribers_status ON subscribers(status);

@@ -23,31 +23,31 @@ export default {
   // Disparos agendados na Cloudflare (Crons nativos)
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     const isDailySequenceCron = event.cron === '0 14 * * *' || event.cron === '0 15 * * *';
-    const isPublishCron = event.cron === '0 15 * * 1' || event.cron === '0 15 * * 5';
+    const isLatestLiveCron = event.cron === '0 15 * * MON' || event.cron === '0 15 * * 2';
+    const isRandomArchiveCron = event.cron === '0 15 * * FRI' || event.cron === '0 15 * * 6';
+    const isPublishCron = isLatestLiveCron || isRandomArchiveCron;
 
     // Unknown trigger (including the local manual run, which arrives with an empty
-    // `cron`) used to do nothing at all. The sequence is guarded by a lock and by
-    // the 20h window, so running it is safe and avoids a silently dead schedule.
+    // `cron`) runs only the sequence dispatch, which is guarded by a lock and by
+    // the 20h window.
     if (isDailySequenceCron || !isPublishCron) {
       ctx.waitUntil(
         processSequenceDispatch(env)
           .then(res => console.log('[Cron Sequence Dispatch Result]:', JSON.stringify(res)))
           .catch(err => console.error('[Cron Sequence Dispatch Error]:', err))
       );
+      if (!isDailySequenceCron && !isPublishCron) {
+        console.warn('[Cron Warning]: Gatilho cron não reconhecido, executada a sequência diária:', event.cron);
+      }
+      return;
     }
 
     // Publicação automatizada de artigos (Segundas e Sextas às 15:00 UTC)
-    let mode: PublishMode | null = null;
-    if (event.cron === '0 15 * * 1') {
-      mode = 'LATEST_LIVE';
-    } else if (event.cron === '0 15 * * 5') {
-      mode = 'RANDOM_ARCHIVE';
-    } else if (isDailySequenceCron) {
-      // Fallback defensivo caso haja consolidação na Cloudflare
-      const dayOfWeek = new Date().getUTCDay();
-      if (dayOfWeek === 1) mode = 'LATEST_LIVE';
-      else if (dayOfWeek === 5) mode = 'RANDOM_ARCHIVE';
-    }
+    const mode: PublishMode | null = isLatestLiveCron
+      ? 'LATEST_LIVE'
+      : isRandomArchiveCron
+      ? 'RANDOM_ARCHIVE'
+      : null;
 
     if (mode) {
       ctx.waitUntil(
@@ -55,11 +55,6 @@ export default {
           .then(res => console.log(`[Cron Auto-Publish ${mode} Result]:`, JSON.stringify(res)))
           .catch(err => console.error(`[Cron Auto-Publish ${mode} Error]:`, err))
       );
-      return;
-    }
-
-    if (!isDailySequenceCron) {
-      console.warn('[Cron Warning]: Gatilho cron não reconhecido, executada a sequência diária:', event.cron);
     }
   },
 

@@ -49,6 +49,9 @@ for (const file of files) {
   }
 
   const slug = meta.slug || file.replace(/\.md$/, '');
+  const coverImage = meta.coverImage || 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
+  const defaultOgImage = `assets/images/og/${slug}.jpg`;
+  const resolvedOgImage = meta.ogImage || (fs.existsSync(path.resolve('src', defaultOgImage)) ? defaultOgImage : coverImage);
 
   articles.push({
     slug,
@@ -60,8 +63,8 @@ for (const file of files) {
     readTime: meta.readTime || '5 min de leitura',
     tags: Array.isArray(meta.tags) ? meta.tags : [],
     summary: meta.summary || '',
-    coverImage: meta.coverImage || 'https://storage.robsoncassiano.software/Robson-Cassiano.webp',
-    ogImage: meta.ogImage || `assets/images/og/${slug}.jpg`,
+    coverImage,
+    ogImage: resolvedOgImage,
     canonicalUrl: meta.canonicalUrl || `https://eu.robsoncassiano.software/artigos/${slug}/`,
     youtubeVideoId: meta.youtubeVideoId || undefined,
     videoDuration: meta.videoDuration || undefined,
@@ -235,6 +238,11 @@ const sitemapEntries = [
   </url>`
 ];
 
+const toAbsoluteUrl = (value) =>
+  /^https?:\/\//i.test(value)
+    ? value
+    : `https://eu.robsoncassiano.software/${String(value).replace(/^\/+/, '')}`;
+
 for (const art of articles) {
   sitemapEntries.push(`  <!-- Artigo: ${art.title} -->
   <url>
@@ -243,7 +251,7 @@ for (const art of articles) {
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://eu.robsoncassiano.software/${art.ogImage || art.coverImage}</image:loc>
+      <image:loc>${toAbsoluteUrl(art.ogImage || art.coverImage)}</image:loc>
       <image:title>${art.title.replace(/&/g, '&amp;')}</image:title>
       <image:caption>${art.summary.replace(/&/g, '&amp;')}</image:caption>
     </image:image>

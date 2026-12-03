@@ -5,7 +5,7 @@
   <!-- Página Principal (Português / Canônico x-default) -->
   <url>
     <loc>https://eu.robsoncassiano.software/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
@@ -22,7 +22,7 @@
   <!-- Dedicated English Portal (International SEO / English Speakers) -->
   <url>
     <loc>https://eu.robsoncassiano.software/en/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
@@ -51,7 +51,7 @@
   <!-- Depoimentos (prova pública com prints de evidência) -->
   <url>
     <loc>https://eu.robsoncassiano.software/depoimentos/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/depoimentos/" />
@@ -63,7 +63,7 @@
   <!-- Testimonials English Mirror (Real Wins / Evidence) -->
   <url>
     <loc>https://eu.robsoncassiano.software/en/testimonials/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
@@ -75,7 +75,7 @@
   <!-- Política de Privacidade (LGPD): referenciada em todos os e-mails da régua -->
   <url>
     <loc>https://eu.robsoncassiano.software/privacidade/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -327,19 +327,6 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Destinado à Grandeza: A Arquitetura Mental da Prosperidade e Soberania Técnica -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/destinado-a-grandeza-arquitetura-mental-soberania-tecnica/</loc>
-    <lastmod>2026-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/og/destinado-a-grandeza-arquitetura-mental-soberania-tecnica.jpg</image:loc>
-      <image:title>Destinado à Grandeza: A Arquitetura Mental da Prosperidade e Soberania Técnica</image:title>
-      <image:caption>Como a clareza mental, a responsabilidade financeira e a excelência técnica moldam a carreira de um engenheiro de software de alto impacto global.</image:caption>
-    </image:image>
-  </url>
-
   <!-- Artigo: Além do Binário: A Engenharia Ternária Balanceada do Computador Setun -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/</loc>
@@ -350,19 +337,6 @@
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/alem-do-binario-computador-setun-simulador.jpg</image:loc>
       <image:title>Além do Binário: A Engenharia Ternária Balanceada do Computador Setun</image:title>
       <image:caption>Por que usamos bits em vez de trits? Uma análise prática da arquitetura ternária balanceada do computador soviético Setun e seu impacto na computação moderna.</image:caption>
-    </image:image>
-  </url>
-
-  <!-- Artigo: Computação Ternária Balanceada: A Engenharia Esquecida do Computador Setun -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/computacao-ternaria-balanceada-setun-simulator/</loc>
-    <lastmod>2025-10-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/og/computacao-ternaria-balanceada-setun-simulator.jpg</image:loc>
-      <image:title>Computação Ternária Balanceada: A Engenharia Esquecida do Computador Setun</image:title>
-      <image:caption>Entenda a arquitetura do Setun, a base 3 balanceada e como a física da informação expõe as limitações de densidade do silício binário moderno.</image:caption>
     </image:image>
   </url>
 

@@ -38,5 +38,11 @@
 /artigos/engenharia-de-fala-daily-standup-ingles-desenvolvedores/       /artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/  301
 /artigos/engenharia-de-fala-daily-standup-ingles-desenvolvedores        /artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/  301
 
+# 301 — Consolidação de duplicados gerados pelo cron-publisher (Setun e Destinado à Grandeza)
+/artigos/computacao-ternaria-balanceada-setun-simulator/              /artigos/alem-do-binario-computador-setun-simulador/  301
+/artigos/computacao-ternaria-balanceada-setun-simulator               /artigos/alem-do-binario-computador-setun-simulador/  301
+/artigos/destinado-a-grandeza-arquitetura-mental-soberania-tecnica/   /artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/  301
+/artigos/destinado-a-grandeza-arquitetura-mental-soberania-tecnica    /artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/  301
+
 # Nota: sem catch-all SPA. Rotas de conteúdo são páginas estáticas pré-renderizadas
 # (/ e /en), e URLs inexistentes caem no /404.html (hard 404, sem soft-404 de SEO).

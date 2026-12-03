@@ -94,6 +94,157 @@ describe('Broadcast', () => {
 
     expect(result.hasMore).toBe(true);
     expect(result.remaining).toBe(60);
+    expect(result.nextAfterId).toBe(200);
     expect(result.message).toContain('Restam 60');
+  });
+
+  it('deve aceitar domínio autorizado e renderizar campanha de Black Friday sem travessões', async () => {
+    let sentHtml = '';
+    let sentText = '';
+    const env = fakeEnv();
+    env.EMAIL = {
+      send: async (message: { html: string; text?: string }) => {
+        sentHtml = message.html;
+        sentText = message.text || '';
+        return undefined;
+      },
+    };
+
+    const result = await processBroadcast(env, {
+      mode: 'campaign',
+      subject: 'Black Friday: 30% OFF no Descomplica DEV na Gringa',
+      badge: 'BLACK FRIDAY • 30% OFF ATÉ 30/11',
+      title: '30% OFF no Descomplica DEV na Gringa até 30/11',
+      previewText: 'Acesso vitalício por R$ 697 à vista com o cupom BLACKFRIDAY.',
+      bodyParagraphs: [
+        'A campanha de Black Friday está ativa até 30/11 às 23h59.',
+        'Garanta acesso vitalício ao treinamento completo por R$ 697 à vista.',
+      ],
+      highlightBox: {
+        label: 'Cupom obrigatório no checkout:',
+        code: 'BLACKFRIDAY',
+        text: 'Aplique no checkout para ativar 30% de desconto.',
+      },
+      ctaText: 'Garantir 30% OFF com Cupom BLACKFRIDAY',
+      articleUrl: 'https://robsoncassiano.software/descomplica-dev-na-gringa-checkout?cupom=BLACKFRIDAY',
+    });
+
+    expect(result.sentCount).toBe(1);
+    expect(result.testMode).toBe(false);
+    expect(sentHtml).toContain('BLACK FRIDAY • 30% OFF ATÉ 30/11');
+    expect(sentHtml).toContain('BLACKFRIDAY');
+    expect(sentHtml).toContain('Garantir 30% OFF com Cupom BLACKFRIDAY');
+    expect(sentHtml).toContain('href="https://robsoncassiano.software/descomplica-dev-na-gringa-checkout?cupom=BLACKFRIDAY"');
+    expect(sentHtml).not.toMatch(/[—–]/);
+    expect(sentText).not.toMatch(/[—–]/);
+  });
+
+  it('deve rejeitar domínio externo mesmo no modo campaign', async () => {
+    const env = fakeEnv();
+
+    await expect(
+      processBroadcast(env, {
+        mode: 'campaign',
+        subject: 'Campanha',
+        title: 'Título',
+        previewText: 'Resumo',
+        articleUrl: 'https://exemplo-externo.com/checkout',
+      })
+    ).rejects.toThrow('domínio autorizado');
+  });
+
+  it('deve enviar apenas para testEmail sem consultar subscribers nem registrar em newsletters_sent', async () => {
+    let dbCalled = false;
+    let sentTo = '';
+    const env: Env = {
+      YOUTUBE_CLIENT_ID: '',
+      YOUTUBE_CLIENT_SECRET: '',
+      YOUTUBE_REFRESH_TOKEN: '',
+      GITHUB_TOKEN: '',
+      DB: {
+        prepare: () => {
+          dbCalled = true;
+          throw new Error('DB não deve ser consultado em testMode');
+        },
+      } as unknown as D1Database,
+      EMAIL: {
+        send: async (message: { to: string }) => {
+          sentTo = message.to;
+          return undefined;
+        },
+      },
+    };
+
+    const result = await processBroadcast(env, {
+      mode: 'campaign',
+      testEmail: 'robson.cassiano.pro@gmail.com',
+      testName: 'Robson',
+      subject: 'Teste Black Friday',
+      title: 'Oferta de Teste',
+      previewText: 'Resumo de teste',
+      articleUrl: 'https://treinamento.robsoncassiano.software/',
+    });
+
+    expect(dbCalled).toBe(false);
+    expect(sentTo).toBe('robson.cassiano.pro@gmail.com');
+    expect(result.testMode).toBe(true);
+    expect(result.sentCount).toBe(1);
+    expect(result.hasMore).toBe(false);
+    expect(result.nextAfterId).toBeNull();
+  });
+
+  it('deve paginar com afterId e retornar nextAfterId quando houver mais inscritos', async () => {
+    const rows = Array.from({ length: 200 }, (_, index) => ({
+      id: 201 + index,
+      email: `dev${201 + index}@exemplo.com`,
+      name: 'Dev',
+    }));
+
+    const preparedSqls: string[] = [];
+    const boundArgs: unknown[][] = [];
+
+    const db = {
+      prepare: (sql: string) => {
+        preparedSqls.push(sql);
+        return {
+          bind: (...args: unknown[]) => {
+            boundArgs.push(args);
+            return {
+              all: async () => ({ results: sql.includes('FROM subscribers') ? rows : [] }),
+              first: async () => ({ total: 15 }),
+              run: async () => ({ meta: { changes: 1 } }),
+            };
+          },
+        };
+      },
+    };
+
+    const env: Env = {
+      YOUTUBE_CLIENT_ID: '',
+      YOUTUBE_CLIENT_SECRET: '',
+      YOUTUBE_REFRESH_TOKEN: '',
+      GITHUB_TOKEN: '',
+      DB: db as unknown as D1Database,
+      EMAIL: {
+        send: async () => undefined,
+      },
+    };
+
+    const result = await processBroadcast(env, {
+      mode: 'campaign',
+      afterId: 200,
+      subject: 'Campanha Lote 2',
+      title: 'Título',
+      previewText: 'Resumo',
+      articleUrl: 'https://robsoncassiano.software/descomplica-dev-na-gringa-checkout?cupom=BLACKFRIDAY',
+    });
+
+    expect(preparedSqls[0]).toContain('id > ?');
+    expect(boundArgs[0]).toEqual([200]);
+    expect(boundArgs[2]).toEqual([400]);
+    expect(result.sentCount).toBe(200);
+    expect(result.hasMore).toBe(true);
+    expect(result.remaining).toBe(15);
+    expect(result.nextAfterId).toBe(400);
   });
 });

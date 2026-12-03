@@ -1,5 +1,170 @@
-import { Env, PublishMode, YouTubeVideoItem } from './types';
+import { BroadcastRequest, Env, PublishMode, YouTubeVideoItem } from './types';
 import { processBroadcast } from './broadcast';
+
+const DEFAULT_SITE_ORIGIN = 'https://eu.robsoncassiano.software';
+const MAX_GITHUB_FRONTMATTER_READS = 40;
+const MAX_BROADCAST_BATCHES = 20;
+
+export interface PublishedIndex {
+  slugs: Set<string>;
+  videoIds: Set<string>;
+  normalizedTitles: Set<string>;
+}
+
+export interface AutomatedPublishingOptions {
+  healthCheckAttempts?: number;
+  healthCheckDelayMs?: number;
+}
+
+export interface AutomatedPublishingResult {
+  success: boolean;
+  message: string;
+  slug?: string;
+  commitSha?: string;
+  selectedType?: string;
+  broadcastSentCount?: number;
+  broadcastSkipped?: boolean;
+}
+
+export function isShortVideo(isLive: boolean, durationSeconds: number, title: string): boolean {
+  if (isLive) return false;
+  return (durationSeconds > 0 && durationSeconds <= 180) || /#shorts?\b/i.test(title);
+}
+
+export function normalizeTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateAtWordBoundary(value: string, maxLen: number): string {
+  if (value.length <= maxLen) return value;
+  const sliced = value.slice(0, maxLen);
+  const lastDash = sliced.lastIndexOf('-');
+  if (lastDash >= 15) {
+    return sliced.slice(0, lastDash).replace(/-+$/g, '');
+  }
+  return sliced.replace(/-+$/g, '');
+}
+
+export function buildSafeSlug(
+  rawSlug: string,
+  existingSlugs: Set<string>,
+  videoId: string,
+  maxLen = 60
+): string {
+  const normalized = rawSlug
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  const fallback = videoId.toLowerCase().replace(/[^a-z0-9-]+/g, '') || 'artigo';
+  let candidate = truncateAtWordBoundary(normalized || fallback, maxLen) || fallback.slice(0, maxLen);
+
+  if (existingSlugs.has(candidate)) {
+    const cleanId = videoId.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6) || 'v';
+    const suffix = `-${cleanId}`;
+    const prefixLimit = Math.max(1, maxLen - suffix.length);
+    const prefix =
+      truncateAtWordBoundary(candidate, prefixLimit) ||
+      candidate.slice(0, prefixLimit).replace(/-+$/g, '') ||
+      'artigo'.slice(0, prefixLimit);
+    candidate = `${prefix}${suffix}`;
+  }
+
+  return candidate;
+}
+
+function extractFrontmatterMeta(markdown: string): {
+  slug?: string;
+  title?: string;
+  youtubeVideoId?: string;
+} {
+  const fmMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return {};
+  const fm = fmMatch[1];
+
+  const readField = (key: string): string | undefined => {
+    const match = fm.match(new RegExp(`^${key}:\\s*["']?([^\\r\\n"']+)["']?`, 'im'));
+    return match ? match[1].trim() : undefined;
+  };
+
+  return {
+    slug: readField('slug'),
+    title: readField('title'),
+    youtubeVideoId: readField('youtubeVideoId'),
+  };
+}
+
+function upsertFrontmatterField(frontmatter: string, key: string, value: string): string {
+  const lineRegex = new RegExp(`^${key}:.*$`, 'im');
+  const escapedValue = value.replace(/"/g, '\\"');
+  const newLine = `${key}: "${escapedValue}"`;
+  if (lineRegex.test(frontmatter)) {
+    return frontmatter.replace(lineRegex, () => newLine);
+  }
+  return `${frontmatter.trimEnd()}\n${newLine}`;
+}
+
+export function normalizeEssayMarkdown(
+  rawMarkdown: string,
+  video: YouTubeVideoItem,
+  existingSlugs: Set<string>,
+  siteOrigin = DEFAULT_SITE_ORIGIN
+): { title: string; slug: string; summary: string; canonicalUrl: string; markdown: string } {
+  let markdown = rawMarkdown
+    .replace(/^```(?:markdown)?\r?\n/, '')
+    .replace(/\r?\n```$/, '')
+    .replace(/—/g, ', ')
+    .replace(/–/g, ', ')
+    .replace(/\b(reside|residem)\b/gi, 'consiste')
+    .replace(/##\s*Conclusão:?\s*/gi, '## ')
+    .replace(/\b(Em conclusão|Por fim|Finalmente|E por fim)[,\s]*/gi, '')
+    .trim();
+
+  const meta = extractFrontmatterMeta(markdown);
+  const summaryMatch = markdown.match(/^summary:\s*["']([^"']+)["']/im);
+  const rawSlug = meta.slug || video.title;
+  const slug = buildSafeSlug(rawSlug, existingSlugs, video.id);
+  const title = meta.title || video.title;
+  const summary = summaryMatch ? summaryMatch[1] : '';
+  const cleanOrigin = siteOrigin.replace(/\/+$/, '');
+  const canonicalUrl = `${cleanOrigin}/artigos/${slug}/`;
+
+  const fmBlockMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n[\s\S]*)?$/);
+  if (fmBlockMatch) {
+    let fm = fmBlockMatch[1];
+    const body = fmBlockMatch[2] || '';
+    fm = upsertFrontmatterField(fm, 'slug', slug);
+    fm = upsertFrontmatterField(fm, 'canonicalUrl', canonicalUrl);
+    fm = upsertFrontmatterField(fm, 'youtubeVideoId', video.id);
+    if (video.durationIso) {
+      fm = upsertFrontmatterField(fm, 'videoDuration', video.durationIso);
+    }
+    markdown = `---\n${fm}\n---${body}`;
+  } else {
+    const durationLine = video.durationIso ? `\nvideoDuration: "${video.durationIso}"` : '';
+    const escapedTitle = title.replace(/"/g, '\\"');
+    markdown = `---\ntitle: "${escapedTitle}"\nslug: "${slug}"\ndate: "${video.publishedAt}"\nauthor: "Robson Cassiano"\ncategory: "Carreira & Engenharia"\nyoutubeVideoId: "${video.id}"${durationLine}\ncoverImage: "assets/images/robson-cassiano-mentor.jpg"\ncanonicalUrl: "${canonicalUrl}"\n---\n\n${markdown}`;
+  }
+
+  return { title, slug, summary, canonicalUrl, markdown };
+}
+
+export function isVideoAlreadyPublished(video: YouTubeVideoItem, index: PublishedIndex): boolean {
+  if (index.videoIds.has(video.id) || index.slugs.has(video.id)) {
+    return true;
+  }
+  const normalized = normalizeTitle(video.title);
+  return normalized.length >= 12 && index.normalizedTitles.has(normalized);
+}
 
 async function waitForArticleLive(url: string, maxAttempts = 15, delayMs = 10000): Promise<boolean> {
   console.log(`[HealthCheck] Aguardando propagação do artigo em ${url}...`);
@@ -8,8 +173,8 @@ async function waitForArticleLive(url: string, maxAttempts = 15, delayMs = 10000
       const res = await fetch(url, {
         method: 'HEAD',
         headers: {
-          'User-Agent': 'Cloudflare-Worker-Cron-Publisher-HealthCheck'
-        }
+          'User-Agent': 'Cloudflare-Worker-Cron-Publisher-HealthCheck',
+        },
       });
       if (res.status === 200) {
         console.log(`[HealthCheck] Artigo disponível em produção na tentativa ${attempt}! Status 200.`);
@@ -19,9 +184,11 @@ async function waitForArticleLive(url: string, maxAttempts = 15, delayMs = 10000
     } catch (e: any) {
       console.log(`[HealthCheck] Tentativa ${attempt}/${maxAttempts} falhou na requisição: ${e?.message || e}`);
     }
-    await new Promise(r => setTimeout(r, delayMs));
+    if (attempt < maxAttempts && delayMs > 0) {
+      await new Promise(r => setTimeout(r, delayMs));
+    }
   }
-  console.warn(`[HealthCheck] Limite de espera atingido. Prosseguindo com o envio do broadcast.`);
+  console.warn('[HealthCheck] Limite de espera atingido sem status 200. Broadcast cancelado para evitar envio de link indisponível.');
   return false;
 }
 
@@ -44,7 +211,7 @@ function cleanSrtToText(srtContent: string): string {
     if (!line) continue;
     if (/^\d+$/.test(line)) continue;
     if (/^\d{2}:\d{2}:\d{2}/.test(line) || line.includes('-->')) continue;
-    
+
     const cleaned = line.replace(/<[^>]+>/g, '').trim();
     if (cleaned && (textLines.length === 0 || textLines[textLines.length - 1] !== cleaned)) {
       textLines.push(cleaned);
@@ -62,8 +229,8 @@ async function getGoogleAccessToken(env: Env): Promise<string> {
       client_id: env.YOUTUBE_CLIENT_ID,
       client_secret: env.YOUTUBE_CLIENT_SECRET,
       refresh_token: env.YOUTUBE_REFRESH_TOKEN,
-      grant_type: 'refresh_token'
-    })
+      grant_type: 'refresh_token',
+    }),
   });
 
   if (!tokenRes.ok) {
@@ -77,7 +244,7 @@ async function getGoogleAccessToken(env: Env): Promise<string> {
 
 async function fetchChannelVideos(accessToken: string, mode: PublishMode): Promise<YouTubeVideoItem[]> {
   const channelRes = await fetch('https://www.googleapis.com/youtube/v3/channels?mine=true&part=contentDetails,snippet', {
-    headers: { Authorization: `Bearer ${accessToken}` }
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
 
   const channelData = await channelRes.json<{ items?: Array<{ contentDetails: { relatedPlaylists: { uploads: string } } }> }>();
@@ -94,7 +261,7 @@ async function fetchChannelVideos(accessToken: string, mode: PublishMode): Promi
     const randomPage = Math.floor(Math.random() * 3);
     for (let p = 0; p < randomPage; p++) {
       const pageRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?playlistId=${uploadsId}&part=snippet&maxResults=50${pageToken ? `&pageToken=${pageToken}` : ''}`, {
-        headers: { Authorization: `Bearer ${accessToken}` }
+        headers: { Authorization: `Bearer ${accessToken}` },
       });
       const pageData = await pageRes.json<{ nextPageToken?: string }>();
       if (pageData.nextPageToken) {
@@ -106,7 +273,7 @@ async function fetchChannelVideos(accessToken: string, mode: PublishMode): Promi
   }
 
   const playlistRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?playlistId=${uploadsId}&part=snippet&maxResults=${maxResults}${pageToken ? `&pageToken=${pageToken}` : ''}`, {
-    headers: { Authorization: `Bearer ${accessToken}` }
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
 
   const playlistData = await playlistRes.json<{ items?: Array<{ snippet: { resourceId: { videoId: string } } }> }>();
@@ -115,17 +282,26 @@ async function fetchChannelVideos(accessToken: string, mode: PublishMode): Promi
   if (videoIds.length === 0) return [];
 
   const videoDetailsRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${videoIds.join(',')}&part=snippet,contentDetails,liveStreamingDetails,status`, {
-    headers: { Authorization: `Bearer ${accessToken}` }
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
 
-  const videoDetails = await videoDetailsRes.json<{ items?: Array<{ id: string; snippet: { title: string; publishedAt: string }; contentDetails: { duration: string }; liveStreamingDetails?: unknown; status?: { privacyStatus: string } }> }>();
+  const videoDetails = await videoDetailsRes.json<{
+    items?: Array<{
+      id: string;
+      snippet: { title: string; publishedAt: string };
+      contentDetails: { duration: string };
+      liveStreamingDetails?: unknown;
+      status?: { privacyStatus: string };
+    }>;
+  }>();
 
   return (videoDetails.items || [])
     .filter(v => v.status?.privacyStatus === 'public')
     .map(v => {
-      const durationSeconds = parseDurationInSeconds(v.contentDetails?.duration);
+      const durationIso = v.contentDetails?.duration || '';
+      const durationSeconds = parseDurationInSeconds(durationIso);
       const isLive = !!v.liveStreamingDetails;
-      const isShort = !isLive && durationSeconds > 0 && durationSeconds <= 60;
+      const isShort = isShortVideo(isLive, durationSeconds, v.snippet.title);
       const typeLabel = isLive ? 'LIVE' : isShort ? 'SHORT' : 'VIDEO LONGO';
 
       return {
@@ -136,32 +312,132 @@ async function fetchChannelVideos(accessToken: string, mode: PublishMode): Promi
         isShort,
         typeLabel,
         durationSeconds,
-        privacyStatus: v.status?.privacyStatus || 'public'
+        durationIso,
+        privacyStatus: v.status?.privacyStatus || 'public',
       };
     });
 }
 
-async function fetchExistingArticleSlugs(env: Env): Promise<string[]> {
+export async function fetchPublishedIndex(env: Env): Promise<PublishedIndex> {
+  const slugs = new Set<string>();
+  const videoIds = new Set<string>();
+  const normalizedTitles = new Set<string>();
+  const indexedSlugs = new Set<string>();
+
+  const siteOrigin = (env.SITE_ORIGIN || DEFAULT_SITE_ORIGIN).replace(/\/+$/, '');
+
+  // Camada 1: índice publicado em produção (articles-index.json)
+  try {
+    const indexRes = await fetch(`${siteOrigin}/assets/content/articles-index.json`, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'User-Agent': 'Cloudflare-Worker-Cron-Publisher' },
+    });
+    if (indexRes.ok) {
+      const items = await indexRes.json<Array<{ slug?: string; title?: string; youtubeVideoId?: string }>>();
+      for (const item of items || []) {
+        if (item.slug) {
+          slugs.add(item.slug);
+          indexedSlugs.add(item.slug);
+        }
+        if (item.youtubeVideoId) {
+          videoIds.add(item.youtubeVideoId);
+        }
+        if (item.title) {
+          const norm = normalizeTitle(item.title);
+          if (norm) normalizedTitles.add(norm);
+        }
+      }
+    }
+  } catch (err: any) {
+    console.warn('[PublishedIndex] Falha ao consultar articles-index.json:', err?.message || err);
+  }
+
+  // Camada 2: repositório GitHub (master) para capturar artigos recém-commitados
   const owner = env.GITHUB_REPO_OWNER || 'RandintN';
   const repo = env.GITHUB_REPO_NAME || 'robson-cassiano-portfolio';
+  const githubHeaders: Record<string, string> = {
+    'User-Agent': 'Cloudflare-Worker-Cron-Publisher',
+    Accept: 'application/vnd.github.v3+json',
+  };
+  if (env.GITHUB_TOKEN) {
+    githubHeaders.Authorization = `token ${env.GITHUB_TOKEN}`;
+  }
 
-  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/content/articles`, {
-    headers: {
-      'User-Agent': 'Cloudflare-Worker-Cron-Publisher',
-      Authorization: `token ${env.GITHUB_TOKEN}`,
-      Accept: 'application/vnd.github.v3+json'
+  try {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/content/articles`, {
+      headers: githubHeaders,
+    });
+
+    if (res.ok) {
+      const files = await res.json<Array<{ name: string; url?: string; download_url?: string }>>();
+      const unindexedFiles: Array<{ name: string; url?: string; download_url?: string }> = [];
+
+      for (const file of files || []) {
+        if (!file.name.endsWith('.md')) continue;
+        const fileSlug = file.name.replace(/\.md$/, '');
+        slugs.add(fileSlug);
+        if (!indexedSlugs.has(fileSlug)) {
+          unindexedFiles.push(file);
+        }
+      }
+
+      for (const file of unindexedFiles.slice(0, MAX_GITHUB_FRONTMATTER_READS)) {
+        const rawUrl = file.download_url || file.url;
+        if (!rawUrl) continue;
+        try {
+          const rawRes = await fetch(rawUrl, {
+            headers: file.download_url
+              ? { 'User-Agent': 'Cloudflare-Worker-Cron-Publisher' }
+              : { ...githubHeaders, Accept: 'application/vnd.github.raw' },
+          });
+          if (!rawRes.ok) continue;
+          const markdown = await rawRes.text();
+          const meta = extractFrontmatterMeta(markdown);
+          if (meta.slug) slugs.add(meta.slug);
+          if (meta.youtubeVideoId) videoIds.add(meta.youtubeVideoId);
+          if (meta.title) {
+            const norm = normalizeTitle(meta.title);
+            if (norm) normalizedTitles.add(norm);
+          }
+        } catch (readErr: any) {
+          console.warn(`[PublishedIndex] Falha ao ler frontmatter de ${file.name}:`, readErr?.message || readErr);
+        }
+      }
     }
-  });
+  } catch (err: any) {
+    console.warn('[PublishedIndex] Falha ao consultar GitHub:', err?.message || err);
+  }
 
-  if (!res.ok) return [];
+  // Camada 3: tabela permanente published_videos no Cloudflare D1
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        'CREATE TABLE IF NOT EXISTS published_videos (video_id TEXT PRIMARY KEY, slug TEXT NOT NULL, title TEXT NOT NULL, published_at DATETIME DEFAULT CURRENT_TIMESTAMP)'
+      ).run();
+      const rows = await env.DB.prepare('SELECT video_id, slug, title FROM published_videos').all<{
+        video_id: string;
+        slug: string;
+        title: string;
+      }>();
+      for (const row of rows.results ?? []) {
+        if (row.video_id) videoIds.add(row.video_id);
+        if (row.slug) slugs.add(row.slug);
+        if (row.title) {
+          const norm = normalizeTitle(row.title);
+          if (norm) normalizedTitles.add(norm);
+        }
+      }
+    } catch (dbErr: any) {
+      console.warn('[PublishedIndex] Falha ao consultar tabela published_videos no D1:', dbErr?.message || dbErr);
+    }
+  }
 
-  const files = await res.json<Array<{ name: string }>>();
-  return (files || []).map(f => f.name.replace(/\.md$/, ''));
+  return { slugs, videoIds, normalizedTitles };
 }
 
 async function downloadCaption(accessToken: string, videoId: string): Promise<string | null> {
   const listRes = await fetch(`https://www.googleapis.com/youtube/v3/captions?videoId=${videoId}&part=snippet`, {
-    headers: { Authorization: `Bearer ${accessToken}` }
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
 
   const captionData = await listRes.json<{ items?: Array<{ id: string; snippet: { language: string } }> }>();
@@ -171,7 +447,7 @@ async function downloadCaption(accessToken: string, videoId: string): Promise<st
   const selected = items.find(i => i.snippet.language?.startsWith('pt')) || items[0];
 
   const downloadRes = await fetch(`https://www.googleapis.com/youtube/v3/captions/${selected.id}?tfmt=srt`, {
-    headers: { Authorization: `Bearer ${accessToken}` }
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
 
   if (!downloadRes.ok) return null;
@@ -180,12 +456,15 @@ async function downloadCaption(accessToken: string, videoId: string): Promise<st
   return cleanSrtToText(rawSrt);
 }
 
-async function generateEssayWithAI(
-  env: Env,
+function buildEssayPrompt(
   video: YouTubeVideoItem,
-  transcript: string
-): Promise<{ title: string; slug: string; summary: string; canonicalUrl: string; markdown: string }> {
-  const prompt = `Você é um refinado editor e filósofo de tecnologia trabalhando em conjunto com o engenheiro de software sênior e mentor internacional Robson Cassiano (+10 anos de experiência, passagens por Epic Games e fundador da Simple Software).
+  transcriptChunk: string,
+  siteOrigin: string
+): string {
+  const cleanOrigin = siteOrigin.replace(/\/+$/, '');
+  const durationLine = video.durationIso ? `\nvideoDuration: "${video.durationIso}"` : '';
+
+  return `Você é um refinado editor e filósofo de tecnologia trabalhando em conjunto com o engenheiro de software sênior e mentor internacional Robson Cassiano (+10 anos de experiência, passagens por Epic Games e fundador da Simple Software).
 
 Sua missão é transformar a transcrição bruta da transmissão do canal de Robson em um ensaio técnico aprofundado e persuasivo para o blog soberano (eu.robsoncassiano.software/artigos).
 
@@ -196,7 +475,7 @@ INFORMAÇÕES DO VÍDEO:
 - URL do Vídeo: https://www.youtube.com/watch?v=${video.id}
 
 TRANSCRIÇÃO BRUTA:
-${transcript.slice(0, 32000)}
+${transcriptChunk}
 
 REGRAS DE LINGUAGEM E ESTILO OBRIGATÓRIAS (RIGOR MÁXIMO):
 1. TOM INFORMAL E CONVERSACIONAL: Redija em tom informal, direto e autêntico, como um desenvolvedor experiente conversando diretamente com outro profissional. Linguagem próxima e franca, sem formalismo acadêmico acartonado ou burocrático.
@@ -220,42 +499,55 @@ author: "Robson Cassiano"
 category: "Carreira & Engenharia"
 readTime: "8 min de leitura"
 tags: ["Tag1", "Tag2", "Tag3"]
-youtubeVideoId: "${video.id}"
+youtubeVideoId: "${video.id}"${durationLine}
 summary: "Resumo objetivo e persuasivo de até 160 caracteres para SEO."
 coverImage: "assets/images/robson-cassiano-mentor.jpg"
-canonicalUrl: "https://eu.robsoncassiano.software/artigos/slug-otimizado-em-kebab-case/"
+canonicalUrl: "${cleanOrigin}/artigos/slug-otimizado-em-kebab-case/"
 preSoldTarget: "mentoria"
 ---
 
 # Título Principal do Ensaio
 
 [Desenvolvimento textual com subtítulos h2, tópicos analíticos, diagramas textuais em caixas ASCII e conclusão sólida.]`;
+}
 
-  let markdown = '';
+async function generateEssayWithAI(
+  env: Env,
+  video: YouTubeVideoItem,
+  transcript: string,
+  existingSlugs: Set<string>,
+  siteOrigin: string
+): Promise<{ title: string; slug: string; summary: string; canonicalUrl: string; markdown: string }> {
+  let rawMarkdown = '';
   let lastAiError = '';
   const geminiModel = env.GEMINI_MODEL || 'gemini-3.8-flash';
 
   // 1. Motor Primário: Google Gemini API (AI Studio)
   if (env.GEMINI_API_KEY) {
+    const primaryPrompt = buildEssayPrompt(video, transcript.slice(0, 90000), siteOrigin);
     try {
-      const aiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${env.GEMINI_API_KEY}`, {
+      const aiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': env.GEMINI_API_KEY,
+        },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
+          contents: [{ parts: [{ text: primaryPrompt }] }],
           generationConfig: {
             temperature: 0.3,
             maxOutputTokens: 8192,
             thinkingConfig: {
-              thinkingBudget: 0
-            }
-          }
-        })
+              thinkingBudget: 0,
+            },
+          },
+        }),
+        signal: AbortSignal.timeout(45000),
       });
 
       if (aiRes.ok) {
         const aiData = await aiRes.json<{ candidates?: Array<{ content: { parts: Array<{ text: string }> } }> }>();
-        markdown = aiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        rawMarkdown = aiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
       } else {
         const errText = await aiRes.text();
         lastAiError = `Gemini (${geminiModel}) Error: ${errText}`;
@@ -265,51 +557,29 @@ preSoldTarget: "mentoria"
     }
   }
 
-  // 2. Fallback de contingência: Cloudflare Workers AI no Edge
-  if (!markdown && env.AI) {
+  // 2. Fallback de contingência: Cloudflare Workers AI no Edge (transcrição reduzida para janela do modelo 3B)
+  if (!rawMarkdown && env.AI) {
+    const fallbackPrompt = buildEssayPrompt(video, transcript.slice(0, 12000), siteOrigin);
     try {
       const aiRes: any = await env.AI.run('@cf/meta/llama-3.2-3b-instruct', {
         messages: [
           { role: 'system', content: 'Você é um escritor técnico e filósofo rigoroso.' },
-          { role: 'user', content: prompt }
+          { role: 'user', content: fallbackPrompt },
         ],
         max_tokens: 4096,
-        temperature: 0.3
+        temperature: 0.3,
       });
-      markdown = aiRes.response || '';
+      rawMarkdown = aiRes.response || '';
     } catch (err: any) {
       lastAiError += ` | Workers AI Error: ${err?.message || err}`;
     }
   }
 
-  if (!markdown) {
+  if (!rawMarkdown) {
     throw new Error(`Falha ao gerar o ensaio. Detalhes: ${lastAiError}`);
   }
 
-  markdown = markdown
-    .replace(/^```(?:markdown)?\r?\n/, '')
-    .replace(/\r?\n```$/, '')
-    .replace(/—/g, ', ')
-    .replace(/–/g, ', ')
-    .replace(/\b(reside|residem)\b/gi, 'consiste')
-    .replace(/##\s*Conclusão:?\s*/gi, '## ')
-    .replace(/\b(Em conclusão|Por fim|Finalmente|E por fim)[,\s]*/gi, '')
-    .trim();
-
-  const slugMatch = markdown.match(/slug:\s*["']?([^\r\n"']+)["']?/i);
-  const rawSlug = slugMatch ? slugMatch[1] : video.title;
-  const slug = rawSlug.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').slice(0, 60).replace(/^-|-$/g, '');
-
-  const titleMatch = markdown.match(/title:\s*["']([^"']+)["']/i);
-  const title = titleMatch ? titleMatch[1] : video.title;
-
-  const summaryMatch = markdown.match(/summary:\s*["']([^"']+)["']/i);
-  const summary = summaryMatch ? summaryMatch[1] : '';
-
-  const canonicalMatch = markdown.match(/canonicalUrl:\s*["']([^"']+)["']/i);
-  const canonicalUrl = canonicalMatch ? canonicalMatch[1] : `https://eu.robsoncassiano.software/artigos/${slug}/`;
-
-  return { title, slug, summary, canonicalUrl, markdown };
+  return normalizeEssayMarkdown(rawMarkdown, video, existingSlugs, siteOrigin);
 }
 
 async function commitArticleToGitHub(env: Env, slug: string, markdown: string, videoTitle: string): Promise<string> {
@@ -325,13 +595,13 @@ async function commitArticleToGitHub(env: Env, slug: string, markdown: string, v
       'User-Agent': 'Cloudflare-Worker-Cron-Publisher',
       Authorization: `token ${env.GITHUB_TOKEN}`,
       Accept: 'application/vnd.github.v3+json',
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       message: `feat(blog): publicar automaticamente ensaio '${videoTitle}' via Cloudflare Worker Cron`,
       content: contentBase64,
-      branch: 'master'
-    })
+      branch: 'master',
+    }),
   });
 
   if (!commitRes.ok) {
@@ -343,14 +613,29 @@ async function commitArticleToGitHub(env: Env, slug: string, markdown: string, v
   return commitData.commit?.sha || 'commit-concluido';
 }
 
-export async function processAutomatedPublishing(env: Env, mode: PublishMode = 'AUTO'): Promise<{
-  success: boolean;
-  message: string;
-  slug?: string;
-  commitSha?: string;
-  selectedType?: string;
-  broadcastSentCount?: number;
-}> {
+export async function dispatchArticleBroadcast(env: Env, payload: BroadcastRequest): Promise<number> {
+  let totalSent = 0;
+  let afterId: number | undefined;
+
+  for (let batch = 0; batch < MAX_BROADCAST_BATCHES; batch++) {
+    const requestPayload: BroadcastRequest = afterId !== undefined ? { ...payload, afterId } : payload;
+    const res = await processBroadcast(env, requestPayload);
+    totalSent += res.sentCount;
+
+    if (!res.hasMore || res.nextAfterId === null) {
+      break;
+    }
+    afterId = res.nextAfterId;
+  }
+
+  return totalSent;
+}
+
+export async function processAutomatedPublishing(
+  env: Env,
+  mode: PublishMode = 'AUTO',
+  options?: AutomatedPublishingOptions
+): Promise<AutomatedPublishingResult> {
   const accessToken = await getGoogleAccessToken(env);
   const videos = await fetchChannelVideos(accessToken, mode);
 
@@ -358,21 +643,22 @@ export async function processAutomatedPublishing(env: Env, mode: PublishMode = '
     return { success: false, message: 'Nenhum vídeo encontrado no canal.' };
   }
 
-  const existingSlugs = await fetchExistingArticleSlugs(env);
+  const publishedIndex = await fetchPublishedIndex(env);
+  const pendingVideos = videos.filter(v => !isVideoAlreadyPublished(v, publishedIndex));
 
   let selectedVideo: YouTubeVideoItem | undefined;
 
   if (mode === 'LATEST_LIVE') {
-    selectedVideo = videos.find(v => v.isLive && !existingSlugs.some(s => s.includes(v.id) || s.includes(v.title.slice(0, 15))));
+    selectedVideo = pendingVideos.find(v => v.isLive);
   } else if (mode === 'RANDOM_ARCHIVE') {
-    const unindexed = videos.filter(v => !v.isShort && !existingSlugs.some(s => s.includes(v.id) || s.includes(v.title.slice(0, 15))));
+    const unindexed = pendingVideos.filter(v => !v.isShort);
     if (unindexed.length > 0) {
       selectedVideo = unindexed[Math.floor(Math.random() * unindexed.length)];
     }
   } else {
-    selectedVideo = videos.find(v => v.isLive && !existingSlugs.some(s => s.includes(v.id) || s.includes(v.title.slice(0, 15))));
+    selectedVideo = pendingVideos.find(v => v.isLive);
     if (!selectedVideo) {
-      const unindexed = videos.filter(v => !v.isShort && !existingSlugs.some(s => s.includes(v.id) || s.includes(v.title.slice(0, 15))));
+      const unindexed = pendingVideos.filter(v => !v.isShort);
       if (unindexed.length > 0) {
         selectedVideo = unindexed[Math.floor(Math.random() * unindexed.length)];
       }
@@ -380,32 +666,64 @@ export async function processAutomatedPublishing(env: Env, mode: PublishMode = '
   }
 
   if (!selectedVideo) {
-    return { success: true, message: `Nenhum conteúdo pendente encontrado para o modo [${mode}]. Todos os itens recentes já possuem artigos.` };
+    return {
+      success: true,
+      message: `Nenhum conteúdo pendente encontrado para o modo [${mode}]. Todos os itens recentes já possuem artigos.`,
+    };
   }
 
   const transcript = await downloadCaption(accessToken, selectedVideo.id);
   if (!transcript || transcript.length < 500) {
-    return { success: false, message: `Legenda não encontrada ou insuficiente para o vídeo [${selectedVideo.id}] ${selectedVideo.title}` };
+    return {
+      success: false,
+      message: `Legenda não encontrada ou insuficiente para o vídeo [${selectedVideo.id}] ${selectedVideo.title}`,
+    };
   }
 
-  const essay = await generateEssayWithAI(env, selectedVideo, transcript);
+  const siteOrigin = (env.SITE_ORIGIN || DEFAULT_SITE_ORIGIN).replace(/\/+$/, '');
+  const essay = await generateEssayWithAI(env, selectedVideo, transcript, publishedIndex.slugs, siteOrigin);
   const commitSha = await commitArticleToGitHub(env, essay.slug, essay.markdown, selectedVideo.title);
 
-  // Aguarda propagação no Cloudflare Pages para garantir disponibilidade antes de notificar assinantes
-  const articleUrl = essay.canonicalUrl || `https://eu.robsoncassiano.software/artigos/${essay.slug}/`;
-  await waitForArticleLive(articleUrl);
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        'INSERT OR IGNORE INTO published_videos (video_id, slug, title) VALUES (?, ?, ?)'
+      ).bind(selectedVideo.id, essay.slug, selectedVideo.title).run();
+    } catch (dbErr: any) {
+      console.warn('[D1 Published Video Record Warning]:', dbErr?.message || dbErr);
+    }
+  }
+
+  // Aguarda propagação no Cloudflare Pages antes de notificar assinantes
+  const articleUrl = essay.canonicalUrl || `${siteOrigin}/artigos/${essay.slug}/`;
+  const isArticleLive = await waitForArticleLive(
+    articleUrl,
+    options?.healthCheckAttempts ?? 15,
+    options?.healthCheckDelayMs ?? 10000
+  );
+
+  if (!isArticleLive) {
+    return {
+      success: true,
+      message: `Ensaio '${essay.title}' commitado (${commitSha}), mas broadcast cancelado porque ${articleUrl} não retornou 200 dentro do limite de espera.`,
+      slug: essay.slug,
+      commitSha,
+      selectedType: selectedVideo.typeLabel,
+      broadcastSentCount: 0,
+      broadcastSkipped: true,
+    };
+  }
 
   let broadcastSentCount = 0;
   if (env.DB) {
     try {
-      const broadcastRes = await processBroadcast(env, {
-        subject: `${essay.title}`,
+      broadcastSentCount = await dispatchArticleBroadcast(env, {
+        subject: essay.title,
         title: essay.title,
         previewText: essay.summary || 'Acesse a nova análise técnica no blog.',
-        articleUrl: articleUrl,
-        articleSlug: essay.slug
+        articleUrl,
+        articleSlug: essay.slug,
       });
-      broadcastSentCount = broadcastRes.sentCount;
       console.log(`[Automated Broadcast Success]: Notificados ${broadcastSentCount} inscritos para o ensaio '${essay.slug}'.`);
     } catch (broadcastErr: any) {
       console.error('[Automated Broadcast Error]:', broadcastErr?.message || broadcastErr);
@@ -418,6 +736,7 @@ export async function processAutomatedPublishing(env: Env, mode: PublishMode = '
     slug: essay.slug,
     commitSha,
     selectedType: selectedVideo.typeLabel,
-    broadcastSentCount
+    broadcastSentCount,
+    broadcastSkipped: false,
   };
 }

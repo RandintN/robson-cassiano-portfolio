@@ -224,6 +224,16 @@ for (const article of articles) {
   const match = html.match(/<link rel="stylesheet" href="(\/styles-artigos\.[a-f0-9]+\.css)">/);
   if (match) stylesHref = match[1];
   else problems.push(`${article.slug}: stylesheet hasheado ausente`);
+
+  const ogMatch = html.match(/<meta property="og:image" content="([^"]+)">/);
+  check(`${article.slug}: og:image presente`, Boolean(ogMatch));
+  if (ogMatch && ogMatch[1].startsWith('https://eu.robsoncassiano.software/')) {
+    const relOgPath = ogMatch[1].slice('https://eu.robsoncassiano.software/'.length);
+    check(
+      `${article.slug}: arquivo og:image existe em dist (${relOgPath})`,
+      fs.existsSync(path.join(distDir, relOgPath))
+    );
+  }
 }
 
 check('CSS hasheado é referenciado de forma consistente', Boolean(stylesHref));

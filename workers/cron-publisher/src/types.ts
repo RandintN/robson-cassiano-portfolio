@@ -7,6 +7,7 @@ export interface Env {
   GEMINI_MODEL?: string;
   GITHUB_REPO_OWNER?: string;
   GITHUB_REPO_NAME?: string;
+  SITE_ORIGIN?: string;
   CRON_SECRET?: string;
   ADMIN_SECRET?: string;
   AI?: any;
@@ -29,6 +30,7 @@ export interface YouTubeVideoItem {
   isShort: boolean;
   typeLabel: string;
   durationSeconds: number;
+  durationIso: string;
   privacyStatus: 'public' | 'unlisted' | 'private' | string;
 }
 
@@ -63,10 +65,25 @@ export interface Subscriber {
   created_at: string;
 }
 
+export interface BroadcastHighlightBox {
+  label?: string;
+  code?: string;
+  text?: string;
+}
+
 export interface BroadcastRequest {
   subject: string;
   articleSlug?: string;
   title: string;
   previewText: string;
   articleUrl: string;
+  mode?: 'article' | 'campaign';
+  badge?: string;
+  bodyParagraphs?: string[];
+  highlightBox?: BroadcastHighlightBox;
+  ctaText?: string;
+  afterId?: number;
+  source?: string;
+  testEmail?: string;
+  testName?: string;
 }
