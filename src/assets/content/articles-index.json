@@ -1,5 +1,26 @@
 [
   {
+    "slug": "quanto-pedir-salario-dolar-entrevista-gringa",
+    "title": "Quanto Pedir de Salário em Dólar na Entrevista Internacional: O Erro de Cobrar Barato",
+    "date": "2026-12-10",
+    "updated": "2026-12-10",
+    "author": "Robson Cassiano",
+    "category": "Carreira & Engenharia",
+    "readTime": "8 min de leitura",
+    "tags": [
+      "Carreira Internacional",
+      "Salário em Dólar",
+      "Engenharia de Software",
+      "Contratos Globais"
+    ],
+    "summary": "Entenda por que pedir um salário baixo na gringa destrói sua credibilidade técnica e como ancorar sua remuneração em moeda forte com autoridade.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/",
+    "youtubeVideoId": "wxxdtyCQlJw",
+    "videoDuration": "PT3M13S"
+  },
+  {
     "slug": "o-sistema-do-joinha-no-ats",
     "title": "O Sistema do Joinha no ATS: Como os Entrevistadores Eliminam Candidatos nos Bastidores",
     "date": "2026-11-03",
@@ -121,6 +142,22 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia/",
     "youtubeVideoId": "J5yLoWYLy3A",
     "videoDuration": "PT1H43M35S"
+  },
+  {
+    "slug": "how-to-ace-a-senior-java-interview-in-brazil",
+    "title": "How to Ace a Senior Java Interview in Brazil",
+    "date": "2026-09-03",
+    "updated": "2026-09-03",
+    "author": "Robson Cassiano",
+    "category": "Carreira & Engenharia",
+    "readTime": "5 min de leitura",
+    "tags": [],
+    "summary": "",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/how-to-ace-a-senior-java-interview-in-brazil/",
+    "youtubeVideoId": "P8MMlD-_hJo",
+    "videoDuration": "PT2H35M8S"
   },
   {
     "slug": "coding-interview-preparation-week-by-week-study-plan",
@@ -286,6 +323,26 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/por-que-spring-boot-domina-backend-global.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/"
+  },
+  {
+    "slug": "injecao-de-dependencia-e-inversao-de-controle",
+    "title": "Controle de Rotas e Desenvolvimento de CRUD: Injeção de Dependência e Inversão de Controle",
+    "date": "2026-02-20",
+    "updated": "2026-02-20",
+    "author": "Robson Cassiano",
+    "category": "Carreira & Engenharia",
+    "readTime": "8 min de leitura",
+    "tags": [
+      "injeção-de-dependencia",
+      "inversao-de-controle",
+      "desenvolvimento-de-crud"
+    ],
+    "summary": "Entenda como a injeção de dependência e inversão de controle melhoram a manutenção e escalabilidade do seu código.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/injecao-de-dependencia-e-inversao-de-controle/",
+    "youtubeVideoId": "lcX3ED4eJmI",
+    "videoDuration": "PT6M39S"
   },
   {
     "slug": "camada-view-backend-json-template-engines",
