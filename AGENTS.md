@@ -11,13 +11,14 @@ This project is a high-performance **Portfolio + Sovereign Headless CMS + Email 
 ### 1. Sovereign Markdown CMS (`content/articles/`)
 - **Authoring:** Articles are stored as standard Markdown files in `content/articles/*.md` with YAML frontmatter.
 - **Auto-Sync:** Compiles all `.md` articles into `src/assets/content/articles.json` (build input, carries the markdown bodies) plus `articles-index.json` (runtime listing consumed by the app, no bodies) and updates `sitemap.xml` dynamically via `scripts/sync-content.js`.
-- **Markdown Rendering:** Rendered in Angular using `marked` and `DomSanitizer` with signal-driven reactivity in `ArticleReaderComponent`.
+- **Markdown Rendering:** Done at build time with `Bun.markdown.html` (native Rust parser, GFM), using `noHtmlBlocks`/`noHtmlSpans` to escape raw HTML, in `scripts/generate-static-articles.js` and `scripts/lib/feeds.js`. No client-side Markdown rendering.
 
 ### 2. Static Site Generation (SSG) & Schema.org SEO Engine
 - **Pre-rendered HTML:** The build step automatically generates static, semantic HTML pages for every article in `dist/artigos/{slug}/index.html` via `scripts/generate-static-articles.js`.
 - **Instant Crawler Visibility:** Googlebot, Bingbot, and search crawlers receive complete semantic HTML with `<article>`, `<h1>`, `<h2>`, `<p>` without waiting for client-side JavaScript.
 - **JSON-LD Schema:** Every pre-rendered page includes Schema.org `BlogPosting` structured data identifying Robson Cassiano as author and Simple Software LTDA as publisher.
 - **Dynamic Sitemap:** `sitemap.xml` is automatically regenerated on every build with exact article URLs, `<lastmod>`, `<priority>`, and image metadata.
+- **Feeds:** `rss.xml` (RSS 2.0) and `atom.xml` (Atom 1.0) generated from the same `Bun.markdown` rendering pipeline (`scripts/lib/feeds.js`).
 
 ### 3. Serverless Edge Functions (`functions/api/`)
 - **File-based Routing:** Located in `/functions/api/` and compiled natively by Cloudflare Pages. Todas são proxies: validação e persistência vivem no worker de captura (`capture.robsoncassiano.software`), não aqui.
@@ -40,9 +41,9 @@ This project is a high-performance **Portfolio + Sovereign Headless CMS + Email 
 
 | Action | Command | Description |
 | :--- | :--- | :--- |
-| **Development Server** | `bun run dev` (or `ng serve`) | Starts the Angular local development server at `http://localhost:4200` |
+| **Development Server** | `bun run dev` (or `ng serve`) | Starts the Angular local development server at `http://localhost:3000` |
 | **Sync Content & Sitemap** | `bun run sync` | Synchronizes Markdown articles to JSON and regenerates `sitemap.xml` |
-| **Full Build (SSG + Angular)** | `bun run build` | Runs `sync-content` $\rightarrow$ `ng build` $\rightarrow$ `generate-static-articles` |
+| **Full Build (SSG + Angular)** | `bun run build` | Runs `build:css` $\rightarrow$ `sync-content` $\rightarrow$ `ng build` $\rightarrow$ `generate-static-articles` $\rightarrow$ `validate-static-output` (requires Bun >= 1.5.0, see `engines.bun` in `package.json`) |
 | **Deploy to Cloudflare Pages** | `bun run pages:deploy` | Compiles the full SSG bundle and deploys to Cloudflare Pages via Wrangler |
 | **Local Pages & Functions Dev**| `bun run pages:dev` | Simulates Cloudflare Pages, Edge Functions, and D1 locally with Wrangler |
 | **Check Cloudflare Deploys** | `bunx wrangler pages deployment list --project-name=robson-cassiano-portfolio` | Lists live deployment status and preview URLs |
