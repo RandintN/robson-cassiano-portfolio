@@ -60,7 +60,11 @@ if (lockedAngular && angularCore !== lockedAngular) {
 const expectedRuntime = fs.existsSync(path.resolve('.node-version'))
   ? fs.readFileSync(path.resolve('.node-version'), 'utf8').trim()
   : null;
-if (expectedRuntime && process.versions.node !== expectedRuntime) {
+// Sob Bun, process.versions.node espelha a versão de compatibilidade do Bun
+// (mais nova que o Node real), então .node-version só faz sentido quando o
+// build roda sob Node de verdade. O requisito de runtime do projeto passa a
+// ser declarado em package.json (engines.bun).
+if (!process.isBun && expectedRuntime && process.versions.node !== expectedRuntime) {
   console.warn(
     `⚠ Build rodando em Node ${process.versions.node}, mas .node-version pede ${expectedRuntime}.`
   );

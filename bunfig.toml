@@ -4,5 +4,8 @@
 exact = true
 lockfile = true
 
+# CI: use `bun install --frozen-lockfile` (ou `bun ci`) para build
+# reprodutível — o Bun não ativa frozen por padrão em CI.
+
 [run]
 silent = false
