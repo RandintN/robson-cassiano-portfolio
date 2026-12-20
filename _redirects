@@ -1,6 +1,12 @@
 # 301 — Consolidação do cluster "Polyworking" (artigos duplicados removidos)
 # Gerado a partir de: git log --diff-filter=D --name-only -- 'content/articles/*.md'
 # Cada slug é listado com e sem trailing slash (Cloudflare Pages faz match exato).
+# Workable: filename truncado sem o sufixo "-internacionais" -> slug canônico.
+/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacion/      /artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/  301
+/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacion       /artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/  301
+# Pinte o Cinza: artigo órfão removido (frontmatter inválido) -> hub de artigos.
+/artigos/pinte-o-cinza/                                                     /artigos/                                                                301
+/artigos/pinte-o-cinza                                                      /artigos/                                                                301
 # Inclui grafias legadas com erro de digitação que chegaram a ser publicadas:
 #   - como-nao-ser-descoberto-e-tirar-vantagem-disso-do-polyworkin (slug truncado)
 #   - como-nao-ser-descoberto-e-tirar-vantagem-do-polyworking      (sem o "disso")
