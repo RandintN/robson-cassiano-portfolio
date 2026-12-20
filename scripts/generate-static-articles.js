@@ -1,28 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { marked } from 'marked';
-
 /*
- * Defesa em profundidade: conteúdo de artigos é markdown autorado, mas o marked
- * passa HTML bruto adiante. Escapar tokens de HTML cru no renderer impede
- * injeção de <script>/on* se algum dia o pipeline alimentar conteúdo de fonte
- * externa (transcripts, auto-publish). Zero impacto no conteúdo atual, que não
- * usa HTML bruto.
+ * Markdown nativo do Bun (Bun.markdown.html), parser Rust com GFM.
+ * API unstable: exige Bun com suporte a Bun.markdown (1.5.0+).
+ * noHtmlBlocks/noHtmlSpans escapa HTML cru como texto (inclui aspas),
+ * defesa em profundidade contra injeção vinda de conteúdo externo.
  */
-const escapeRawHtml = (value) =>
-  String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-
-marked.use({
-  renderer: {
-    html(token) {
-      return escapeRawHtml(token.text);
-    },
-  },
-});
+const renderMarkdown = (source) =>
+  Bun.markdown.html(source, {
+    autolinks: true,
+    noHtmlBlocks: true,
+    noHtmlSpans: true,
+  });
 import {
   buildStaticShell,
   buildArticlesHub,
@@ -83,7 +73,7 @@ const escapeAttr = (value = '') =>
 for (const art of articles) {
   let rawContent = art.content || '';
   rawContent = rawContent.replace(/^#\s+[^\n]+\n+/, '');
-  let articleHtml = marked.parse(rawContent);
+  let articleHtml = renderMarkdown(rawContent);
 
   if (art.youtubeVideoId) {
     const videoCallout = `

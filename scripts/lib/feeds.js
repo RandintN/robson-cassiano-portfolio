@@ -1,6 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { marked } from 'marked';
+/**
+ * Renderização markdown via Bun.markdown.html (parser nativo Rust, GFM).
+ * noHtmlBlocks/noHtmlSpans escapa HTML cru, evitando injeção via conteúdo.
+ */
+const renderMarkdown = (source) =>
+  Bun.markdown.html(source, {
+    autolinks: true,
+    noHtmlBlocks: true,
+    noHtmlSpans: true,
+  });
 
 export const SITE_URL = 'https://eu.robsoncassiano.software';
 export const BLOG_URL = 'https://eu.robsoncassiano.software/artigos/';
@@ -138,7 +147,7 @@ export function resolveEnclosure(article, assetsRoot = path.resolve('src')) {
 
 export function renderArticleFeedHtml(article) {
   const rawContent = String(article?.content || '').replace(/^#\s+[^\n]+\n+/, '');
-  const rendered = absolutizeHtmlUrls(marked.parse(rawContent)).trim();
+  const rendered = absolutizeHtmlUrls(renderMarkdown(rawContent)).trim();
   const canonicalUrl = article?.canonicalUrl || `${SITE_URL}/artigos/${article?.slug}/`;
 
   const parts = [rendered];
