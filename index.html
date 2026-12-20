@@ -71,10 +71,10 @@
 
         const playLabel = this.getAttribute('playlabel') || 'Assistir transmissão';
         this.innerHTML = `
-          <div class="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden cursor-pointer group shadow-2xl border border-slate-800 transition-all">
+          <button type="button" aria-label="${playLabel}" class="relative block w-full aspect-video bg-slate-950 rounded-xl overflow-hidden cursor-pointer group shadow-2xl border border-slate-800 transition-all text-left">
             <img 
               src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" 
-              alt="${playLabel}"
+              alt=""
               loading="lazy"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
             />
@@ -83,7 +83,7 @@
                 <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-          </div>
+          </button>
         `;
 
         this.firstElementChild?.addEventListener('click', (e) => {
@@ -117,21 +117,43 @@
     }
 
     /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
+    html {
+      --scrollbar-thumb: #6a6a7e;
+      --scrollbar-track: #08080a;
+
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
     }
 
-    ::-webkit-scrollbar-track {
-      background: #08080a;
+    /* Legacy fallback for WebKit/Blink browsers */
+    @supports not (scrollbar-color: auto) {
+      html {
+        scrollbar-width: auto;
+      }
+
+      html::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 4px;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background: #967432;
+      }
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: #252530;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #967432;
+    @media (prefers-contrast: more) {
+      html {
+        --scrollbar-thumb: #ffffff;
+        --scrollbar-track: #000000;
+      }
     }
   </style>
 

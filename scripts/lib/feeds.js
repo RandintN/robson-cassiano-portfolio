@@ -187,7 +187,7 @@ export function latestDateOf(articles) {
 }
 
 function sortArticlesDesc(articles) {
-  return [...(articles || [])].sort((a, b) =>
+  return (articles || []).toSorted((a, b) =>
     String(b?.date || '').localeCompare(String(a?.date || ''))
   );
 }

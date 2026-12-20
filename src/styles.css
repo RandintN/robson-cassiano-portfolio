@@ -47,3 +47,85 @@
   --color-gold-primary: #dfb15b;
   --color-gold-glow: rgba(223, 177, 91, 0.15);
 }
+
+/*
+ * Skip link: invisível até receber foco (WCAG 2.4.1 Bypass Blocks).
+ * Fica fora da viewport (top: -100%) e entra quando o usuário atinge o
+ * primeiro elemento focável via teclado.
+ */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-gold);
+  color: var(--color-void);
+  font-weight: 700;
+  transition: inset-block-start 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 1rem;
+}
+
+/*
+ * Seções abaixo da dobra: adia layout/paint até o scroll aproximar (content-visibility).
+ * contain-intrinsic-size evita salto de layout antes do primeiro render.
+ */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2400px;
+}
+
+.deferred-faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1500px;
+}
+
+/* ---------- Browser UI theming (browser-ui-theming / natural-interactions) ---------- */
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-gold);
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-void);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/*
+ * Transformações individuais nos cards (preserva stacking context, evita
+ * recriar contexto só no hover e anima só o que muda).
+ */
+.app-card {
+  translate: 0 0;
+  scale: 1;
+  transition:
+    translate 300ms ease,
+    scale 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.app-card:hover {
+  translate: 0 -4px;
+  scale: 1.01;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

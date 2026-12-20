@@ -7,7 +7,7 @@ export type RoleIcon = 'code' | 'compass' | 'briefcase' | 'language' | 'philosop
   selector: 'app-role-card',
   imports: [TranslatePipe],
   template: `
-    <div class="h-full p-6 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#252530] hover:border-[#dfb15b]/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#dfb15b]/10 flex flex-col justify-between">
+    <div class="h-full p-6 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#252530] hover:border-[#dfb15b]/50 group hover:shadow-2xl hover:shadow-[#dfb15b]/10 app-card flex flex-col justify-between">
       <div>
         <div class="flex items-center gap-3 mb-4">
           <div class="p-3 rounded-xl bg-[#1f1f27] text-[#dfb15b] border border-[#252530] group-hover:bg-[#dfb15b] group-hover:text-[#08080a] group-hover:border-[#dfb15b] transition-all duration-300 shadow-sm">

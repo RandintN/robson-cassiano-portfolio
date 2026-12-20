@@ -2,6 +2,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
+
+/*
+ * Defesa em profundidade: conteúdo de artigos é markdown autorado, mas o marked
+ * passa HTML bruto adiante. Escapar tokens de HTML cru no renderer impede
+ * injeção de <script>/on* se algum dia o pipeline alimentar conteúdo de fonte
+ * externa (transcripts, auto-publish). Zero impacto no conteúdo atual, que não
+ * usa HTML bruto.
+ */
+const escapeRawHtml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+marked.use({
+  renderer: {
+    html(token) {
+      return escapeRawHtml(token.text);
+    },
+  },
+});
 import {
   buildStaticShell,
   buildArticlesHub,

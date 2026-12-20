@@ -7,13 +7,13 @@ import { TranslatePipe } from '../app/pipes/translate.pipe';
   selector: 'app-article-card',
   imports: [TranslatePipe],
   template: `
-    <article class="h-full p-6 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#252530] hover:border-[#dfb15b]/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#dfb15b]/10 flex flex-col justify-between">
+    <article class="h-full p-6 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#252530] hover:border-[#dfb15b]/50 group hover:shadow-2xl hover:shadow-[#dfb15b]/10 app-card flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#dfb15b]/10 text-[#dfb15b] border border-[#dfb15b]/25">
             {{ displayCategory() }}
           </span>
-          <span class="text-xs text-slate-500">{{ displayReadTime() }}</span>
+          <span class="text-xs text-slate-400">{{ displayReadTime() }}</span>
         </div>
 
         <h3 class="text-xl font-bold text-white group-hover:text-[#dfb15b] transition-colors leading-snug mb-3">
@@ -34,7 +34,7 @@ import { TranslatePipe } from '../app/pipes/translate.pipe';
       </div>
 
       <div class="pt-4 border-t border-[#252530] flex items-center justify-between">
-        <span class="text-xs text-slate-500">{{ article().date }}</span>
+        <span class="text-xs text-slate-400">{{ article().date }}</span>
         <a
           [href]="'/artigos/' + article().slug + '/'"
           [attr.aria-label]="('READ_ARTICLE' | translate) + ': ' + displayTitle()"

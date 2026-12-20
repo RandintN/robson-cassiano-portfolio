@@ -1,5 +1,7 @@
 <div class="min-h-screen flex flex-col relative overflow-hidden pb-16 md:pb-0 bg-[#08080a] text-[#f4f4f6]">
 
+  <a href="#conteudo" class="skip-link">{{ 'SKIP_LINK' | translate }}</a>
+
   <!-- Jinkan Ambient Aura / Lighting -->
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
     <div class="absolute top-[-10%] right-[-5%] w-[550px] h-[550px] bg-[#dfb15b]/10 rounded-full blur-[120px] animate-pulse">
@@ -15,7 +17,7 @@
         width="36"
         height="36"
         alt="Robson Cassiano"
-        class="w-9 h-9 object-contain group-hover:scale-105 transition-transform drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
+        class="w-9 h-9 object-contain [scale:1] group-hover:[scale:1.05] transition-[scale] drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
       <div class="flex flex-col">
         <span class="font-bold text-xl tracking-tight text-white">Robson<span class="text-[#dfb15b]">Cassiano</span></span>
         <span class="text-[10px] tracking-widest uppercase font-semibold text-[#967432] font-mono">迅貫 · Jinkan</span>
@@ -23,9 +25,9 @@
     </a>
 
     <div class="flex md:hidden items-center gap-2 text-slate-400">
-      <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
+      <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" [attr.aria-pressed]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
       <span class="text-[#252530]">|</span>
-      <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
+      <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" [attr.aria-pressed]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
     </div>
 
     <!-- gap-x-8 + flex-wrap: com sete itens (mais o seletor de idioma) a linha
@@ -42,9 +44,9 @@
         class="px-5 py-2.5 bg-gradient-to-r from-[#dfb15b] to-[#c99839] text-[#08080a] rounded-full hover:from-[#f6e0a4] hover:to-[#dfb15b] transition-all font-extrabold shadow-lg shadow-[#dfb15b]/20 hover:shadow-[#dfb15b]/35">{{ 'NAV_CONTACT' | translate }}</a>
       
       <div class="flex items-center gap-2 ml-4 border-l border-[#252530] pl-4">
-        <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
+        <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" [attr.aria-pressed]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
         <span class="text-[#252530]">|</span>
-        <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
+        <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" [attr.aria-pressed]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
       </div>
     </nav>
   </header>
@@ -60,7 +62,7 @@
     </ol>
   </nav>
 
-  <main class="flex-grow container mx-auto px-6 pt-10 pb-20">
+  <main id="conteudo" tabindex="-1" class="flex-grow container mx-auto px-6 pt-10 pb-20">
 
     <!-- Hero Section -->
     <article>
@@ -250,6 +252,7 @@
 
         <div class="overflow-x-auto rounded-2xl border border-[#252530] shadow-2xl bg-[#0e0e12]/80 backdrop-blur-md">
           <table class="w-full text-left border-collapse">
+            <caption class="sr-only">{{ 'COMPARISON_TITLE' | translate }}</caption>
             <thead class="bg-[#141418] text-xs uppercase tracking-wider font-semibold text-slate-300">
               <tr>
                 <th scope="col" class="p-5 border-b border-[#252530] text-slate-400">{{ 'COMP_COL_CRITERIA' | translate }}</th>
@@ -260,31 +263,31 @@
             </thead>
             <tbody class="divide-y divide-[#252530] text-sm">
               <tr class="hover:bg-[#16161c]/50 transition-colors">
-                <td class="p-5 font-semibold text-white">{{ 'COMP_ROW1_CRITERIA' | translate }}</td>
+                <th scope="row" class="p-5 font-semibold text-white">{{ 'COMP_ROW1_CRITERIA' | translate }}</th>
                 <td class="p-5 bg-[#dfb15b]/5 font-bold text-[#dfb15b] border-x border-[#dfb15b]/20">{{ 'COMP_ROW1_ROBSON' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW1_BOOTCAMPS' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW1_COURSES' | translate }}</td>
               </tr>
               <tr class="hover:bg-[#16161c]/50 transition-colors">
-                <td class="p-5 font-semibold text-white">{{ 'COMP_ROW2_CRITERIA' | translate }}</td>
+                <th scope="row" class="p-5 font-semibold text-white">{{ 'COMP_ROW2_CRITERIA' | translate }}</th>
                 <td class="p-5 bg-[#dfb15b]/5 font-medium text-slate-200 border-x border-[#dfb15b]/20">{{ 'COMP_ROW2_ROBSON' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW2_BOOTCAMPS' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW2_COURSES' | translate }}</td>
               </tr>
               <tr class="hover:bg-[#16161c]/50 transition-colors">
-                <td class="p-5 font-semibold text-white">{{ 'COMP_ROW3_CRITERIA' | translate }}</td>
+                <th scope="row" class="p-5 font-semibold text-white">{{ 'COMP_ROW3_CRITERIA' | translate }}</th>
                 <td class="p-5 bg-[#dfb15b]/5 font-medium text-slate-200 border-x border-[#dfb15b]/20">{{ 'COMP_ROW3_ROBSON' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW3_BOOTCAMPS' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW3_COURSES' | translate }}</td>
               </tr>
               <tr class="hover:bg-[#16161c]/50 transition-colors">
-                <td class="p-5 font-semibold text-white">{{ 'COMP_ROW4_CRITERIA' | translate }}</td>
+                <th scope="row" class="p-5 font-semibold text-white">{{ 'COMP_ROW4_CRITERIA' | translate }}</th>
                 <td class="p-5 bg-[#dfb15b]/5 font-medium text-slate-200 border-x border-[#dfb15b]/20">{{ 'COMP_ROW4_ROBSON' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW4_BOOTCAMPS' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW4_COURSES' | translate }}</td>
               </tr>
               <tr class="hover:bg-[#16161c]/50 transition-colors">
-                <td class="p-5 font-semibold text-white">{{ 'COMP_ROW5_CRITERIA' | translate }}</td>
+                <th scope="row" class="p-5 font-semibold text-white">{{ 'COMP_ROW5_CRITERIA' | translate }}</th>
                 <td class="p-5 bg-[#dfb15b]/5 font-medium text-slate-200 border-x border-[#dfb15b]/20">{{ 'COMP_ROW5_ROBSON' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW5_BOOTCAMPS' | translate }}</td>
                 <td class="p-5 text-slate-400">{{ 'COMP_ROW5_COURSES' | translate }}</td>
@@ -297,7 +300,7 @@
 
     <!-- Articles & Insights CMS Section (100% Cloudflare & Markdown Native) -->
     <article>
-      <section id="artigos" class="mb-24">
+      <section id="artigos" class="mb-24 deferred-section">
         <div class="text-center max-w-3xl mx-auto mb-10">
           <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#141418] border border-[#dfb15b]/30 text-[#dfb15b] text-xs font-bold mb-3 uppercase tracking-wide">
             <span>✦</span>
@@ -313,6 +316,7 @@
             <button
               type="button"
               (click)="contentService.setCategory(cat)"
+              [attr.aria-pressed]="contentService.selectedCategory() === cat"
               [class.bg-gradient-to-r]="contentService.selectedCategory() === cat"
               [class.from-[#dfb15b]]="contentService.selectedCategory() === cat"
               [class.to-[#c99839]]="contentService.selectedCategory() === cat"
@@ -342,7 +346,7 @@
 
     <!-- FAQ Section for AEO (Expanded with 8 Objections & PAA) -->
     <article>
-      <section id="faq" class="max-w-3xl mx-auto mb-24">
+      <section id="faq" class="max-w-3xl mx-auto mb-24 deferred-faq">
         <div class="text-center mb-10">
           <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#141418] border border-[#dfb15b]/30 text-[#dfb15b] text-xs font-bold mb-3 uppercase tracking-wide">
             <span>✦</span>
@@ -506,7 +510,7 @@
 
       <div class="text-center text-slate-400 text-sm border-t border-[#252530] pt-8 space-y-2">
         <p>&copy; {{ currentYear() }} Simple Software LTDA. {{ 'FOOTER_RIGHTS' | translate }}</p>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-400">
           <a href="/artigos/" class="hover:text-[#dfb15b] transition-colors">Blog</a>
           ·
           <a href="/rss.xml" class="hover:text-[#dfb15b] transition-colors">RSS</a>
