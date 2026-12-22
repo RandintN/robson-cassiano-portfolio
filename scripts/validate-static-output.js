@@ -214,7 +214,10 @@ for (const article of articles) {
   check(`${article.slug}: alternates de markdown/llms`, html.includes(`${article.slug}.md`) && html.includes('llms.txt'));
   check(`${article.slug}: um único <h1>`, count(html, /<h1[\s>]/g) === 1);
   check(`${article.slug}: imagens com alt`, count(html, /<img(?![^>]*\balt=)[^>]*>/g) === 0);
-  check(`${article.slug}: data-lang do SDK`, html.includes(`data-lang="${articleLang === 'en' ? 'en' : 'pt-BR'}"`));
+  check(
+    `${article.slug}: idioma e URL do SDK de captura`,
+    html.includes(`"lang":"${articleLang}"`) && html.includes('capture.robsoncassiano.software/embed.js?v=3')
+  );
   check(`${article.slug}: summary preenchido`, Boolean(article.summary && article.summary.trim()));
   check(`${article.slug}: description 140-160`, article.summary.length >= 140 && article.summary.length <= 160, `${article.summary.length}`);
   const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);

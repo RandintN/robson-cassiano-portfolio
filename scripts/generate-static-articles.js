@@ -514,18 +514,47 @@ ${JSON.stringify(jsonLd, null, 2)}
     <p class="mt-2"><a href="/" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">eu.robsoncassiano.software</a> | <a href="https://global.robsoncassiano.software/" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">global.robsoncassiano.software</a> | <a href="/depoimentos/" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Depoimentos</a> | <a href="/privacidade/" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Política de Privacidade</a> | <a href="/rss.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">RSS</a> | <a href="/atom.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Atom</a></p>
   </footer>
 
-  <!-- Sovereign Cloudflare Lead Capture Modal -->
-  <script 
-    src="https://capture.robsoncassiano.software/embed.js?v=3" 
-    data-site="portfolio"
-    data-source="artigo-${art.slug}"
-    data-mode="modal"
-    data-lang="${articleLang === 'en' ? 'en' : 'pt-BR'}"
-    data-badge="📬 Acesso Exclusivo &amp; E-book Gratuito"
-    data-title="Conquiste Vagas Internacionais de R$ 30k+/mês"
-    data-description="Receba o e-book 7 Passos Simples DEV na Gringa e acompanhe os bastidores de arquitetura de grandes sistemas globais."
-    data-button="Garantir Meu Acesso VIP"
-    defer>
+  <!-- Sovereign Cloudflare Lead Capture Modal (lazy, fora da dobra) -->
+  <script>
+    (() => {
+      const attrs = ${JSON.stringify({
+        site: 'portfolio',
+        source: 'artigo-' + art.slug,
+        mode: 'modal',
+        lang: articleLang === 'en' ? 'en' : 'pt-BR',
+        badge: '📬 Acesso Exclusivo & E-book Gratuito',
+        title: 'Conquiste Vagas Internacionais de R$ 30k+/mês',
+        description: 'Receba o e-book 7 Passos Simples DEV na Gringa e acompanhe os bastidores de arquitetura de grandes sistemas globais.',
+        button: 'Garantir Meu Acesso VIP'
+      })};
+      let loaded = false;
+      const loadCapture = () => {
+        if (loaded) return;
+        loaded = true;
+        const script = document.createElement('script');
+        script.src = 'https://capture.robsoncassiano.software/embed.js?v=3';
+        script.async = true;
+        for (const [key, value] of Object.entries(attrs)) script.setAttribute('data-' + key, value);
+        document.body.appendChild(script);
+      };
+      const trigger = document.querySelector('[data-capture-open]');
+      if (trigger && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            loadCapture();
+          }
+        }, { rootMargin: '300px 0px', threshold: 0 });
+        observer.observe(trigger);
+      }
+      document.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('[data-capture-open]') : null;
+        if (target) loadCapture();
+      });
+      window.addEventListener('scroll', () => {
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 800) loadCapture();
+      }, { passive: true, once: true });
+    })();
   </script>
 </body>
 </html>`;

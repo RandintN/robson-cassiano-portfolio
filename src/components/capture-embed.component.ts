@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, AfterViewInit, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
 import { LanguageService } from '../app/services/language.service';
 
 @Component({
@@ -17,28 +17,55 @@ import { LanguageService } from '../app/services/language.service';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CaptureEmbedComponent implements AfterViewInit {
+export class CaptureEmbedComponent implements AfterViewInit, OnDestroy {
   private readonly languageService = inject(LanguageService);
+  private observer?: IntersectionObserver;
 
   ngAfterViewInit() {
     if (typeof window === 'undefined') return;
 
     const container = document.getElementById('newsletter-container');
-    if (container) {
-      const removeSkeleton = () => {
-        const skeleton = document.getElementById('newsletter-skeleton');
-        if (skeleton) skeleton.remove();
-      };
+    if (!container) return;
 
-      const observer = new MutationObserver(() => {
-        const hasOtherChildren = Array.from(container.children).some((child) => child.id !== 'newsletter-skeleton');
-        if (hasOtherChildren) {
-          removeSkeleton();
-          observer.disconnect();
-        }
-      });
-      observer.observe(container, { childList: true });
+    if (!('IntersectionObserver' in window)) {
+      this.activateCaptureEmbed();
+      return;
     }
+
+    // O formulário fica abaixo da dobra. Carregar o widget e o Turnstile só ao
+    // se aproximar evita ~350 KB de terceiros na carga inicial.
+    this.observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        this.observer?.disconnect();
+        this.observer = undefined;
+        this.activateCaptureEmbed();
+      }
+    }, { rootMargin: '300px 0px', threshold: 0 });
+
+    this.observer.observe(container);
+  }
+
+  ngOnDestroy() {
+    this.observer?.disconnect();
+  }
+
+  private activateCaptureEmbed() {
+    const container = document.getElementById('newsletter-container');
+    if (!container) return;
+
+    const removeSkeleton = () => {
+      const skeleton = document.getElementById('newsletter-skeleton');
+      if (skeleton) skeleton.remove();
+    };
+
+    const mutationObserver = new MutationObserver(() => {
+      const hasOtherChildren = Array.from(container.children).some((child) => child.id !== 'newsletter-skeleton');
+      if (hasOtherChildren) {
+        removeSkeleton();
+        mutationObserver.disconnect();
+      }
+    });
+    mutationObserver.observe(container, { childList: true });
 
     if (document.querySelector('script[src*="capture.robsoncassiano.software/embed.js"]')) {
       return;
@@ -57,10 +84,7 @@ export class CaptureEmbedComponent implements AfterViewInit {
     // carregamento/erro/sucesso) vêm do dicionário do próprio embed.
     script.setAttribute('data-lang', this.languageService.language() === 'en' ? 'en' : 'pt-BR');
 
-    script.onload = () => {
-      const skeleton = document.getElementById('newsletter-skeleton');
-      if (skeleton) skeleton.remove();
-    };
+    script.onload = removeSkeleton;
 
     script.setAttribute('data-badge', this.languageService.translate('NEWSLETTER_BADGE'));
     script.setAttribute('data-title', this.languageService.translate('NEWSLETTER_TITLE'));

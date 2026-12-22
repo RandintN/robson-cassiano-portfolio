@@ -1,4 +1,6 @@
 import { Injectable, signal, effect } from '@angular/core';
+import brTranslations from '../../assets/i18n/br.json';
+import enTranslations from '../../assets/i18n/en.json';
 
 export type Language = 'br' | 'en';
 
@@ -7,11 +9,11 @@ export type Language = 'br' | 'en';
 })
 export class LanguageService {
   private currentLanguage = signal<Language>(this.getInitialLanguage());
-  
-  // Translation maps
+
+  // Bundled dictionaries remove the fetch dependency from the initial render path.
   private translations = signal<Record<Language, Record<string, string>>>({
-    br: {},
-    en: {}
+    br: brTranslations as Record<string, string>,
+    en: enTranslations as Record<string, string>
   });
 
   language = this.currentLanguage.asReadonly();
@@ -54,29 +56,6 @@ export class LanguageService {
       return 'br';
     }
     return 'br';
-  }
-
-  public async loadTranslations(): Promise<void> {
-    try {
-      const [brResponse, enResponse] = await Promise.all([
-        fetch('assets/i18n/br.json'),
-        fetch('assets/i18n/en.json')
-      ]);
-
-      if (!brResponse.ok || !enResponse.ok) {
-        throw new Error(`Failed to fetch translations: br=${brResponse.status}, en=${enResponse.status}`);
-      }
-      
-      const [br, en] = await Promise.all([
-        brResponse.json(),
-        enResponse.json()
-      ]);
-      
-      this.translations.set({ br, en });
-    } catch (e) {
-      console.error('Failed to load translations', e);
-      this.translations.set({ br: {}, en: {} });
-    }
   }
 
   setLanguage(lang: Language) {
