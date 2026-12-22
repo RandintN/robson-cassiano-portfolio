@@ -22,9 +22,9 @@ async function isAuthorized(request: Request, env: Env): Promise<boolean> {
 export default {
   // Disparos agendados na Cloudflare (Crons nativos)
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    const isDailySequenceCron = event.cron === '0 14 * * *' || event.cron === '0 15 * * *';
-    const isLatestLiveCron = event.cron === '0 15 * * MON' || event.cron === '0 15 * * 2';
-    const isRandomArchiveCron = event.cron === '0 15 * * FRI' || event.cron === '0 15 * * 6';
+    const isDailySequenceCron = event.cron === '0 14 * * *';
+    const isLatestLiveCron = event.cron === '0 15 * * MON';
+    const isRandomArchiveCron = event.cron === '0 15 * * FRI';
     const isPublishCron = isLatestLiveCron || isRandomArchiveCron;
 
     // Unknown trigger (including the local manual run, which arrives with an empty

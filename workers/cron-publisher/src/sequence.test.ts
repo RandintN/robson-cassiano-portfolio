@@ -31,10 +31,13 @@ function fakeEnv(sent: SentMessage[]): Env {
     YOUTUBE_REFRESH_TOKEN: '',
     GITHUB_TOKEN: '',
     ADMIN_SECRET: 'segredo-de-teste',
+    ROUTER_SECRET: 'router-secret',
     DB: db as unknown as D1Database,
-    EMAIL: {
-      send: async (message: SentMessage) => {
+    EMAIL_ROUTER: {
+      fetch: async (_input: RequestInfo | URL, init?: RequestInit) => {
+        const message = JSON.parse(String(init?.body ?? '{}')) as SentMessage;
         sent.push(message);
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
       },
     },
   };

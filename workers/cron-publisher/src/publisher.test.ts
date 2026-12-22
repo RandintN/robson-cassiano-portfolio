@@ -87,10 +87,13 @@ function createMockEnv(state: MockDbState): Env {
     GEMINI_API_KEY: 'gemini-secret-key',
     GEMINI_MODEL: 'gemini-3.8-flash',
     ADMIN_SECRET: 'admin-secret',
+    ROUTER_SECRET: 'router-secret',
     DB: db as unknown as D1Database,
-    EMAIL: {
-      send: async (msg: { to: string; subject: string }) => {
+    EMAIL_ROUTER: {
+      fetch: async (_input: RequestInfo | URL, init?: RequestInit) => {
+        const msg = JSON.parse(String(init?.body ?? '{}')) as { to: string; subject: string };
         state.sentEmails.push({ to: msg.to, subject: msg.subject });
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
       },
     },
   };

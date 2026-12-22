@@ -2,7 +2,13 @@ import { describe, it, expect } from 'bun:test';
 import { processBroadcast } from './broadcast';
 import { Env } from './types';
 
-function fakeEnv(onHtml?: (html: string) => void): Env {
+interface SentEmailPayload {
+  html?: string;
+  text?: string;
+  to?: string;
+}
+
+function fakeEnv(onMessage?: (message: SentEmailPayload) => void): Env {
   const db = {
     prepare: (sql: string) => ({
       bind: () => ({
@@ -22,11 +28,14 @@ function fakeEnv(onHtml?: (html: string) => void): Env {
     YOUTUBE_CLIENT_SECRET: '',
     YOUTUBE_REFRESH_TOKEN: '',
     GITHUB_TOKEN: '',
+    ADMIN_SECRET: 'segredo-de-teste',
+    ROUTER_SECRET: 'router-secret',
     DB: db as unknown as D1Database,
-    EMAIL: {
-      send: async (message: { html: string }) => {
-        onHtml?.(message.html);
-        return undefined;
+    EMAIL_ROUTER: {
+      fetch: async (_input: RequestInfo | URL, init?: RequestInit) => {
+        const message = JSON.parse(String(init?.body ?? '{}')) as SentEmailPayload;
+        onMessage?.(message);
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
       },
     },
   };
@@ -48,8 +57,8 @@ describe('Broadcast', () => {
 
   it('deve escapar o & da URL no href sem perder o destino', async () => {
     let html = '';
-    const env = fakeEnv((value) => {
-      html = value;
+    const env = fakeEnv((message) => {
+      html = message.html ?? '';
     });
 
     const result = await processBroadcast(env, {
@@ -101,14 +110,10 @@ describe('Broadcast', () => {
   it('deve aceitar domínio autorizado e renderizar campanha de Black Friday sem travessões', async () => {
     let sentHtml = '';
     let sentText = '';
-    const env = fakeEnv();
-    env.EMAIL = {
-      send: async (message: { html: string; text?: string }) => {
-        sentHtml = message.html;
-        sentText = message.text || '';
-        return undefined;
-      },
-    };
+    const env = fakeEnv((message) => {
+      sentHtml = message.html ?? '';
+      sentText = message.text ?? '';
+    });
 
     const result = await processBroadcast(env, {
       mode: 'campaign',
@@ -161,16 +166,19 @@ describe('Broadcast', () => {
       YOUTUBE_CLIENT_SECRET: '',
       YOUTUBE_REFRESH_TOKEN: '',
       GITHUB_TOKEN: '',
+      ADMIN_SECRET: 'segredo-de-teste',
+      ROUTER_SECRET: 'router-secret',
       DB: {
         prepare: () => {
           dbCalled = true;
           throw new Error('DB não deve ser consultado em testMode');
         },
       } as unknown as D1Database,
-      EMAIL: {
-        send: async (message: { to: string }) => {
-          sentTo = message.to;
-          return undefined;
+      EMAIL_ROUTER: {
+        fetch: async (_input: RequestInfo | URL, init?: RequestInit) => {
+          const message = JSON.parse(String(init?.body ?? '{}')) as { to?: string };
+          sentTo = message.to ?? '';
+          return new Response(JSON.stringify({ success: true }), { status: 200 });
         },
       },
     };
@@ -224,9 +232,11 @@ describe('Broadcast', () => {
       YOUTUBE_CLIENT_SECRET: '',
       YOUTUBE_REFRESH_TOKEN: '',
       GITHUB_TOKEN: '',
+      ADMIN_SECRET: 'segredo-de-teste',
+      ROUTER_SECRET: 'router-secret',
       DB: db as unknown as D1Database,
-      EMAIL: {
-        send: async () => undefined,
+      EMAIL_ROUTER: {
+        fetch: async () => new Response(JSON.stringify({ success: true }), { status: 200 }),
       },
     };
 

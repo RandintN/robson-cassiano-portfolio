@@ -12,12 +12,10 @@ export interface Env {
   ADMIN_SECRET?: string;
   AI?: any;
   DB?: D1Database;
-  EMAIL?: {
-    send: (message: any) => Promise<any>;
-  };
   EMAIL_ROUTER?: {
     fetch: typeof fetch;
   };
+  ROUTER_SECRET?: string;
 }
 
 export type PublishMode = 'LATEST_LIVE' | 'RANDOM_ARCHIVE' | 'AUTO';

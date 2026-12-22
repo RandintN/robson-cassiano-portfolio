@@ -44,7 +44,7 @@ This project is a high-performance **Portfolio + Sovereign Headless CMS + Email 
 | **Development Server** | `bun run dev` (or `ng serve`) | Starts the Angular local development server at `http://localhost:3000` |
 | **Sync Content & Sitemap** | `bun run sync` | Synchronizes Markdown articles to JSON and regenerates `sitemap.xml` |
 | **Full Build (SSG + Angular)** | `bun run build` | Runs `build:css` $\rightarrow$ `sync-content` $\rightarrow$ `ng build` $\rightarrow$ `generate-static-articles` $\rightarrow$ `validate-static-output` (requires Bun >= 1.5.0, see `engines.bun` in `package.json`) |
-| **Deploy to Cloudflare Pages** | Automatic via GitHub integration (branch `master`) | Builds on push with `bun run build` and deploys; fallback: `bun run pages:deploy` |
+| **Deploy to Cloudflare Pages** | Automatic via GitHub integration (branch `master`) | Builds on push with `bun install --frozen-lockfile && bun run build` and deploys; fallback: `bun run pages:deploy` |
 | **Local Pages & Functions Dev**| `bun run pages:dev` | Simulates Cloudflare Pages, Edge Functions, and D1 locally with Wrangler |
 | **Check Cloudflare Deploys** | `bunx wrangler pages deployment list --project-name=robson-cassiano-portfolio` | Lists live deployment status and preview URLs |
 

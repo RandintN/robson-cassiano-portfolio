@@ -49,24 +49,21 @@ export async function isTimingSafeEqual(a: string, b: string): Promise<boolean> 
 /**
  * Uma única origem de segredo para assinar e verificar.
  *
- * Antes havia três fallbacks diferentes: a geração usava
- * 'default-fallback-secret-for-tokens', os chamadores passavam 'secret-token-key' e
- * a verificação pulava a checagem quando não havia segredo. O resultado era token
- * decorativo: sem ADMIN_SECRET nada era validado.
+ * Sem ADMIN_SECRET/CRON_SECRET o descadastro falha fechado: não existe segredo
+ * fixo de fallback e nenhum chamador pode gerar ou aceitar token sem configuração.
  */
-// Const, não função: index.ts faz `export *`, e o runtime de Workers só aceita
-// função ou ExportedHandler entre os named exports do módulo de entrada.
-const TOKEN_SECRET_FALLBACK = 'secret-token-key';
-
-export function resolveTokenSecret(env: { ADMIN_SECRET?: string; CRON_SECRET?: string }): string {
-  return env.ADMIN_SECRET || env.CRON_SECRET || TOKEN_SECRET_FALLBACK;
+export function resolveTokenSecret(env: { ADMIN_SECRET?: string; CRON_SECRET?: string }): string | null {
+  return env.ADMIN_SECRET || env.CRON_SECRET || null;
 }
 
 export async function generateUnsubscribeToken(email: string, secret: string): Promise<string> {
+  if (!secret) {
+    throw new Error('Segredo de assinatura de descadastro não configurado.');
+  }
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
     'raw',
-    encoder.encode(secret || TOKEN_SECRET_FALLBACK),
+    encoder.encode(secret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign']
@@ -83,7 +80,7 @@ export async function generateUnsubscribeToken(email: string, secret: string): P
 }
 
 export async function verifyUnsubscribeToken(email: string, token: string, secret: string): Promise<boolean> {
-  if (!token || !email) return false;
+  if (!token || !email || !secret) return false;
   const expected = await generateUnsubscribeToken(email, secret);
   return isTimingSafeEqual(token, expected);
 }

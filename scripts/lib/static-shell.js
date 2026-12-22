@@ -12,6 +12,8 @@
  * depending on the Tailwind bundle, which only covers classes the app uses.
  */
 
+import { FAQ_NUMBERS, PROOF_NUMBERS, SOCIAL_LINKS, buildNavItems } from '../../src/app/site-data.ts';
+
 export const stripHtml = (value) => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const escapeHtml = (value) =>
@@ -36,16 +38,6 @@ export const shellInline = (value) =>
     .replace(/<(?!\/?span\b)[^>]*>/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
-
-const faqKeys = (t) => {
-  const keys = [];
-  let i = 1;
-  while (t(`FAQ_Q${i}`) !== `FAQ_Q${i}`) {
-    keys.push(i);
-    i += 1;
-  }
-  return keys;
-};
 
 const SHELL_CSS = `
 #static-shell{background-color:#08080a;color:#f4f4f6;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;min-height:100vh}
@@ -94,14 +86,9 @@ const SHELL_CSS = `
 
 const socialLinks = (lang) => {
   const links = [
-    ['LinkedIn', 'https://www.linkedin.com/in/robsoncassiano-software/'],
-    ['GitHub', 'https://github.com/randintn'],
-    ['YouTube', 'https://www.youtube.com/@RobsonCassianoSoftware'],
-    ['Instagram', 'https://www.instagram.com/robsoncassiano.software/'],
-    ['X / Twitter', 'https://x.com/RobsonDev'],
+    ...SOCIAL_LINKS.map((social) => [social.name, social.url]),
+    [lang === 'en' ? 'Mentorship' : 'Mentoria', 'https://global.robsoncassiano.software/'],
   ];
-  const mentor = lang === 'en' ? 'Mentorship' : 'Mentoria';
-  links.push([mentor, 'https://global.robsoncassiano.software/']);
   return links.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('\n        ');
 };
 
@@ -111,15 +98,7 @@ const socialLinks = (lang) => {
  */
 export function buildStaticShell({ lang, t, articles, translations = {} }) {
   const isEn = lang === 'en';
-  // Terceiro elemento opcional: hreflang, usado pelos destinos que não têm
-  // equivalente no idioma corrente (ex.: /depoimentos/ só existe em português).
-  const navItems = [
-    ['#sobre', t('NAV_ABOUT')],
-    ['#artigos', t('NAV_ARTICLES')],
-    [isEn ? '/en/testimonials/' : '/depoimentos/', t('NAV_TESTIMONIALS'), isEn ? 'en' : 'pt-BR'],
-    ['#faq', t('NAV_FAQ')],
-    ['#contato', t('NAV_CONTACT')],
-  ];
+  const navItems = buildNavItems(lang).map((item) => [item.href, t(item.labelKey), item.hreflang]);
   const nav = navItems
     .map(([href, label, hreflang]) => `<a href="${href}"${hreflang ? ` hreflang="${hreflang}"` : ''}>${escapeHtml(stripHtml(label))}</a>`)
     .join('\n          ');
@@ -128,7 +107,7 @@ export function buildStaticShell({ lang, t, articles, translations = {} }) {
     ? '<a href="/" hreflang="pt-BR" title="Ler o portfólio em português">PT</a>'
     : '<a href="/en/" hreflang="en" title="Read the English portfolio">EN</a>';
 
-  const proofItems = [1, 2, 3, 4]
+  const proofItems = PROOF_NUMBERS
     .filter((i) => t(`PROOF_${i}_VALUE`) !== `PROOF_${i}_VALUE`)
     .map(
       (i) =>
@@ -153,7 +132,8 @@ export function buildStaticShell({ lang, t, articles, translations = {} }) {
     })
     .join('\n');
 
-  const faq = faqKeys(t)
+  const faq = FAQ_NUMBERS
+    .filter((i) => t(`FAQ_Q${i}`) !== `FAQ_Q${i}`)
     .map(
       (i) =>
         `        <div>\n          <h3>${escapeHtml(stripHtml(t(`FAQ_Q${i}`)))}</h3>\n          <p>${escapeHtml(stripHtml(t(`FAQ_A${i}`)))}</p>\n        </div>`

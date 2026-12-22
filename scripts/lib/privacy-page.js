@@ -265,8 +265,11 @@ ${JSON.stringify(jsonLd, null, 2)}
     <p>
       Todo e-mail enviado contém um link de <strong>descadastro em um clique</strong>, compatível com
       o padrão <code>RFC 8058</code> (o botão nativo "Cancelar inscrição" dos principais provedores).
-      O efeito é imediato. Também é possível se descadastrar por este endereço:
-      <a href="https://eu.robsoncassiano.software/api/unsubscribe?email=">eu.robsoncassiano.software/api/unsubscribe</a>.
+      O link carrega um token assinado para o seu endereço. Abrir o link por GET exibe uma página de
+      confirmação sem alterar o cadastro; o botão nativo do provedor ou o formulário de confirmação
+      envia um POST e conclui o descadastro. Se precisar solicitar o descadastro manualmente,
+      escreva para
+      <a href="mailto:contato@robsoncassiano.software">contato@robsoncassiano.software</a>.
     </p>
 
     <h2>10. Segurança</h2>

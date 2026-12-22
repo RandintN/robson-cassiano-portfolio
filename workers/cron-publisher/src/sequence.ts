@@ -16,6 +16,9 @@ export async function processSequenceDispatch(env: Env): Promise<{
   }
 
   const secret = resolveTokenSecret(env);
+  if (!secret) {
+    throw new Error('ADMIN_SECRET ou CRON_SECRET não configurado para assinar links de descadastro.');
+  }
 
   // 0. Trava de concorrência em nível de execução
   // Remove locks expirados (mais de 10 minutos) antes da checagem
@@ -196,6 +199,9 @@ export async function previewSequenceStep(
   }
 
   const secret = resolveTokenSecret(env);
+  if (!secret) {
+    throw new Error('ADMIN_SECRET ou CRON_SECRET não configurado para assinar links de descadastro.');
+  }
   const firstName = body.name ? escapeHtml(body.name.split(' ')[0]) : 'dev';
   const token = await generateUnsubscribeToken(body.email, secret);
   const unsubLink = `https://eu.robsoncassiano.software/api/unsubscribe?email=${encodeURIComponent(body.email)}&token=${token}`;

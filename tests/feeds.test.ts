@@ -159,8 +159,9 @@ describe('Geração de feeds RSS 2.0 e Atom 1.0', () => {
     expect(rss).toContain('href="https://eu.robsoncassiano.software/artigos/artigo-dois/"');
     expect(rss).not.toContain('<h1>Título repetido</h1>');
 
-    // Proteção de CDATA contra ]]>
-    expect(rss).toContain(']]]]><![CDATA[>');
+    // O parser Markdown escapa '>' no conteúdo; a quebra de ]]> é coberta por wrapCdata.
+    expect(rss).toContain('antes ]]&gt; depois');
+    expect(rss).not.toContain('antes ]]> depois');
 
     // Enclosure presente apenas para artigo-um.jpg
     expect(rss.match(/<enclosure /g)?.length).toBe(1);

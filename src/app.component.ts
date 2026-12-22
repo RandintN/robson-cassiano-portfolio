@@ -1,55 +1,42 @@
-import { Component, signal, inject, effect, computed, ChangeDetectionStrategy } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
-import { RoleCardComponent } from './components/role-card.component';
-import { ArticleCardComponent } from './components/article-card.component';
+import { Component, inject, effect, ChangeDetectionStrategy } from '@angular/core';
 import { CaptureEmbedComponent } from './components/capture-embed.component';
-import { LanguageService, Language } from './app/services/language.service';
-import { ContentService } from './app/services/content.service';
+import { SiteHeaderComponent } from './components/site-header.component';
+import { HeroSectionComponent } from './components/hero-section.component';
+import { PhilosophySectionComponent } from './components/philosophy-section.component';
+import { RolesSectionComponent } from './components/roles-section.component';
+import { ComparisonSectionComponent } from './components/comparison-section.component';
+import { ArticlesSectionComponent } from './components/articles-section.component';
+import { FaqSectionComponent } from './components/faq-section.component';
+import { SiteFooterComponent } from './components/site-footer.component';
+import { LanguageService } from './app/services/language.service';
 import { TranslatePipe } from './app/pipes/translate.pipe';
+import { FAQ_NUMBERS } from './app/site-data';
 import { Title, Meta } from '@angular/platform-browser';
-
-export type SocialPlatform = 'linkedin' | 'github' | 'instagram' | 'youtube' | 'twitter';
-
-interface SocialLink {
-  id: SocialPlatform;
-  name: string;
-  url: string;
-}
 
 @Component({
   selector: 'app-root',
   imports: [
-    NgOptimizedImage,
-    RoleCardComponent,
-    ArticleCardComponent,
+    SiteHeaderComponent,
+    HeroSectionComponent,
+    PhilosophySectionComponent,
+    RolesSectionComponent,
+    ComparisonSectionComponent,
+    ArticlesSectionComponent,
+    FaqSectionComponent,
+    SiteFooterComponent,
     CaptureEmbedComponent,
-    TranslatePipe
+    TranslatePipe,
   ],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
   private languageService = inject(LanguageService);
   private titleService = inject(Title);
   private metaService = inject(Meta);
-  readonly contentService = inject(ContentService);
 
-  currentYear = signal(new Date().getFullYear());
   currentLanguage = this.languageService.language;
-  readonly navPrefix = computed(() => this.currentLanguage() === 'en' ? '/en/' : '');
-  readonly testimonialsUrl = computed(() => this.currentLanguage() === 'en' ? '/en/testimonials/' : '/depoimentos/');
-  readonly testimonialsHreflang = computed(() => this.currentLanguage() === 'en' ? 'en' : 'pt-BR');
-
-  profileImage = signal('https://storage.robsoncassiano.software/Robson-Cassiano.webp');
   fullCanonicalImageUrl = 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
-
-  socials = signal<SocialLink[]>([
-    { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/robsoncassiano-software/' },
-    { id: 'github', name: 'GitHub', url: 'https://github.com/randintn' },
-    { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/robsoncassiano.software/' },
-    { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@RobsonCassianoSoftware' },
-    { id: 'twitter', name: 'Twitter / X', url: 'https://x.com/RobsonDev' }
-  ]);
 
   constructor() {
     effect(() => {
@@ -234,17 +221,7 @@ export class AppComponent {
       }
     };
 
-    const faqQuestions = [
-      { q: 'FAQ_Q1', a: 'FAQ_A1' },
-      { q: 'FAQ_Q2', a: 'FAQ_A2' },
-      { q: 'FAQ_Q3', a: 'FAQ_A3' },
-      { q: 'FAQ_Q4', a: 'FAQ_A4' },
-      { q: 'FAQ_Q5', a: 'FAQ_A5' },
-      { q: 'FAQ_Q6', a: 'FAQ_A6' },
-      { q: 'FAQ_Q7', a: 'FAQ_A7' },
-      { q: 'FAQ_Q8', a: 'FAQ_A8' },
-      { q: 'FAQ_Q9', a: 'FAQ_A9' }
-    ];
+    const faqQuestions = FAQ_NUMBERS.map((n) => ({ q: `FAQ_Q${n}`, a: `FAQ_A${n}` }));
 
     const faqSchema = {
       "@type": "FAQPage",
@@ -284,9 +261,5 @@ export class AppComponent {
       "@context": "https://schema.org",
       "@graph": [profilePageSchema, organizationSchema, programSchema, faqSchema, breadcrumbSchema]
     });
-  }
-
-  changeLanguage(lang: Language) {
-    this.languageService.setLanguage(lang);
   }
 }

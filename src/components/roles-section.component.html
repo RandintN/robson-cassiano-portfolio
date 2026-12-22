@@ -1,0 +1,44 @@
+    <!-- Roles Grid (SVGs Inlined) -->
+    <article>
+      <section id="atuacao" class="mb-24">
+        <h2 class="text-3xl font-bold mb-10 text-white text-center">{{ 'ROLES_TITLE' | translate }}</h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <app-role-card [title]="'ROLE_SOFTWARE_ENGINEER_TITLE' | translate" icon="code">
+            {{ 'ROLE_SOFTWARE_ENGINEER_DESC' | translate }}
+          </app-role-card>
+
+          <app-role-card [title]="'ROLE_MENTOR_TITLE' | translate" icon="compass"
+            link="https://global.robsoncassiano.software/"
+            [linkText]="'ROLE_MENTOR_LINK_TEXT' | translate">
+            {{ 'ROLE_MENTOR_DESC' | translate }}
+          </app-role-card>
+
+          <app-role-card [title]="'ROLE_ENTREPRENEUR_TITLE' | translate" icon="briefcase"
+            link="https://www.linkedin.com/company/simple-software-sa/"
+            [linkText]="'ROLE_ENTREPRENEUR_LINK_TEXT' | translate">
+            <span [innerHTML]="'ROLE_ENTREPRENEUR_DESC' | translate"></span>
+          </app-role-card>
+
+          <app-role-card [title]="'ROLE_TEACHER_TITLE' | translate" icon="language"
+            link="https://payfast.greenn.com.br/76109/offer/2RMfq0?ch_id=14454&b_id_1=56463&b_offer_1=Em9QkN"
+            [linkText]="'ROLE_TEACHER_LINK_TEXT' | translate">
+            {{ 'ROLE_TEACHER_DESC' | translate }}
+          </app-role-card>
+
+          <app-role-card [title]="'ROLE_PHILOSOPHER_TITLE' | translate" icon="philosophy"
+            link="https://www.academiatlantico.com.br/"
+            [linkText]="'ROLE_PHILOSOPHER_LINK_TEXT' | translate">
+            {{ 'ROLE_PHILOSOPHER_DESC' | translate }}
+          </app-role-card>
+
+          <div
+            class="h-full p-6 rounded-2xl border border-dashed border-[#252530] bg-[#0e0e12]/40 flex items-center justify-center text-center group hover:border-[#dfb15b]/50 transition-colors">
+            <div>
+              <div class="text-4xl text-slate-700 mb-2 group-hover:text-[#dfb15b] transition-colors">+</div>
+              <p class="text-slate-400 font-medium group-hover:text-slate-300 transition-colors">{{ 'ROLE_LEARNING' | translate }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>

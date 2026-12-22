@@ -238,6 +238,9 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
   const safeTitle = escapeHtml(body.title ? body.title.trim() : body.subject.trim());
   const safePreviewText = escapeHtml(body.previewText ? body.previewText.trim() : '');
   const secret = resolveTokenSecret(env);
+  if (!secret) {
+    throw new Error('ADMIN_SECRET ou CRON_SECRET não configurado para assinar links de descadastro.');
+  }
 
   if (body.testEmail !== undefined) {
     const testEmail = body.testEmail.trim();

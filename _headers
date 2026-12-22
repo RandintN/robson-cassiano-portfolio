@@ -46,6 +46,12 @@
 /artigos/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/depoimentos/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacidade/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /en/*
   Cache-Control: public, max-age=0, must-revalidate
 

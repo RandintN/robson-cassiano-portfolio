@@ -48,7 +48,7 @@ build:css  →  sync-content.js  →  ng build  →  generate-static-articles.js
 - `functions/api/subscribe.ts`, `unsubscribe.ts`, `broadcast.ts` — lead capture and dispatch.
 - `functions/_middleware.ts` — content negotiation, CORS preflight, `Vary: Accept`.
 - `workers/cron-publisher` — scheduled publishing, 7-day drip sequence, broadcast, unsubscribe.
-- `workers/email-router` — inbound email routing.
+- `workers/email-router` — envio de e-mail autenticado por service binding.
 
 ### 4. Caching (`_headers`)
 
@@ -69,6 +69,7 @@ zone-level Browser Cache TTL caps the un-hashed `/assets/css/styles.css` at 4 ho
 | Dev server | `bun run dev` |
 | Sync content + sitemap + catalogs | `bun run sync` |
 | Full build (SSG included) | `bun run build` |
+| CI build with frozen lockfile | `bun run build:ci` |
 | Regenerate OG images (needs ImageMagick, run **after** sync) | `bun run og:images` |
 | Deploy to Cloudflare Pages | `bun run pages:deploy` |
 | Local Pages + Functions emulation | `bun run pages:dev` |
@@ -132,17 +133,23 @@ Portuguese-only today, so article pages declare `pt-BR` + `x-default` without an
 
 ## ⚠️ Operational notes
 
-1. **Build/deploy runs on the Cloudflare Pages Git integration.** There is no GitHub Actions
-   workflow on purpose — do not recreate one.
-2. A production deploy takes ~1 minute; the new alias can serve stale HTML until propagation
+1. **Build/deploy runs on the Cloudflare Pages Git integration.** Configure the Pages build
+   command as `bun install --frozen-lockfile && bun run build` (same as `bun run build:ci`).
+   There is no GitHub Actions workflow on purpose; do not recreate one.
+2. **Worker secrets.** O `email-router` só aceita chamadas via service binding e exige
+   `ROUTER_SECRET` no header `Authorization: Bearer`. Configure o mesmo valor com
+   `bunx wrangler secret put ROUTER_SECRET` em `workers/email-router` e
+   `workers/cron-publisher`. O descadastro exige token HMAC e falha fechado quando
+   `ADMIN_SECRET`/`CRON_SECRET` não está configurado.
+3. A production deploy takes ~1 minute; the new alias can serve stale HTML until propagation
    finishes. Re-check with a cache-busting query before assuming a bug.
-3. **Two images still carry a pre-`_headers`-rewrite cached response**
+4. **Two images still carry a pre-`_headers`-rewrite cached response**
    (`/assets/images/Robson-Cassiano.webp`, `/assets/icons/logo-header.webp` →
    `max-age=31536000, must-revalidate, immutable`). Harmless (ETag revalidation), but the only fix
    is a purge: Cloudflare dashboard → Caching → Purge by URL, or a token with the `cache_purge` scope.
-4. `scripts/publish-transcript.ts` is intentionally untracked; it requires `ZERNIO_API_KEY` from
+5. `scripts/publish-transcript.ts` is intentionally untracked; it requires `ZERNIO_API_KEY` from
    the environment (Bun loads `.env`) and must never carry a hardcoded key.
-5. OG images are **not** part of `build`; run `bun run og:images` after `sync` when titles change.
+6. OG images are **not** part of `build`; run `bun run og:images` after `sync` when titles change.
 
 ## 🔗 Related documents
 

@@ -14,7 +14,7 @@
     "db:backup": "bunx wrangler d1 export robson-cassiano-portfolio-db --remote --output=backup-d1.sql",
     "og:images": "bun scripts/generate-og-images.js",
     "build": "bun run build:css && bun scripts/sync-content.js && bunx ng build && bun scripts/generate-static-articles.js && bun scripts/validate-static-output.js",
-    "deploy": "bunx ng build --base-href /robson-cassiano-portfolio/",
+    "build:ci": "bun install --frozen-lockfile && bun run build",
     "pages:deploy": "bun run build && bunx wrangler pages deploy dist --project-name=robson-cassiano-portfolio --branch=master",
     "pages:dev": "bunx wrangler pages dev dist",
     "yt:transcript": "bun run scripts/fetch-youtube-transcript.ts",
@@ -33,10 +33,11 @@
     "googleapis": "^176.0.0",
     "mimetext": "^3.0.28",
     "rxjs": "^7.8.2",
-    "tailwindcss": "latest"
+    "tailwindcss": "4.1.18"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260825.1",
+    "@tailwindcss/cli": "4.1.18",
     "@types/node": "^22.14.0",
     "typescript": "^5.9.0",
     "vite": "^6.2.0",

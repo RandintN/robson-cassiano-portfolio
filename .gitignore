@@ -40,6 +40,34 @@ __pycache__/
 *.pyc
 
 .wrangler
+.cloudflare
 
 # Dump do D1 (contém dado pessoal, nunca versionar)
 backup-*.sql
+
+# Local operational residue (one-off scripts, sandbox, agent tooling, exports and ad creatives)
+.claude/
+sandbox/
+skills-lock.json
+/usuarios_ativos.csv
+/paas_export_dev na gringa.csv
+/almir-community-win-3weeks.jpg
+/diego-community-win-9k.jpg
+/gustavo-community-win-8k.jpg
+/jinkan-double-guarantee.jpg
+/.agents/skills/modern-web-guidance/
+/.agents/skills/regras-de-linguagem/
+/scripts/delete-scheduled-posts.ts
+/scripts/deploy-meta-ad-variation1.ts
+/scripts/export-active-users.ts
+/scripts/publish-campaign.ts
+/scripts/publish-transcript.ts
+/scripts/schedule-ats-posts.ts
+/scripts/schedule-interview-series.ts
+/scripts/schedule-zernio-series.ts
+/src/assets/images/almir-community-win-3weeks.jpg
+/src/assets/images/diego-community-win-9k.jpg
+/src/assets/images/gustavo-community-win-8k.jpg
+/src/assets/images/jinkan_ad_creative_holst_4x5.png
+/src/assets/images/jinkan_ad_creative_pastel_4x5.png
+/src/assets/images/youtube-thumbnail-zernio.jpg
