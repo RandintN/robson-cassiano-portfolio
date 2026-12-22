@@ -1,6 +1,6 @@
 ---
-title: "Robson Cassiano | Senior Java Backend Engineer & Enterprise Architect"
-description: "Executive and technical profile of Robson Cassiano: Senior Java Backend Engineer, Distributed Systems Architect, Polyglot, and Founder of Simple Software LTDA."
+title: "Robson Cassiano: Senior Java Backend Engineer | 2026"
+description: "Senior Software Engineer with 10+ years architecting high-throughput Java/Spring systems and resilient PostgreSQL databases for global enterprises."
 image: "https://storage.robsoncassiano.software/Robson-Cassiano.webp"
 canonical: "https://eu.robsoncassiano.software/en/"
 author: "Robson Cassiano"

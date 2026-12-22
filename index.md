@@ -1,6 +1,6 @@
 ---
 title: Robson Cassiano: Dev Java Sênior & Mentor 30k+ | 2026
-description: Duvida das qualificações? Conheça Robson Cassiano: Dev Java Sênior, Mentor Global 30k+, Poliglota e Fundador. Veja cases, stack e resultados comprovados!
+description: Engenheiro Java sênior e mentor de carreiras internacionais. Veja cases reais, arquitetura backend, entrevistas em inglês e o método para contratos em dólar.
 image: https://raw.githubusercontent.com/SimpleSoftwareLTDA/treinamento-descomplica-dev-na-gringa/refs/heads/master/img/mentor/robson-cassiano-mentor.jpg
 canonical: https://eu.robsoncassiano.software/
 author: Robson Cassiano

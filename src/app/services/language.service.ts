@@ -19,13 +19,10 @@ export class LanguageService {
   language = this.currentLanguage.asReadonly();
 
   constructor() {
-    // Persist language choice and sync HTML lang attribute
+    // Sync HTML lang attribute with the active language
     effect(() => {
       const lang = this.currentLanguage();
       if (typeof window !== 'undefined') {
-        try {
-          localStorage.setItem('preferred-language', lang);
-        } catch (e) {}
         document.documentElement.lang = lang === 'br' ? 'pt-BR' : 'en';
       }
     });
@@ -39,21 +36,11 @@ export class LanguageService {
   }
 
   private getInitialLanguage(): Language {
-    if (typeof window !== 'undefined') {
-      // 1. Prioridade máxima: URL direta (/en -> 'en')
-      if (window.location.pathname.startsWith('/en')) {
-        return 'en';
-      }
-
-      // 2. Preferência salva anteriormente
-      try {
-        const saved = localStorage.getItem('preferred-language');
-        if (saved === 'br' || saved === 'en') return saved as Language;
-        if (saved === 'pt') return 'br';
-      } catch (e) {}
-
-      // 3. Raiz padrão em Português para alinhamento estrito de canonical e hreflang
-      return 'br';
+    // A rota é a fonte de verdade do idioma: /en/ é inglês, / é português.
+    // Preferência salva em localStorage não pode trocar o idioma da raiz, pois
+    // o Angular reescreveria title/description do PT com a copy EN.
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/en')) {
+      return 'en';
     }
     return 'br';
   }

@@ -9,7 +9,7 @@ Este documento consolida a arquitetura completa de autoridade orgânica, captura
 
 ### Meta Tags de CTR Boost
 - **Title Tag**: `Robson Cassiano: Dev Java Sênior & Mentor 30k+ | 2026` (58 caracteres, ano corrente, palavra-chave primária e proposta de valor).
-- **Meta Description**: `Duvida das qualificações? Conheça Robson Cassiano: Dev Java Sênior, Mentor Global 30k+, Poliglota e Fundador. Veja cases, stack e resultados comprovados!` (153 caracteres, verbo de ação, quebra de objeção e CTA).
+- **Meta Description**: `Engenheiro Java sênior e mentor de carreiras internacionais. Veja cases reais, arquitetura backend, entrevistas em inglês e o método para contratos em dólar.` (157 caracteres, proposta de valor e CTA).
 - **Meta Robots**: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`
 - **Canonical URL**: `https://eu.robsoncassiano.software/`
 - **Multilingual Alternates**: `hreflang="pt"`, `hreflang="en"`, `hreflang="x-default"`.

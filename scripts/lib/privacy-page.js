@@ -215,7 +215,6 @@ ${JSON.stringify(jsonLd, null, 2)}
       <tbody>
         <tr><td><code>__cf_bm</code> e correlatos</td><td>Cookie de segurança</td><td>Distingue tráfego humano de automatizado. Definido pela Cloudflare.</td></tr>
         <tr><td>Cloudflare Turnstile</td><td>Desafio anti-robô</td><td>Protege o formulário de inscrição contra envio automatizado, processando sinais do dispositivo no momento do desafio.</td></tr>
-        <tr><td><code>preferred-language</code></td><td>Armazenamento local</td><td>Lembra o idioma escolhido (português ou inglês).</td></tr>
         <tr><td><code>rc_embed_subscribed</code>, <code>rc_embed_dismissed</code></td><td>Armazenamento local</td><td>Evita exibir novamente o formulário ou o convite já respondido/dispensado.</td></tr>
         <tr><td>Cloudflare Web Analytics</td><td>Métricas agregadas</td><td>Contagem anônima de visitas e desempenho, sem cookies e sem identificação individual, conforme a documentação da Cloudflare.</td></tr>
         <tr><td>Google Fonts</td><td>Recurso externo</td><td>Carrega as fontes tipográficas do site; a requisição é feita aos servidores do Google, que registra o IP do visitante para entregar o arquivo.</td></tr>
