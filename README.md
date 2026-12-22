@@ -166,11 +166,11 @@ pela Cloudflare é exportar o D1 para R2 por um Workflow; o script `bun run db:b
 dump SQL local via `wrangler d1 export` para backup fora da conta.
 
 ## ⚠️ Operational notes
- 
- 1. **Build/deploy runs on the Cloudflare Pages Git integration.** Configure the Pages build
+
+1. **Build/deploy runs on the Cloudflare Pages Git integration.** Configure the Pages build
     command as `bun install --frozen-lockfile && bun run build` (same as `bun run build:ci`).
     There is no GitHub Actions workflow on purpose; do not recreate one.
- 2. **Worker secrets.** O `email-router` só aceita chamadas via service binding e exige
+2. **Worker secrets.** O `email-router` só aceita chamadas via service binding e exige
     `ROUTER_SECRET` no header `Authorization: Bearer`. Configure o mesmo valor com
     `cf workers secrets update ROUTER_SECRET --worker robson-cassiano-email-router`
     e `cf workers secrets update ROUTER_SECRET --worker robson-cassiano-cron-publisher`.
@@ -186,9 +186,9 @@ dump SQL local via `wrangler d1 export` para backup fora da conta.
    the environment (Bun loads `.env`) and must never carry a hardcoded key.
 6. OG images are **not** part of `build`; run `bun run og:images` after `sync` when titles change.
 
- ## 🔗 Related documents
- 
- - `AGENTS.md` — engineering guidelines for this repository.
- - `SEO-AEO-IMPLEMENTATION.md` — the original SEO/AEO/GEO audit.
- - `docs/cloudflare-platform.md` — plano de saída do Pages Functions para Workers Static Assets e decisões sobre AI Gateway, Queues e Workflows.
- - `.agents/skills/` — operational skills (publishing articles, email capture, Turnstile).
+## 🔗 Related documents
+
+- `AGENTS.md` — engineering guidelines for this repository.
+- `SEO-AEO-IMPLEMENTATION.md` — the original SEO/AEO/GEO audit.
+- `docs/cloudflare-platform.md`: plano de saída do Pages Functions para Workers Static Assets e decisões sobre AI Gateway, Queues e Workflows.
+- `.agents/skills/` — operational skills (publishing articles, email capture, Turnstile).
