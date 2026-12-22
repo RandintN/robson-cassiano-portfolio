@@ -13,6 +13,13 @@
  */
 
 import { FAQ_NUMBERS, PROOF_NUMBERS, SOCIAL_LINKS, buildNavItems } from '../../src/app/site-data.ts';
+import {
+  buildHomeProfilePage,
+  buildOrganization,
+  buildPerson,
+  PERSON_ID,
+  PROFILE_PAGE_ID,
+} from '../../src/app/structured-data.ts';
 
 export const stripHtml = (value) => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -249,8 +256,8 @@ export function buildArticlesHub({ articles, t, stylesHref }) {
         name: title,
         description,
         inLanguage: 'pt-BR',
-        isPartOf: { '@id': 'https://eu.robsoncassiano.software/#profilepage' },
-        about: { '@id': 'https://eu.robsoncassiano.software/#person' },
+        isPartOf: { '@id': PROFILE_PAGE_ID },
+        about: { '@id': PERSON_ID },
         mainEntity: { '@id': `${canonicalUrl}#itemlist` },
       },
       {
@@ -266,6 +273,9 @@ export function buildArticlesHub({ articles, t, stylesHref }) {
           name: a.title,
         })),
       },
+      buildHomeProfilePage('br'),
+      buildPerson('br'),
+      buildOrganization('br'),
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,

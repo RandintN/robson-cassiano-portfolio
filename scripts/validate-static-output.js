@@ -12,6 +12,28 @@ import { readWebpDimensions } from './lib/testimonials-page.js';
 
 const distDir = path.resolve('dist');
 const articles = await Bun.file(path.resolve('src/assets/content/articles.json')).json();
+const i18nBr = await Bun.file(path.resolve('src/assets/i18n/br.json')).json();
+const i18nEn = await Bun.file(path.resolve('src/assets/i18n/en.json')).json();
+
+const PERSON_ID = 'https://eu.robsoncassiano.software/#person';
+const ORGANIZATION_ID = 'https://eu.robsoncassiano.software/#organization';
+const PROFILE_PAGE_ID = 'https://eu.robsoncassiano.software/#profilepage';
+const EN_PROFILE_PAGE_ID = 'https://eu.robsoncassiano.software/en/#profilepage';
+const ARCHIVE_URL = 'https://www.youtube.com/playlist?list=PLuL_sXVvkAaLvbKq4oSmzbgrn1iB3zwS-';
+const LOGO_URL = 'https://eu.robsoncassiano.software/assets/icons/logo-header.webp';
+const PHOTO_URL = 'https://eu.robsoncassiano.software/assets/images/Robson-Cassiano-512.webp';
+
+const stripMarkup = (value) => String(value ?? '').replace(/<[^>]*>/g, '').trim();
+
+function firstJsonLd(html) {
+  const match = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+}
 
 const problems = [];
 const checks = { total: 0 };
@@ -154,11 +176,147 @@ for (const [file, lang, minText] of [
   const schema = html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/);
   check(`${file}: structured-data presente`, Boolean(schema));
   if (schema) {
+    let jsonLd = null;
     try {
-      JSON.parse(schema[1]);
+      jsonLd = JSON.parse(schema[1]);
       check(`${file}: structured-data é JSON válido`, true);
     } catch (error) {
       check(`${file}: structured-data é JSON válido`, false, error.message);
+    }
+
+    const graph = Array.isArray(jsonLd?.['@graph']) ? jsonLd['@graph'] : [];
+    if (graph.length) {
+      const dict = lang === 'en' ? i18nEn : i18nBr;
+      const expectedProfileId = lang === 'en' ? EN_PROFILE_PAGE_ID : PROFILE_PAGE_ID;
+
+      const profile = graph.find((node) => node['@type'] === 'ProfilePage');
+      check(`${file}: ProfilePage com @id do documento`, profile?.['@id'] === expectedProfileId, profile?.['@id']);
+      check(
+        `${file}: ProfilePage aponta para url coerente`,
+        profile?.url === (lang === 'en' ? 'https://eu.robsoncassiano.software/en/' : 'https://eu.robsoncassiano.software/'),
+        profile?.url
+      );
+
+      const person = graph.find((node) => node['@type'] === 'Person' && node['@id'] === PERSON_ID);
+      check(`${file}: Person #person definido`, Boolean(person));
+      if (person) {
+        check(`${file}: Person worksFor Epic Games`, person.worksFor?.name === 'Epic Games', person.worksFor?.name);
+        check(`${file}: Person url canônico`, person.url === 'https://eu.robsoncassiano.software/', person.url);
+        check(
+          `${file}: Person usa hasCredential para CELTA`,
+          Boolean(person.hasCredential) && !('alumniOf' in person),
+          JSON.stringify(person.hasCredential || person.alumniOf)
+        );
+        check(
+          `${file}: Person image 512x512 local`,
+          person.image?.url === PHOTO_URL && person.image?.width === 512 && person.image?.height === 512,
+          JSON.stringify(person.image)
+        );
+      }
+
+      const organization = graph.find((node) => node['@type'] === 'Organization' && node['@id'] === ORGANIZATION_ID);
+      check(`${file}: Organization #organization definido`, Boolean(organization));
+      if (organization) {
+        check(
+          `${file}: Organization logo institucional 72x72`,
+          organization.logo?.url === LOGO_URL &&
+            organization.logo?.width === 72 &&
+            organization.logo?.height === 72,
+          JSON.stringify(organization.logo)
+        );
+      }
+
+      const course = graph.find((node) => node['@type'] === 'Course');
+      check(`${file}: Course presente`, Boolean(course));
+      if (course) {
+        check(`${file}: Course sem offers não verificado`, !('offers' in course));
+        check(
+          `${file}: Course hasPart alinhado`,
+          course.hasPart?.['@type'] === 'ItemList' && course.hasPart?.url === ARCHIVE_URL,
+          JSON.stringify(course.hasPart)
+        );
+      }
+
+      const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+      check(`${file}: FAQPage presente`, Boolean(faqNode));
+      if (faqNode) {
+        const keys = Object.keys(dict)
+          .filter((key) => /^FAQ_Q\d+$/.test(key))
+          .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+        const actualQuestions = (faqNode.mainEntity || []).map((item) => item.name);
+        const actualAnswers = (faqNode.mainEntity || []).map((item) => item.acceptedAnswer?.text);
+        const expectedQuestions = keys.map((key) => stripMarkup(dict[key]));
+        const expectedAnswers = keys.map((key) => stripMarkup(dict[key.replace('_Q', '_A')]));
+        check(
+          `${file}: FAQPage espelha as perguntas visíveis`,
+          JSON.stringify(actualQuestions) === JSON.stringify(expectedQuestions),
+          `${actualQuestions.length} perguntas`
+        );
+        check(
+          `${file}: FAQPage espelha as respostas visíveis`,
+          JSON.stringify(actualAnswers) === JSON.stringify(expectedAnswers),
+          `${actualAnswers.length} respostas`
+        );
+      }
+
+      const breadcrumbs = graph.filter((node) => node['@type'] === 'BreadcrumbList');
+      check(
+        `${file}: sem BreadcrumbList de item único`,
+        breadcrumbs.every((list) => (list.itemListElement || []).length > 1),
+        breadcrumbs.map((list) => (list.itemListElement || []).length).join(',')
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 1a. The un-built index.html host must already carry the same PT structured
+// data the generator injects, so the source and the pre-rendered output cannot
+// drift (e.g. an FAQ question that is no longer visible on the page).
+// ---------------------------------------------------------------------------
+{
+  const sourceHtml = fs.readFileSync(path.resolve('index.html'), 'utf8');
+  const sourceSchema = sourceHtml.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  check('index.html fonte: structured-data presente', Boolean(sourceSchema));
+  if (sourceSchema) {
+    let sourceLd = null;
+    try {
+      sourceLd = JSON.parse(sourceSchema[1]);
+      check('index.html fonte: structured-data é JSON válido', true);
+    } catch (error) {
+      check('index.html fonte: structured-data é JSON válido', false, error.message);
+    }
+    const graph = Array.isArray(sourceLd?.['@graph']) ? sourceLd['@graph'] : [];
+    if (graph.length) {
+      const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+      const keys = Object.keys(i18nBr)
+        .filter((key) => /^FAQ_Q\d+$/.test(key))
+        .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+      const actualQuestions = (faqNode?.mainEntity || []).map((item) => item.name);
+      const expectedQuestions = keys.map((key) => stripMarkup(i18nBr[key]));
+      check(
+        'index.html fonte: FAQPage espelha o FAQ visível em br.json',
+        JSON.stringify(actualQuestions) === JSON.stringify(expectedQuestions),
+        `${actualQuestions.length} perguntas`
+      );
+      check(
+        'index.html fonte: sem BreadcrumbList de item único',
+        graph.filter((node) => node['@type'] === 'BreadcrumbList').every((list) => (list.itemListElement || []).length > 1)
+      );
+      check(
+        'index.html fonte: Person/Organization/ProfilePage definidos',
+        graph.some((node) => node['@type'] === 'Person' && node['@id'] === PERSON_ID) &&
+          graph.some((node) => node['@type'] === 'Organization' && node['@id'] === ORGANIZATION_ID) &&
+          graph.some((node) => node['@type'] === 'ProfilePage' && node['@id'] === PROFILE_PAGE_ID)
+      );
+      check(
+        'index.html fonte: Course sem offers e hasPart alinhado',
+        graph.some((node) => node['@type'] === 'Course' && !('offers' in node) && node.hasPart?.url === ARCHIVE_URL)
+      );
+      check(
+        'index.html fonte: Person usa hasCredential (sem alumniOf)',
+        graph.some((node) => node['@id'] === PERSON_ID && node.hasCredential && !('alumniOf' in node))
+      );
     }
   }
 }
@@ -227,6 +385,36 @@ for (const article of articles) {
     `${article.slug}: FAQ schema preservado`,
     html.includes('"@type": "BlogPosting"') && html.includes('"@type": "BreadcrumbList"')
   );
+  check(
+    `${article.slug}: Person e Organization definidos e referenciados`,
+    html.includes(`"@id": "${PERSON_ID}"`) &&
+      html.includes(`"@id": "${ORGANIZATION_ID}"`) &&
+      html.includes('"hasCredential"') &&
+      !html.includes('"alumniOf"')
+  );
+  const articleSchemaMatch = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  if (articleSchemaMatch) {
+    try {
+      const articleLd = JSON.parse(articleSchemaMatch[1]);
+      const graph = articleLd['@graph'] || [];
+      const defined = new Set(graph.filter((node) => node['@id']).map((node) => node['@id']));
+      const breadcrumbNode = graph.find((node) => node['@type'] === 'BreadcrumbList');
+      check(
+        `${article.slug}: author/publisher resolvem no grafo`,
+        graph.some((node) => node['@type'] === 'BlogPosting' && node.author?.['@id'] === PERSON_ID && node.publisher?.['@id'] === ORGANIZATION_ID) &&
+          defined.has(PERSON_ID) &&
+          defined.has(ORGANIZATION_ID)
+      );
+      const expectedHome = article.lang === 'en' ? 'Home' : 'Início';
+      check(
+        `${article.slug}: breadcrumb no idioma do artigo`,
+        breadcrumbNode?.itemListElement?.[0]?.name === expectedHome,
+        breadcrumbNode?.itemListElement?.[0]?.name
+      );
+    } catch (error) {
+      check(`${article.slug}: structured-data é JSON válido`, false, error.message);
+    }
+  }
 
   const md = path.join(distDir, 'artigos', `${article.slug}.md`);
   const markdown = read(md);
@@ -278,6 +466,14 @@ check('hub: lista os artigos', count(hub, /class="hub-meta"/g) === articles.leng
 check('hub: CollectionPage + ItemList', hub.includes('"@type": "CollectionPage"') && hub.includes('"@type": "ItemList"'));
 check('hub: canonical com barra final', hub.includes('rel="canonical" href="https://eu.robsoncassiano.software/artigos/"'));
 check('hub: markdown twin', fs.existsSync(path.join(distDir, 'artigos', 'index.md')));
+{
+  const hubLd = firstJsonLd(hub);
+  const graph = Array.isArray(hubLd?.['@graph']) ? hubLd['@graph'] : [];
+  check('hub: grafo JSON-LD válido', Boolean(hubLd) && graph.length > 0);
+  check('hub: define ProfilePage referenciada', graph.some((node) => node['@type'] === 'ProfilePage' && node['@id'] === PROFILE_PAGE_ID));
+  check('hub: define Person #person', graph.some((node) => node['@type'] === 'Person' && node['@id'] === PERSON_ID));
+  check('hub: define Organization #organization', graph.some((node) => node['@type'] === 'Organization' && node['@id'] === ORGANIZATION_ID));
+}
 
 const sitemap = read(path.join(distDir, 'sitemap.xml'));
 const locs = count(sitemap, /<loc>/g);
@@ -302,12 +498,31 @@ for (const disclosure of ['LGPD', 'consentimento', 'Cloudflare', 'contato@robson
   check(`privacidade: divulga "${disclosure}"`, privacy.toLowerCase().includes(disclosure.toLowerCase()));
 }
 check('privacidade: sem AggregateRating/Review', !/aggregateRating|"@type":\s*"Review"/i.test(privacy));
+{
+  const privacyLd = firstJsonLd(privacy);
+  const graph = Array.isArray(privacyLd?.['@graph']) ? privacyLd['@graph'] : [];
+  check('privacidade: grafo JSON-LD válido', Boolean(privacyLd) && graph.length > 0);
+  check('privacidade: define ProfilePage referenciada', graph.some((node) => node['@type'] === 'ProfilePage' && node['@id'] === PROFILE_PAGE_ID));
+  check('privacidade: define Person #person', graph.some((node) => node['@type'] === 'Person' && node['@id'] === PERSON_ID));
+  check('privacidade: define Organization #organization', graph.some((node) => node['@type'] === 'Organization' && node['@id'] === ORGANIZATION_ID));
+}
 
 const author = read(path.join(distDir, 'sobre', 'index.html'));
 check('sobre: canonical', author.includes('rel="canonical" href="https://eu.robsoncassiano.software/sobre/"'));
 check('sobre: indexável', /name="robots" content="index, follow/.test(author));
 check('sobre: um único <h1>', count(author, /<h1[\s>]/g) === 1);
 check('sobre: ProfilePage + Person', author.includes('"@type": "ProfilePage"') && author.includes('"@type": "Person"'));
+{
+  const authorLd = firstJsonLd(author);
+  const graph = Array.isArray(authorLd?.['@graph']) ? authorLd['@graph'] : [];
+  const types = (type) => graph.some((node) => node['@type'] === type);
+  check('sobre: grafo JSON-LD válido', Boolean(authorLd) && graph.length > 0);
+  check('sobre: define Organization #organization', graph.some((node) => node['@id'] === ORGANIZATION_ID));
+  check('sobre: define Person #person unificado', graph.some((node) => node['@id'] === PERSON_ID && node.worksFor?.name === 'Epic Games' && node.hasCredential && !node.alumniOf));
+  check('sobre: ProfilePage aponta para Person definido', graph.some((node) => node['@type'] === 'ProfilePage' && node.mainEntity?.['@id'] === PERSON_ID));
+  check('sobre: sem BreadcrumbList de item único', graph.filter((node) => node['@type'] === 'BreadcrumbList').every((list) => (list.itemListElement || []).length > 1));
+  check('sobre: tipos esperados', types('ProfilePage') && types('Person') && types('Organization'));
+}
 check('sobre: og:image local', author.includes('property="og:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg"'));
 check('sobre: link para privacidade', /href="\/privacidade\/"/.test(author));
 
@@ -358,6 +573,24 @@ if (testimonials.length) {
   check(`testimonials EN: publica os ${consenting.length} relatos consentidos`, count(depEn, /class="dep-card"/g) === consenting.length, `${count(depEn, /class="dep-card"/g)} cards`);
   check('testimonials EN: html lang en', /<html[^>]*lang="en"/.test(depEn));
   check('testimonials EN: markdown twin', fs.existsSync(path.join(distDir, 'en', 'testimonials', 'index.md')));
+  for (const [label, html, expectedProfileId, expectedLocale] of [
+    ['depoimentos', dep, PROFILE_PAGE_ID, 'pt-BR'],
+    ['testimonials EN', depEn, EN_PROFILE_PAGE_ID, 'en-US'],
+  ]) {
+    const ld = firstJsonLd(html);
+    const graph = Array.isArray(ld?.['@graph']) ? ld['@graph'] : [];
+    check(`${label}: grafo JSON-LD válido`, Boolean(ld) && graph.length > 0);
+    check(
+      `${label}: define ProfilePage do documento`,
+      graph.some((node) => node['@type'] === 'ProfilePage' && node['@id'] === expectedProfileId)
+    );
+    check(
+      `${label}: referência ao ProfilePage correto`,
+      graph.some((node) => node['@type'] === 'CollectionPage' && node.isPartOf?.['@id'] === expectedProfileId && node.inLanguage === expectedLocale)
+    );
+    check(`${label}: define Person #person`, graph.some((node) => node['@type'] === 'Person' && node['@id'] === PERSON_ID));
+    check(`${label}: define Organization #organization`, graph.some((node) => node['@type'] === 'Organization' && node['@id'] === ORGANIZATION_ID));
+  }
 
   // SSG de verdade: o conteudo precisa estar no HTML inicial, sem JS.
   const depNoScripts = dep.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ');

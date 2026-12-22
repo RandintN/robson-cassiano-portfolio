@@ -17,6 +17,14 @@
  * the entity already declared in the site's structured data plus a real contact.
  */
 
+import {
+  buildHomeProfilePage,
+  buildOrganization,
+  buildPerson,
+  ORGANIZATION_ID,
+  PROFILE_PAGE_ID,
+} from '../../src/app/structured-data.ts';
+
 const escapeHtml = (value) =>
   String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -43,9 +51,12 @@ export function buildPrivacyPage({ stylesHref }) {
         description,
         inLanguage: 'pt-BR',
         dateModified: PRIVACY_UPDATED,
-        isPartOf: { '@id': 'https://eu.robsoncassiano.software/#profilepage' },
-        publisher: { '@id': 'https://eu.robsoncassiano.software/#organization' },
+        isPartOf: { '@id': PROFILE_PAGE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
       },
+      buildHomeProfilePage('br'),
+      buildPerson('br'),
+      buildOrganization('br'),
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,

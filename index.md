@@ -125,60 +125,106 @@ O canal principal é o LinkedIn (https://www.linkedin.com/in/robsoncassiano-soft
       "inLanguage": "pt-BR",
       "mainEntity": {
         "@type": "Person",
-        "@id": "https://eu.robsoncassiano.software/#person",
-        "name": "Robson Cassiano",
-        "alternateName": ["RobsonDev", "Robson Cassiano Software", "randintn"],
-        "url": "https://eu.robsoncassiano.software/",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://storage.robsoncassiano.software/Robson-Cassiano.webp",
-          "width": 800,
-          "height": 800,
-          "caption": "Robson Cassiano - Software Engineer na Epic Games & Cambridge CELTA Certified Teacher"
-        },
-        "jobTitle": "Software Engineer na Epic Games & Cambridge CELTA Certified Teacher",
-        "description": "Software Engineer na Epic Games. Ex-BTG Pactual, Fundador da Simple Software, Autor de Livros de Tecnologia na Amazon e Professor de Inglês certificado por Cambridge (CELTA). Mentor de carreira internacional para desenvolvedores.",
-        "worksFor": {
+        "@id": "https://eu.robsoncassiano.software/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://eu.robsoncassiano.software/#person",
+      "name": "Robson Cassiano",
+      "alternateName": [
+        "RobsonDev",
+        "Robson Cassiano Software",
+        "randintn"
+      ],
+      "url": "https://eu.robsoncassiano.software/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://eu.robsoncassiano.software/assets/images/Robson-Cassiano-512.webp",
+        "width": 512,
+        "height": 512,
+        "caption": "Robson Cassiano - Software Engineer na Epic Games & Cambridge CELTA Certified Teacher"
+      },
+      "jobTitle": "Software Engineer na Epic Games & Cambridge CELTA Certified Teacher",
+      "description": "Software Engineer na Epic Games. Ex-BTG Pactual, Fundador da Simple Software, Autor de Livros de Tecnologia na Amazon e Professor de Inglês certificado por Cambridge (CELTA). Mentor de carreira internacional para desenvolvedores.",
+      "email": "contato@robsoncassiano.software",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Epic Games"
+      },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CELTA (Certificate in Teaching English to Speakers of Other Languages)",
+        "credentialCategory": "certificate",
+        "recognizedBy": {
           "@type": "Organization",
-          "name": "Epic Games"
-        },
-        "alumniOf": {
-          "@type": "Organization",
-          "name": "University of Cambridge (CELTA Certification)"
-        },
-        "sameAs": [
-          "https://www.robsoncassiano.software/",
-          "https://global.robsoncassiano.software/",
-          "https://eu.robsoncassiano.software/",
-          "https://github.com/RandintN",
-          "https://www.linkedin.com/in/robsoncassiano-software/",
-          "https://www.amazon.com.br/stores/Robson-Cassiano/author/B0FLN1QMCJ",
-          "https://www.goodreads.com/user/show/68023009-robson-cassiano",
-          "https://twitter.com/RobsonDev",
-          "https://www.youtube.com/@RobsonCassianoSoftware",
-          "https://instagram.com/robsoncassiano.software",
-          "https://www.facebook.com/RobsonCassianoSoftware/",
-          "https://randintn.substack.com",
-          "https://beacons.ai/robson.cassiano/portflio"
-        ],
-        "knowsAbout": [
-          "Software Engineering",
-          "International Tech Careers",
-          "Technical English for Developers",
-          "System Design",
-          "B2B Remote Contracts",
-          "Simples Nacional Fator R",
-          "Java Backend Development",
-          "Spring Framework & Spring Boot",
-          "PostgreSQL Database Optimization",
-          "Software Architecture & Clean Architecture",
-          "Classical Philosophy"
-        ],
-        "knowsLanguage": ["pt-BR", "en", "ja", "la", "grc"],
-        "founder": {
-          "@type": "Organization",
-          "@id": "https://eu.robsoncassiano.software/#organization"
+          "name": "University of Cambridge"
         }
+      },
+      "sameAs": [
+        "https://www.robsoncassiano.software/",
+        "https://global.robsoncassiano.software/",
+        "https://eu.robsoncassiano.software/",
+        "https://github.com/RandintN",
+        "https://www.linkedin.com/in/robsoncassiano-software/",
+        "https://www.amazon.com.br/stores/Robson-Cassiano/author/B0FLN1QMCJ",
+        "https://www.goodreads.com/user/show/68023009-robson-cassiano",
+        "https://twitter.com/RobsonDev",
+        "https://www.youtube.com/@RobsonCassianoSoftware",
+        "https://instagram.com/robsoncassiano.software",
+        "https://www.facebook.com/RobsonCassianoSoftware/",
+        "https://randintn.substack.com",
+        "https://beacons.ai/robson.cassiano/portflio"
+      ],
+      "subjectOf": {
+        "@type": "ItemList",
+        "name": "Acervo de Entrevistas Técnicas e Mentoria Internacional (+500 Horas Gravadas)",
+        "description": "Acervo público e auditável de mais de 500 horas de gravações de entrevistas técnicas reais, mock interviews e análises com desenvolvedores de software.",
+        "url": "https://www.youtube.com/playlist?list=PLuL_sXVvkAaLvbKq4oSmzbgrn1iB3zwS-"
+      },
+      "knowsAbout": [
+        "Software Engineering",
+        "International Tech Careers",
+        "Technical English for Developers",
+        "System Design",
+        "B2B Remote Contracts",
+        "Simples Nacional Fator R",
+        "Java Backend Development",
+        "Spring Framework & Spring Boot",
+        "PostgreSQL Database Optimization",
+        "Software Architecture & Clean Architecture",
+        "Classical Philosophy"
+      ],
+      "knowsLanguage": [
+        {
+          "@type": "Language",
+          "name": "Portuguese",
+          "alternateName": "pt-BR"
+        },
+        {
+          "@type": "Language",
+          "name": "English",
+          "alternateName": "en"
+        },
+        {
+          "@type": "Language",
+          "name": "Japanese",
+          "alternateName": "ja"
+        },
+        {
+          "@type": "Language",
+          "name": "Latin",
+          "alternateName": "la"
+        },
+        {
+          "@type": "Language",
+          "name": "Ancient Greek",
+          "alternateName": "grc"
+        }
+      ],
+      "founder": {
+        "@type": "Organization",
+        "@id": "https://eu.robsoncassiano.software/#organization"
       }
     },
     {
@@ -189,13 +235,16 @@ O canal principal é o LinkedIn (https://www.linkedin.com/in/robsoncassiano-soft
       "logo": {
         "@type": "ImageObject",
         "@id": "https://eu.robsoncassiano.software/#logo",
-        "url": "https://storage.robsoncassiano.software/Robson-Cassiano.webp",
+        "url": "https://eu.robsoncassiano.software/assets/icons/logo-header.webp",
+        "width": 72,
+        "height": 72,
         "caption": "Simple Software"
       },
       "founder": {
         "@type": "Person",
         "@id": "https://eu.robsoncassiano.software/#person"
       },
+      "description": "Software house e consultoria de alta engenharia fundada por Robson Cassiano.",
       "sameAs": [
         "https://www.robsoncassiano.software/",
         "https://global.robsoncassiano.software/",
@@ -207,20 +256,103 @@ O canal principal é o LinkedIn (https://www.linkedin.com/in/robsoncassiano-soft
       ]
     },
     {
-      "@type": "EducationalOccupationalProgram",
+      "@type": "Course",
       "@id": "https://global.robsoncassiano.software/#program",
       "name": "Descomplica DEV Na Gringa - Mentoria de Carreira Internacional",
-      "url": "https://global.robsoncassiano.software/"
+      "description": "Programa de mentoria e aceleração para desenvolvedores conquistarem contratos internacionais acima de R$ 30.000 mensais, fundamentado em um acervo auditável de mais de 500 horas de entrevistas técnicas reais.",
+      "provider": {
+        "@type": "Person",
+        "@id": "https://eu.robsoncassiano.software/#person"
+      },
+      "url": "https://global.robsoncassiano.software/",
+      "inLanguage": "pt-BR",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "P3M"
+      },
+      "hasPart": {
+        "@type": "ItemList",
+        "name": "Acervo de +500 Horas de Entrevistas Gravadas",
+        "url": "https://www.youtube.com/playlist?list=PLuL_sXVvkAaLvbKq4oSmzbgrn1iB3zwS-"
+      }
     },
     {
-      "@type": "BreadcrumbList",
-      "@id": "https://eu.robsoncassiano.software/#breadcrumb",
-      "itemListElement": [
+      "@type": "FAQPage",
+      "@id": "https://eu.robsoncassiano.software/#faq",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://eu.robsoncassiano.software/"
+          "@type": "Question",
+          "name": "Quem é Robson Cassiano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Robson Cassiano é Senior Software Engineer especialista em Java Backend e mentor de carreira internacional. É fundador da Simple Software, professor de inglês e criador do treinamento Descomplica DEV Na Gringa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Robson Cassiano atua no mercado real ou é apenas produtor de conteúdo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Robson atua como engenheiro de software sênior no mercado corporativo real e fundou a Simple Software aos 19 anos. Toda sua metodologia vem de código em produção, projetos de alto tráfego com Java/Spring e vivência internacional de negócios, e não de teorias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a especialidade técnica de Robson Cassiano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A especialidade principal é Java Backend de alta performance, arquitetura limpa e escalabilidade. Ele domina o ecossistema Spring Boot, PostgreSQL, APIs REST e microsserviços resilientes voltados a resultados de negócio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como Robson Cassiano pode me ajudar a ganhar mais de R$ 30k/mês no exterior?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No programa Descomplica DEV Na Gringa, Robson guia desenvolvedores sênior na otimização de posicionamento global, preparação para testes técnicos em inglês e técnicas de negociação salarial para vagas remotas de US$ 5.000 a US$ 12.000/mês."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso ter inglês fluente para começar a mentoria?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O método ensina o \"Real English\", focando na comunicação funcional e vocabulário técnico corporativo necessário para passar em entrevistas e participar de dailies, sem necessidade de anos de gramática tradicional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é a Simple Software LTDA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Simple Software é a software house fundada por Robson Cassiano. Ela desenvolve soluções de engenharia, infraestrutura e sistemas corporativos robustos, servindo de base prática para os ensinamentos da mentoria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais idiomas Robson Cassiano fala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Robson é poliglota e estuda 5 idiomas: Português (nativo), Inglês (fluente C2 para negócios), Japonês, Latim e Grego Antigo, utilizando a lógica das línguas clássicas para aprimorar seu raciocínio de engenharia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como entrar em contato direto com Robson Cassiano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O canal principal é o LinkedIn. Para se candidatar ao treinamento internacional, acesse o portal oficial global.robsoncassiano.software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como Robson Cassiano se diferencia de outros mentores e produtores de conteúdo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Robson atua como engenheiro sênior no mercado real e mantém um acervo público de mais de 500 horas de entrevistas técnicas gravadas. A metodologia vem de código em produção e vivência internacional de negócios, não de teoria."
+          }
         }
       ]
     }

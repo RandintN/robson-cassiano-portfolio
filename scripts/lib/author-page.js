@@ -2,6 +2,11 @@
  * /sobre/ — página estática do autor para E-E-A-T.
  * Fatos derivados do schema Person já publicado no site e dos perfis oficiais.
  */
+import {
+  buildOrganization,
+  buildPerson,
+  buildProfilePage,
+} from '../../src/app/structured-data.ts';
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -9,22 +14,6 @@ const escapeHtml = (value) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-
-const PERSON_SAME_AS = [
-  'https://www.robsoncassiano.software/',
-  'https://global.robsoncassiano.software/',
-  'https://eu.robsoncassiano.software/',
-  'https://github.com/RandintN',
-  'https://www.linkedin.com/in/robsoncassiano-software/',
-  'https://www.amazon.com.br/stores/Robson-Cassiano/author/B0FLN1QMCJ',
-  'https://www.goodreads.com/user/show/68023009-robson-cassiano',
-  'https://twitter.com/RobsonDev',
-  'https://www.youtube.com/@RobsonCassianoSoftware',
-  'https://instagram.com/robsoncassiano.software',
-  'https://www.facebook.com/RobsonCassianoSoftware/',
-  'https://randintn.substack.com',
-  'https://beacons.ai/robson.cassiano/portflio',
-];
 
 export function buildAuthorPage({ stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/sobre/';
@@ -36,28 +25,15 @@ export function buildAuthorPage({ stylesHref }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'ProfilePage',
-        '@id': `${canonicalUrl}#profilepage`,
+      buildProfilePage({
+        id: `${canonicalUrl}#profilepage`,
         url: canonicalUrl,
         name: title,
         description,
-        inLanguage: 'pt-BR',
-        mainEntity: { '@id': 'https://eu.robsoncassiano.software/#person' },
-        isPartOf: { '@id': 'https://eu.robsoncassiano.software/#profilepage' },
-      },
-      {
-        '@type': 'Person',
-        '@id': 'https://eu.robsoncassiano.software/#person',
-        name: 'Robson Cassiano',
-        jobTitle: 'Senior Software Engineer & Global Career Mentor',
-        email: 'contato@robsoncassiano.software',
-        url: canonicalUrl,
-        worksFor: { '@type': 'Organization', name: 'Simple Software LTDA' },
-        alumniOf: { '@type': 'Organization', name: 'University of Cambridge (CELTA Certification)' },
-        knowsAbout: ['Java', 'Spring Boot', 'PostgreSQL', 'Microservices', 'Software Architecture', 'Career Mentoring'],
-        sameAs: PERSON_SAME_AS,
-      },
+        lang: 'br',
+      }),
+      buildPerson('br'),
+      buildOrganization('br'),
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,

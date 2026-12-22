@@ -12,6 +12,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  buildHomeProfilePage,
+  buildOrganization,
+  buildPerson,
+  localeFor,
+  profilePageIdFor,
+  PERSON_ID,
+} from '../../src/app/structured-data.ts';
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -328,6 +336,7 @@ export function buildTestimonialsPage({ testimonials, stylesHref, lang = 'pt' })
     ? 'Real screenshots of recruiter reach-outs, interview invites, and dollar offers: before and after developers repositioned their careers for global roles.'
     : 'Depoimentos com prints de recrutadores, entrevistas e contratos: o antes e o depois de desenvolvedores que ajustaram perfil, currículo e posicionamento global.';
 
+  const schemaLang = isEn ? 'en' : 'br';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -337,15 +346,15 @@ export function buildTestimonialsPage({ testimonials, stylesHref, lang = 'pt' })
         url: CANONICAL,
         name: TITLE,
         description: DESCRIPTION,
-        inLanguage: isEn ? 'en' : 'pt-BR',
-        isPartOf: { '@id': isEn ? 'https://eu.robsoncassiano.software/en/#profilepage' : 'https://eu.robsoncassiano.software/#profilepage' },
-        about: { '@id': 'https://eu.robsoncassiano.software/#person' },
+        inLanguage: localeFor(schemaLang),
+        isPartOf: { '@id': profilePageIdFor(schemaLang) },
+        about: { '@id': PERSON_ID },
         mainEntity: { '@id': `${CANONICAL}#itemlist` },
       },
       {
         '@type': 'ItemList',
         '@id': `${CANONICAL}#itemlist`,
-        name: isEn ? 'Testimonials with evidence' : 'Depoimentos com evidencia',
+        name: isEn ? 'Testimonials with evidence' : 'Depoimentos com evidência',
         numberOfItems: published.length,
         itemListElement: published.map((t, i) => {
           const tEn = isEn ? TESTIMONIALS_EN[t.slug] || {} : {};
@@ -364,6 +373,9 @@ export function buildTestimonialsPage({ testimonials, stylesHref, lang = 'pt' })
           };
         }),
       },
+      buildHomeProfilePage(schemaLang),
+      buildPerson(schemaLang),
+      buildOrganization(schemaLang),
       {
         '@type': 'BreadcrumbList',
         '@id': `${CANONICAL}#breadcrumb`,
