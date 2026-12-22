@@ -160,7 +160,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   <main class="about-wrap">
     <section class="about-hero">
-      <img src="/assets/images/Robson-Cassiano.webp" width="120" height="120" alt="Robson Cassiano" loading="lazy" decoding="async">
+      <img src="/assets/images/Robson-Cassiano-512.webp" width="120" height="120" alt="Robson Cassiano" loading="lazy" decoding="async">
       <div>
         <span class="about-badge">Autor e engenheiro</span>
         <h1>Sobre Robson Cassiano</h1>

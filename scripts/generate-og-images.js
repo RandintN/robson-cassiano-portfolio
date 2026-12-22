@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const ARTICLES_JSON = path.resolve('src/assets/content/articles.json');
 const OUT_DIR = path.resolve('src/assets/images/og');
-const PROFILE = path.resolve('src/assets/images/Robson-Cassiano.webp');
+const PROFILE = path.resolve('src/assets/images/Robson-Cassiano-512.webp');
 const DOMAIN = 'eu.robsoncassiano.software';
 
 const FONT_CANDIDATES = [

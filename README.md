@@ -188,7 +188,7 @@ dump SQL local via `wrangler d1 export` para backup fora da conta.
 3. A production deploy takes ~1 minute; the new alias can serve stale HTML until propagation
    finishes. Re-check with a cache-busting query before assuming a bug.
 4. **Two images still carry a pre-`_headers`-rewrite cached response**
-   (`/assets/images/Robson-Cassiano.webp`, `/assets/icons/logo-header.webp` →
+   (`/assets/images/Robson-Cassiano-512.webp`, `/assets/icons/logo-header.webp` →
    `max-age=31536000, must-revalidate, immutable`). Harmless (ETag revalidation), but the only fix
    is a purge: Cloudflare dashboard → Caching → Purge by URL, or a token with the `cache_purge` scope.
 5. `scripts/publish-transcript.ts` is intentionally untracked; it requires `ZERNIO_API_KEY` from

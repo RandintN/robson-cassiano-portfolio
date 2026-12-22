@@ -10,6 +10,6 @@ import { PROOF_NUMBERS } from '../app/site-data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroSectionComponent {
-  readonly profileImage = '/assets/images/Robson-Cassiano.webp';
+  readonly profileImage = '/assets/images/Robson-Cassiano-512.webp';
   readonly proofNumbers = PROOF_NUMBERS;
 }

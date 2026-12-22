@@ -466,7 +466,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 
          <!-- Author Card -->
          <div class="flex items-center gap-4 pt-4 border-t border-[#252530]">
-           <img src="/assets/images/Robson-Cassiano.webp" width="48" height="48" alt="Robson Cassiano" class="w-12 h-12 rounded-full border border-[#dfb15b]/30 object-cover shadow-md shadow-[#dfb15b]/10">
+           <img src="/assets/images/Robson-Cassiano-512.webp" width="48" height="48" alt="Robson Cassiano" class="w-12 h-12 rounded-full border border-[#dfb15b]/30 object-cover shadow-md shadow-[#dfb15b]/10">
            <div>
              <a href="/sobre/" class="text-base font-bold text-white block hover:text-[#dfb15b] transition-colors">Robson Cassiano</a>
              <span class="text-xs text-slate-400 block">Software Engineer na Epic Games & Cambridge CELTA Certified Teacher</span>
