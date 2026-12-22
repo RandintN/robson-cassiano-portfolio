@@ -129,7 +129,7 @@ export async function processSequenceDispatch(env: Env): Promise<{
           details.push({ email: subscriber.email, step: nextStep, status: 'sent' });
         } else if (delivery.code === 'E_RECIPIENT_SUPPRESSED') {
           const marked = await markSubscriberSuppressed(env, subscriber.email);
-          console.warn(`[Sequence Suppression] ${subscriber.email} marcado como bounced (marked=${marked}).`);
+          console.warn(`[Sequence Suppression] subscriber_id=${subscriber.id} bounced marked=${marked}`);
           details.push({ email: subscriber.email, step: nextStep, status: 'suppressed' });
         } else {
           // Reverte a reserva em caso de falha no envio condicionada ao estado
@@ -147,7 +147,7 @@ export async function processSequenceDispatch(env: Env): Promise<{
           details.push({ email: subscriber.email, step: nextStep, status: 'failed_dispatch' });
         }
       } catch (err: any) {
-        console.error(`[Sequence Dispatch Error] ${subscriber.email}:`, err);
+        console.error(`[Sequence Dispatch Error] subscriber_id=${subscriber.id}:`, err);
         // Reverte a reserva em caso de exceção de rede
         await env.DB.prepare(`
           UPDATE subscribers

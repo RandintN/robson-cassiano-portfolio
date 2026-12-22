@@ -27,7 +27,7 @@ This project is a high-performance **Portfolio + Sovereign Headless CMS + Email 
   - `functions/api/broadcast.ts`: Proxy autenticado para o broadcast de newsletters no cron-publisher.
   - `functions/api/sequence/{dispatch,preview}.ts`: Proxy autenticado para a sequência de 7 dias.
 - **Regra dos proxies:** repassar a política CORS do worker. O `_middleware` não reescreve respostas de `/api/*`, então fixar `Access-Control-Allow-Origin` no proxy apaga a origem restrita do worker.
-- **Database:** Cloudflare D1 SQL database defined in `schema.sql`, acessada pelos workers.
+- **Database:** Cloudflare D1 SQL database versionado em `migrations/`, acessada pelos workers.
 
 ### 4. Agentic Web Standards (`llms.txt`, `llms-full.txt`, `index.md`)
 - **AI Discovery:** Full semantic documentation optimized for LLMs, AI agents, and Answer Engines (ChatGPT Search, Claude, Perplexity, Gemini).

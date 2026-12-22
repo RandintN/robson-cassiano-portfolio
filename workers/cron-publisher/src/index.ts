@@ -39,7 +39,13 @@ export default {
     if (isDailySequenceCron || !isPublishCron) {
       ctx.waitUntil(
         processSequenceDispatch(env)
-          .then(res => console.log('[Cron Sequence Dispatch Result]:', JSON.stringify(res)))
+          .then(res => console.log('[Cron Sequence Dispatch Result]:', JSON.stringify({
+            success: res.success,
+            message: res.message,
+            eligibleCount: res.eligibleCount,
+            sentCount: res.sentCount,
+            skipped: res.skipped,
+          })))
           .catch(err => console.error('[Cron Sequence Dispatch Error]:', err?.message || String(err), err?.stack || ''))
       );
       if (!isDailySequenceCron && !isPublishCron) {

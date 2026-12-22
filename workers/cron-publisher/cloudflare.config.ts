@@ -3,13 +3,14 @@ import { bindings, defineConfig, triggers } from "cf/config";
 export default defineConfig({
 	worker: {
 		name: "robson-cassiano-cron-publisher",
-		compatibilityDate: "2026-03-01",
+		compatibilityDate: "2026-12-22",
 		compatibilityFlags: [
 			"nodejs_compat",
 		],
 		entrypoint: "src/index.ts",
 		workersDev: true,
 		observability: {
+			redactQueryString: true,
 			logs: {
 				enabled: true,
 				headSamplingRate: 1,
@@ -17,9 +18,12 @@ export default defineConfig({
 				persist: true,
 			},
 			traces: {
-				enabled: false,
-				headSamplingRate: 1,
+				enabled: true,
+				headSamplingRate: 0.1,
 				persist: true,
+			},
+			issues: {
+				enabled: true,
 			},
 		},
 		triggers: [

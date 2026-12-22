@@ -139,4 +139,76 @@ describe('Email Router Worker', () => {
     expect(body.error).toContain('fromName deve ser uma string');
     expect(sent).toHaveLength(0);
   });
+
+  it('deve rejeitar remetente fora da lista permitida', async () => {
+    const sent: EmailMessageBuilder[] = [];
+    const res = await worker.fetch(
+      sendRequest(
+        { Authorization: `Bearer ${ROUTER_SECRET}` },
+        { ...payload, fromAddress: 'outro@exemplo.com' }
+      ),
+      envWith(sent, ROUTER_SECRET)
+    );
+
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toContain('remetentes permitidos');
+    expect(sent).toHaveLength(0);
+  });
+
+  it('deve encaminhar cabeçalhos de lista para o binding EMAIL', async () => {
+    const sent: EmailMessageBuilder[] = [];
+    const res = await worker.fetch(
+      sendRequest(
+        { Authorization: `Bearer ${ROUTER_SECRET}` },
+        {
+          ...payload,
+          headers: {
+            'List-Unsubscribe': '<https://eu.robsoncassiano.software/api/unsubscribe?email=dev%40exemplo.com&token=abc>',
+            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+          },
+        }
+      ),
+      envWith(sent, ROUTER_SECRET)
+    );
+
+    expect(res.status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].headers).toEqual({
+      'List-Unsubscribe': '<https://eu.robsoncassiano.software/api/unsubscribe?email=dev%40exemplo.com&token=abc>',
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    });
+  });
+
+  it('deve rejeitar cabeçalhos com valores inválidos', async () => {
+    const sent: EmailMessageBuilder[] = [];
+    const res = await worker.fetch(
+      sendRequest(
+        { Authorization: `Bearer ${ROUTER_SECRET}` },
+        { ...payload, headers: { 'List-Unsubscribe': 'valor\r\ninjetado' } }
+      ),
+      envWith(sent, ROUTER_SECRET)
+    );
+
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toContain('Valor inválido para o cabeçalho List-Unsubscribe');
+    expect(sent).toHaveLength(0);
+  });
+
+  it('deve rejeitar headers que não sejam objeto', async () => {
+    const sent: EmailMessageBuilder[] = [];
+    const res = await worker.fetch(
+      sendRequest(
+        { Authorization: `Bearer ${ROUTER_SECRET}` },
+        { ...payload, headers: ['List-Unsubscribe'] }
+      ),
+      envWith(sent, ROUTER_SECRET)
+    );
+
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toContain('headers deve ser um objeto');
+    expect(sent).toHaveLength(0);
+  });
 });

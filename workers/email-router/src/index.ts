@@ -31,9 +31,13 @@ export interface SendMailRequest {
   text?: string;
   fromName?: string;
   fromAddress?: string;
+  headers?: Record<string, string>;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_SENDERS: Record<string, true> = {
+  'contato@robsoncassiano.software': true,
+};
 
 function isRecipient(value: unknown): value is SendMailRequest['to'] {
   if (typeof value === 'string') {
@@ -93,8 +97,30 @@ function parseSendMailRequest(value: unknown): { request: SendMailRequest } | { 
     if (typeof fromAddress !== 'string') {
       return { error: 'Campo fromAddress deve ser uma string.' };
     }
-    if (fromAddress.trim() && !EMAIL_PATTERN.test(fromAddress.trim())) {
+    const normalizedSender = fromAddress.trim().toLowerCase();
+    if (normalizedSender && !EMAIL_PATTERN.test(normalizedSender)) {
       return { error: 'Campo fromAddress deve ser um endereço de e-mail válido.' };
+    }
+    if (normalizedSender && !ALLOWED_SENDERS[normalizedSender]) {
+      return { error: 'Campo fromAddress não pertence aos remetentes permitidos.' };
+    }
+  }
+
+  let headers: Record<string, string> | undefined;
+  if (record.headers !== undefined) {
+    if (!record.headers || typeof record.headers !== 'object' || Array.isArray(record.headers)) {
+      return { error: 'Campo headers deve ser um objeto de cabeçalhos.' };
+    }
+
+    headers = {};
+    for (const [name, value] of Object.entries(record.headers as Record<string, unknown>)) {
+      if (!name.trim() || name.length > 100 || /[\r\n:]/.test(name)) {
+        return { error: 'Nome de cabeçalho inválido.' };
+      }
+      if (typeof value !== 'string' || !value.trim() || value.length > 2048 || /[\r\n]/.test(value)) {
+        return { error: `Valor inválido para o cabeçalho ${name}.` };
+      }
+      headers[name] = value;
     }
   }
 
@@ -106,6 +132,7 @@ function parseSendMailRequest(value: unknown): { request: SendMailRequest } | { 
       text,
       fromName,
       fromAddress,
+      headers,
     },
   };
 }
@@ -191,6 +218,7 @@ export default {
         subject: body.subject,
         html: body.html,
         text: body.text,
+        ...(body.headers && Object.keys(body.headers).length > 0 ? { headers: body.headers } : {}),
       });
 
       return new Response(
@@ -214,7 +242,7 @@ export default {
       switch (errorCode) {
         case 'E_SENDER_NOT_VERIFIED':
           return new Response(
-            JSON.stringify({ success: false, code: errorCode, error: 'O domínio ou remetente de envio não está verificado no Cloudflare Email Routing.' }),
+            JSON.stringify({ success: false, code: errorCode, error: 'O domínio ou remetente de envio não está verificado no Cloudflare Email Service.' }),
             { status: 400, headers: { 'Content-Type': 'application/json' } }
           );
         case 'E_RECIPIENT_NOT_ALLOWED':

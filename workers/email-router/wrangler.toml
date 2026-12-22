@@ -1,9 +1,0 @@
-name = "robson-cassiano-email-router"
-main = "src/index.ts"
-compatibility_date = "2026-03-01"
-compatibility_flags = ["nodejs_compat"]
-# Service-binding only: o cron-publisher é o único cliente e envia Bearer token.
-workers_dev = false
-
-[[send_email]]
-name = "EMAIL"

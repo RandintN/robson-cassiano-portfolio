@@ -6,7 +6,7 @@
  * (LGPD art. 9º requires informing the data subject how their data is handled).
  *
  * The content is derived strictly from what the code actually does:
- *   - subscribers table (schema.sql): email, name, status, source, ip_country,
+ *   - subscribers table (migrations/): email, name, status, source, ip_country,
  *     sequence state, created_at/unsubscribed_at.
  *   - capture-worker: raw IP is used only for rate limiting and is NOT stored;
  *     only the two-letter country (cf-ipcountry) is persisted.

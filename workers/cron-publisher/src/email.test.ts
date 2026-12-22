@@ -44,6 +44,34 @@ describe('sendEmail e autenticação do email-router', () => {
     expect(body).toContain('dev@exemplo.com');
   });
 
+  it('deve encaminhar os cabeçalhos de lista no corpo da requisição', async () => {
+    let body = '';
+    const env = baseEnv({
+      ROUTER_SECRET: 'router-secret',
+      EMAIL_ROUTER: {
+        fetch: async (_input: RequestInfo | URL, init?: RequestInit) => {
+          body = String(init?.body ?? '');
+          return new Response(JSON.stringify({ success: true }), { status: 200 });
+        },
+      },
+    });
+
+    const result = await sendEmail(
+      {
+        ...payload,
+        headers: {
+          'List-Unsubscribe': '<https://eu.robsoncassiano.software/api/unsubscribe?email=dev%40exemplo.com&token=abc>',
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+      },
+      env
+    );
+
+    expect(result).toEqual({ ok: true });
+    expect(body).toContain('List-Unsubscribe');
+    expect(body).toContain('List-Unsubscribe=One-Click');
+  });
+
   it('não deve chamar o email-router sem ROUTER_SECRET', async () => {
     let called = false;
     const env = baseEnv({

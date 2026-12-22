@@ -73,9 +73,15 @@ zone-level Browser Cache TTL caps the un-hashed `/assets/css/styles.css` at 4 ho
 | Regenerate OG images (needs ImageMagick, run **after** sync) | `bun run og:images` |
 | Deploy to Cloudflare Pages | `bun run pages:deploy` |
 | Local Pages + Functions emulation | `bun run pages:dev` |
+| Apply D1 migrations | `bun run db:migrate` |
+| Export D1 snapshot | `bun run db:backup` |
+| Deploy cron-publisher | `cd workers/cron-publisher && bun run deploy` |
+| Deploy email-router | `cd workers/email-router && bun run deploy` |
 | Worker tests | `cd workers/cron-publisher && bun test` |
 
 Wrangler is authenticated via OAuth, so `pages:deploy` works without `CLOUDFLARE_API_TOKEN`.
+Os dois workers usam `cloudflare.config.ts` e `cf deploy`. O `wrangler.toml` da raiz permanece
+apenas para o projeto Pages e para o comando `wrangler pages functions build`.
 
 ## ✍️ Publishing an article
 
@@ -131,16 +137,45 @@ listing one empties the article grid; `validate-static-output.js` fails the buil
 Both dictionaries must keep identical key sets (currently 112 each). Articles themselves are
 Portuguese-only today, so article pages declare `pt-BR` + `x-default` without an `en` alternate.
 
-## ⚠️ Operational notes
+## 🗄️ D1 migrations e recuperação
 
-1. **Build/deploy runs on the Cloudflare Pages Git integration.** Configure the Pages build
-   command as `bun install --frozen-lockfile && bun run build` (same as `bun run build:ci`).
-   There is no GitHub Actions workflow on purpose; do not recreate one.
-2. **Worker secrets.** O `email-router` só aceita chamadas via service binding e exige
-   `ROUTER_SECRET` no header `Authorization: Bearer`. Configure o mesmo valor com
-   `bunx wrangler secret put ROUTER_SECRET` em `workers/email-router` e
-   `workers/cron-publisher`. O descadastro exige token HMAC e falha fechado quando
-   `ADMIN_SECRET`/`CRON_SECRET` não está configurado.
+O schema do D1 vive em `migrations/`. A migração inicial `0001_initial_schema.sql` é idempotente
+e foi aplicada ao banco de produção. Novas alterações de schema devem ser arquivos novos em
+`migrations/` e aplicadas com:
+
+```bash
+bun run db:migrate
+```
+
+O comando usa `cf d1 migrations apply 0bfffdf2-cba9-4abb-90e4-72325fb1b640` e registra o histórico
+na tabela `d1_migrations`. Para desenvolvimento local, use `bun run db:migrate:local`.
+
+O D1 de produção usa o backend `production` e tem Time Travel sempre ativo, com retenção de
+30 dias no Workers Paid ou 7 dias no Workers Free. Consulte o ponto atual e restaure quando
+necessário:
+
+```bash
+cf d1 time-travel get-bookmark 0bfffdf2-cba9-4abb-90e4-72325fb1b640
+cf d1 time-travel get-bookmark 0bfffdf2-cba9-4abb-90e4-72325fb1b640 --timestamp "2026-12-22T17:00:00+00:00"
+cf d1 time-travel restore 0bfffdf2-cba9-4abb-90e4-72325fb1b640 --bookmark <BOOKMARK>
+```
+
+A restauração sobrescreve o banco no lugar e cancela consultas em voo. O retorno informa um
+bookmark anterior para desfazer a restauração. Para retenção além de 30 dias, o caminho indicado
+pela Cloudflare é exportar o D1 para R2 por um Workflow; o script `bun run db:backup` mantém um
+dump SQL local via `wrangler d1 export` para backup fora da conta.
+
+## ⚠️ Operational notes
+ 
+ 1. **Build/deploy runs on the Cloudflare Pages Git integration.** Configure the Pages build
+    command as `bun install --frozen-lockfile && bun run build` (same as `bun run build:ci`).
+    There is no GitHub Actions workflow on purpose; do not recreate one.
+ 2. **Worker secrets.** O `email-router` só aceita chamadas via service binding e exige
+    `ROUTER_SECRET` no header `Authorization: Bearer`. Configure o mesmo valor com
+    `cf workers secrets update ROUTER_SECRET --worker robson-cassiano-email-router`
+    e `cf workers secrets update ROUTER_SECRET --worker robson-cassiano-cron-publisher`.
+    O descadastro exige token HMAC e falha fechado quando `ADMIN_SECRET`/`CRON_SECRET`
+    não está configurado.
 3. A production deploy takes ~1 minute; the new alias can serve stale HTML until propagation
    finishes. Re-check with a cache-busting query before assuming a bug.
 4. **Two images still carry a pre-`_headers`-rewrite cached response**
@@ -151,8 +186,9 @@ Portuguese-only today, so article pages declare `pt-BR` + `x-default` without an
    the environment (Bun loads `.env`) and must never carry a hardcoded key.
 6. OG images are **not** part of `build`; run `bun run og:images` after `sync` when titles change.
 
-## 🔗 Related documents
-
-- `AGENTS.md` — engineering guidelines for this repository.
-- `SEO-AEO-IMPLEMENTATION.md` — the original SEO/AEO/GEO audit.
-- `.agents/skills/` — operational skills (publishing articles, email capture, Turnstile).
+ ## 🔗 Related documents
+ 
+ - `AGENTS.md` — engineering guidelines for this repository.
+ - `SEO-AEO-IMPLEMENTATION.md` — the original SEO/AEO/GEO audit.
+ - `docs/cloudflare-platform.md` — plano de saída do Pages Functions para Workers Static Assets e decisões sobre AI Gateway, Queues e Workflows.
+ - `.agents/skills/` — operational skills (publishing articles, email capture, Turnstile).

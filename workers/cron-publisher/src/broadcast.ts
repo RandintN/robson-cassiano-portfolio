@@ -334,16 +334,16 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
 
         if (delivery.code === 'E_RECIPIENT_SUPPRESSED') {
           const marked = await markSubscriberSuppressed(env, subscriber.email);
-          console.warn(`[Broadcast Suppression] ${subscriber.email} marcado como bounced (marked=${marked}).`);
+          console.warn(`[Broadcast Suppression] subscriber_id=${subscriber.id} bounced marked=${marked}`);
         } else {
           console.error(
-            `[Broadcast Dispatch Error] ${subscriber.email}:`,
+            `[Broadcast Dispatch Error] subscriber_id=${subscriber.id}:`,
             delivery.code || 'UNKNOWN',
             delivery.message || ''
           );
         }
       } catch (e) {
-        console.error(`[Broadcast Dispatch Error] ${subscriber.email}:`, e);
+        console.error(`[Broadcast Dispatch Error] subscriber_id=${subscriber.id}:`, e);
       }
     }
   }
