@@ -1,10 +1,11 @@
 ---
-title: "Coding Interview Prep: A Week-by-Week Study Plan"
+title: "Coding Interview Prep: A 7-Week Study Plan for US Tech"
 slug: "coding-interview-preparation-week-by-week-study-plan"
 date: "2026-08-29"
 author: "Robson Cassiano"
 updated: "2026-09-12"
 category: "Carreira & Engenharia"
+lang: "en"
 readTime: "12 min de leitura"
 tags: ["Coding Interview", "LeetCode", "Algorithm Patterns", "System Design", "Behavioral Interview", "US Tech Jobs", "Dev na Gringa"]
 summary: "A structured week-by-week plan for US tech coding interviews: core algorithm patterns, dynamic programming triage and readiness checkpoints."

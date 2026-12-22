@@ -321,10 +321,12 @@ export function buildTestimonialsPage({ testimonials, stylesHref, lang = 'pt' })
     ? 'https://eu.robsoncassiano.software/en/testimonials/index.md'
     : 'https://eu.robsoncassiano.software/depoimentos/index.md';
 
-  const TITLE = 'Real Wins - Global DEV Playbook Testimonials';
+  const TITLE = isEn
+    ? 'Testimonials: Global Software Career Wins | Robson'
+    : 'Depoimentos de Mentorados: Carreira Global | Robson';
   const DESCRIPTION = isEn
-    ? 'Real screenshots of recruiter reach-outs, interview invites, and dollar offers: before and after developer career repositioning.'
-    : 'Depoimentos com print de abordagens de recrutadores, entrevistas e contratos: o antes e o depois de desenvolvedores que ajustaram perfil, curriculo e posicionamento internacional.';
+    ? 'Real screenshots of recruiter reach-outs, interview invites, and dollar offers: before and after developers repositioned their careers for global roles.'
+    : 'Depoimentos com prints de recrutadores, entrevistas e contratos: o antes e o depois de desenvolvedores que ajustaram perfil, currículo e posicionamento global.';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -467,7 +469,7 @@ ${body ? `        <p class="dep-body">${escapeHtml(body)}</p>` : ''}
   <meta property="og:title" content="${escapeHtml(TITLE)}">
   <meta property="og:description" content="${escapeHtml(DESCRIPTION)}">
   <meta property="og:url" content="${CANONICAL}">
-  <meta property="og:image" content="https://eu.robsoncassiano.software/assets/images/og/por-que-spring-boot-domina-backend-global.jpg">
+  <meta property="og:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Robson Cassiano - Senior Software Engineer">
@@ -476,7 +478,7 @@ ${body ? `        <p class="dep-body">${escapeHtml(body)}</p>` : ''}
   <meta name="twitter:site" content="@RobsonDev">
   <meta name="twitter:title" content="${escapeHtml(TITLE)}">
   <meta name="twitter:description" content="${escapeHtml(DESCRIPTION)}">
-  <meta name="twitter:image" content="https://eu.robsoncassiano.software/assets/images/og/por-que-spring-boot-domina-backend-global.jpg">
+  <meta name="twitter:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg">
 
   <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
@@ -713,7 +715,9 @@ export function buildTestimonialsMarkdown({ testimonials, lang = 'pt' }) {
     ? 'https://eu.robsoncassiano.software/en/testimonials/'
     : 'https://eu.robsoncassiano.software/depoimentos/';
 
-  const title = 'Real Wins - Global DEV Playbook Testimonials';
+  const title = isEn
+    ? 'Testimonials: Global Software Career Wins | Robson'
+    : 'Depoimentos de Mentorados: Carreira Global | Robson';
   const intro = isEn
     ? 'Accounts sent spontaneously by developers, with original screenshots preserved as evidence. Recurring pattern: before profile and resume repositioning recruiters did not reach out; afterward they started arriving on their own.'
     : 'Relatos enviados espontaneamente por desenvolvedores, com print original como evidência. Padrão recorrente: antes do ajuste de perfil e currículo os recrutadores não chegavam; depois passaram a chegar sozinhos.';

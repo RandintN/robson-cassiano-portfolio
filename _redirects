@@ -52,3 +52,9 @@
 
 # Nota: sem catch-all SPA. Rotas de conteúdo são páginas estáticas pré-renderizadas
 # (/ e /en), e URLs inexistentes caem no /404.html (hard 404, sem soft-404 de SEO).
+
+# 301 — Artigos finos/placeholder removidos por qualidade editorial
+/artigos/how-to-ace-a-senior-java-interview-in-brazil/ /artigos/entrevista-java-senior-portugal-finops-carreira/ 301
+/artigos/how-to-ace-a-senior-java-interview-in-brazil /artigos/entrevista-java-senior-portugal-finops-carreira/ 301
+/artigos/injecao-de-dependencia-e-inversao-de-controle/ /artigos/por-que-spring-boot-domina-backend-global/ 301
+/artigos/injecao-de-dependencia-e-inversao-de-controle /artigos/por-que-spring-boot-domina-backend-global/ 301

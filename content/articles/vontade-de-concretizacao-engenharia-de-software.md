@@ -1,5 +1,5 @@
 ---
-title: "Wille zur Vollendung: A Vontade de Concretização na Engenharia de Software"
+title: "Vontade de Concretização na Engenharia de Software"
 slug: "vontade-de-concretizacao-engenharia-de-software"
 date: "2026-01-02"
 author: "Robson Cassiano"

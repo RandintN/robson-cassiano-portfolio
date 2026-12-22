@@ -1,5 +1,5 @@
 ---
-title: "O Sistema do Joinha no ATS: Como os Entrevistadores Eliminam Candidatos nos Bastidores"
+title: "O Sistema do Joinha no ATS e a Eliminação Silenciosa"
 slug: "o-sistema-do-joinha-no-ats"
 date: "2026-11-03"
 author: "Robson Cassiano"

@@ -55,12 +55,14 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       if (mdResponse.ok) {
         const mdText = await mdResponse.text();
         const tokenCount = Math.round(mdText.length / 4);
-
+        const langMatch = mdText.match(/^- Language:\s*(\S+)/m);
+        const contentLanguage = langMatch?.[1] || (mdPath === "/index-en.md" ? "en" : "pt-BR");
+ 
         return new Response(mdText, {
           status: 200,
           headers: {
             "Content-Type": "text/markdown; charset=utf-8",
-            "Content-Language": mdPath === "/index-en.md" ? "en" : "pt-BR",
+            "Content-Language": contentLanguage,
             "Vary": "Accept",
             "x-markdown-tokens": tokenCount.toString(),
             "Link": `<${canonicalOf(mdPath)}>; rel="canonical"`,

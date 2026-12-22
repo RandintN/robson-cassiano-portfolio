@@ -52,6 +52,9 @@
 /privacidade/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/sobre/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /en/*
   Cache-Control: public, max-age=0, must-revalidate
 

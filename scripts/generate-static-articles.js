@@ -19,14 +19,31 @@ import {
   buildArticlesHubMarkdown,
   injectShell,
 } from './lib/static-shell.js';
-import { buildPrivacyPage } from './lib/privacy-page.js';
-import { buildTestimonialsPage, buildTestimonialsMarkdown } from './lib/testimonials-page.js';
+ import { buildPrivacyPage } from './lib/privacy-page.js';
+import { buildAuthorPage } from './lib/author-page.js';
+import { ARTICLE_SOURCES, renderArticleSourcesHtml, renderArticleSourcesMarkdown } from './lib/article-sources.js';
+import { buildTestimonialsPage, buildTestimonialsMarkdown, readWebpDimensions } from './lib/testimonials-page.js';
 import { buildRssFeed, buildAtomFeed } from './lib/feeds.js';
 
 const articlesFile = path.resolve('src/assets/content/articles.json');
 const articlesEnFile = path.resolve('src/assets/content/articles.en.json');
 const testimonialsFile = path.resolve('src/assets/content/testimonials.json');
 const distDir = path.resolve('dist');
+
+function injectLocalImageDimensions(html) {
+  return html.replace(/<img\b([^>]*)\bsrc="([^"]+)"([^>]*)>/gi, (match, before, src, after) => {
+    if (/\bwidth=/.test(match) && /\bheight=/.test(match)) return match;
+    if (!src.startsWith('/')) return match;
+
+    const file = path.join(distDir, src.replace(/^\//, ''));
+    if (!fs.existsSync(file)) return match;
+
+    const dims = src.toLowerCase().endsWith('.webp') ? readWebpDimensions(file) : null;
+    if (!dims) return match;
+
+    return match.replace(/\s*\/?>$/, ` width="${dims.width}" height="${dims.height}" loading="lazy" decoding="async">`);
+  });
+}
 
 if (!fs.existsSync(articlesFile)) {
   console.error('Arquivo articles.json não encontrado para pré-renderização.');
@@ -74,6 +91,9 @@ for (const art of articles) {
   let rawContent = art.content || '';
   rawContent = rawContent.replace(/^#\s+[^\n]+\n+/, '');
   let articleHtml = renderMarkdown(rawContent);
+  articleHtml = injectLocalImageDimensions(articleHtml);
+  const sources = ARTICLE_SOURCES[art.slug] || [];
+  const sourcesHtml = renderArticleSourcesHtml(sources);
 
   if (art.youtubeVideoId) {
     const videoCallout = `
@@ -123,6 +143,9 @@ for (const art of articles) {
       : `https://eu.robsoncassiano.software/${String(value).replace(/^\/+/, '')}`;
 
   const canonicalUrl = `https://eu.robsoncassiano.software/artigos/${art.slug}/`;
+  const articleLang = art.lang === 'en' ? 'en' : 'pt-BR';
+  const ogLocale = articleLang === 'en' ? 'en_US' : 'pt_BR';
+  const ogLocaleAlt = articleLang === 'en' ? 'pt_BR' : 'en_US';
   const coverImageUrl = toAbsoluteUrl(art.coverImage || '');
   const ogImageUrl = toAbsoluteUrl(art.ogImage || art.coverImage || '');
   const publisherLogoUrl = 'https://eu.robsoncassiano.software/assets/icons/logo-header.webp';
@@ -141,7 +164,7 @@ for (const art of articles) {
       },
       "headline": art.title,
       "description": art.summary,
-      "image": coverImageUrl,
+      "image": ogImageUrl,
       "author": {
         "@type": "Person",
         "@id": "https://eu.robsoncassiano.software/#person",
@@ -195,7 +218,7 @@ for (const art of articles) {
       "dateModified": `${art.updated || art.date}T10:00:00-03:00`,
       "articleSection": art.category,
       "keywords": art.tags.join(', '),
-      "inLanguage": "pt-BR"
+      "inLanguage": articleLang
     },
     {
       "@type": "BreadcrumbList",
@@ -245,7 +268,7 @@ for (const art of articles) {
   };
 
   const htmlContent = `<!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="${articleLang}" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -253,7 +276,7 @@ for (const art of articles) {
   <meta name="description" content="${escapeAttr(art.summary)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${canonicalUrl}">
-  <link rel="alternate" hreflang="pt-BR" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="${articleLang}" href="${canonicalUrl}">
   <link rel="alternate" hreflang="x-default" href="${canonicalUrl}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
@@ -267,8 +290,8 @@ for (const art of articles) {
 
   <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="article">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale" content="${ogLocale}">
+  <meta property="og:locale:alternate" content="${ogLocaleAlt}">
   <meta property="og:title" content="${escapeAttr(art.title)}">
   <meta property="og:description" content="${escapeAttr(art.summary)}">
   <meta property="og:url" content="${canonicalUrl}">
@@ -371,6 +394,11 @@ ${JSON.stringify(jsonLd, null, 2)}
     .article-video-callout { margin: 2.5rem 0; padding: 1.5rem; background: linear-gradient(135deg, rgba(20, 20, 24, 0.95), rgba(8, 8, 10, 0.95)); border: 1px solid rgba(223, 177, 91, 0.35); border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
     .article-video-callout .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid #252530; background-color: #08080a; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); margin-top: 0.75rem; }
     .article-video-callout .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .article-sources { margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid #252530; }
+    .article-sources h2 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin: 0 0 0.75rem; }
+    .article-sources ul { margin: 0; padding-left: 1.25rem; }
+    .article-sources li { color: #94a3b8; margin-bottom: 0.4rem; }
+    .article-sources a { color: #dfb15b; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#dfb15b] selection:text-[#08080a] bg-[#08080a] text-[#f4f4f6]">
@@ -434,20 +462,21 @@ ${JSON.stringify(jsonLd, null, 2)}
           ${art.summary}
         </p>
 
-        <!-- Author Card -->
-        <div class="flex items-center gap-4 pt-4 border-t border-[#252530]">
-          <img src="https://storage.robsoncassiano.software/Robson-Cassiano.webp" width="48" height="48" alt="Robson Cassiano" class="w-12 h-12 rounded-full border border-[#dfb15b]/30 object-cover shadow-md shadow-[#dfb15b]/10">
-          <div>
-            <span class="text-base font-bold text-white block">Robson Cassiano</span>
-            <span class="text-xs text-slate-400 block">Software Engineer na Epic Games & Cambridge CELTA Certified Teacher</span>
-          </div>
-        </div>
+         <!-- Author Card -->
+         <div class="flex items-center gap-4 pt-4 border-t border-[#252530]">
+           <img src="/assets/images/Robson-Cassiano.webp" width="48" height="48" alt="Robson Cassiano" class="w-12 h-12 rounded-full border border-[#dfb15b]/30 object-cover shadow-md shadow-[#dfb15b]/10">
+           <div>
+             <a href="/sobre/" class="text-base font-bold text-white block hover:text-[#dfb15b] transition-colors">Robson Cassiano</a>
+             <span class="text-xs text-slate-400 block">Software Engineer na Epic Games & Cambridge CELTA Certified Teacher</span>
+           </div>
+         </div>
       </header>
 
       <!-- Semantic Body -->
       <div class="article-body">
         ${articleHtml}
       </div>
+      ${sourcesHtml}
 
       <!-- Pre-Sold Authority / Mentorship Banner -->
       <section class="mt-12 p-8 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#dfb15b]/30 shadow-2xl shadow-[#dfb15b]/5 relative overflow-hidden">
@@ -489,7 +518,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     data-site="portfolio"
     data-source="artigo-${art.slug}"
     data-mode="modal"
-    data-lang="pt-BR"
+    data-lang="${articleLang === 'en' ? 'en' : 'pt-BR'}"
     data-badge="📬 Acesso Exclusivo &amp; E-book Gratuito"
     data-title="Conquiste Vagas Internacionais de R$ 30k+/mês"
     data-description="Receba o e-book 7 Passos Simples DEV na Gringa e acompanhe os bastidores de arquitetura de grandes sistemas globais."
@@ -514,13 +543,13 @@ ${JSON.stringify(jsonLd, null, 2)}
     '- Author: Robson Cassiano (https://eu.robsoncassiano.software/#person)',
     `- Published: ${art.date}${art.updated && art.updated !== art.date ? ` (updated: ${art.updated})` : ''}`,
     `- Category: ${art.category} · ${art.readTime}`,
-    `- Language: pt-BR`,
+    `- Language: ${articleLang}`,
     `- Tags: ${art.tags.join(', ')}`
   ];
   if (art.youtubeVideoId) {
     markdownMeta.push(`- Original broadcast: https://www.youtube.com/watch?v=${art.youtubeVideoId}`);
   }
-  const markdownDoc = `${markdownMeta.join('\n')}\n\n---\n\n${markdownBody}\n`;
+  const markdownDoc = `${markdownMeta.join('\n')}\n\n---\n\n${markdownBody}${renderArticleSourcesMarkdown(sources)}`;
   await Bun.write(path.join(distDir, 'artigos', `${art.slug}.md`), markdownDoc);
 }
 
@@ -834,8 +863,13 @@ console.log(`✓ Hub de artigos gerado em dist/artigos/index.html (+ index.md, $
 // broadcast, então precisa existir e ser indexável.
 const privacyDir = path.join(distDir, 'privacidade');
 fs.mkdirSync(privacyDir, { recursive: true });
-await Bun.write(path.join(privacyDir, 'index.html'), buildPrivacyPage({ stylesHref }));
-console.log('✓ Política de Privacidade gerada em dist/privacidade/index.html');
+ await Bun.write(path.join(privacyDir, 'index.html'), buildPrivacyPage({ stylesHref }));
+ console.log('✓ Política de Privacidade gerada em dist/privacidade/index.html');
+
+const authorDir = path.join(distDir, 'sobre');
+fs.mkdirSync(authorDir, { recursive: true });
+await Bun.write(path.join(authorDir, 'index.html'), buildAuthorPage({ stylesHref }));
+console.log('✓ Página do autor gerada em dist/sobre/index.html');
 
 // 6. Depoimentos (/depoimentos/ e /en/testimonials/) - SSG: relatos, citações e prints de evidência no
 // HTML inicial, sem depender de JavaScript.

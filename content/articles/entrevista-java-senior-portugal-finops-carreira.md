@@ -1,5 +1,5 @@
 ---
-title: "Como passar em entrevistas internacionais de Java sênior falando a língua do dinheiro"
+title: "Entrevista Java Sênior: Salário em Euro, FinOps e Carreira"
 slug: "entrevista-java-senior-portugal-finops-carreira"
 date: "2026-01-16"
 author: "Robson Cassiano"

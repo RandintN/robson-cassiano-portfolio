@@ -206,13 +206,20 @@ for (const article of articles) {
   if (!html) continue;
 
   const canonical = `https://eu.robsoncassiano.software/artigos/${article.slug}/`;
+  const articleLang = article.lang === 'en' ? 'en' : 'pt-BR';
   check(`${article.slug}: canonical`, html.includes(`rel="canonical" href="${canonical}"`));
-  check(`${article.slug}: hreflang pt-BR`, html.includes(`hreflang="pt-BR" href="${canonical}"`));
+  check(`${article.slug}: html lang ${articleLang}`, new RegExp(`<html[^>]*lang="${articleLang}"`).test(html));
+  check(`${article.slug}: hreflang ${articleLang}`, html.includes(`hreflang="${articleLang}" href="${canonical}"`));
   check(`${article.slug}: robots index`, /name="robots" content="index, follow/.test(html));
   check(`${article.slug}: alternates de markdown/llms`, html.includes(`${article.slug}.md`) && html.includes('llms.txt'));
   check(`${article.slug}: um único <h1>`, count(html, /<h1[\s>]/g) === 1);
   check(`${article.slug}: imagens com alt`, count(html, /<img(?![^>]*\balt=)[^>]*>/g) === 0);
-  check(`${article.slug}: data-lang do SDK`, html.includes('data-lang="pt-BR"'));
+  check(`${article.slug}: data-lang do SDK`, html.includes(`data-lang="${articleLang === 'en' ? 'en' : 'pt-BR'}"`));
+  check(`${article.slug}: summary preenchido`, Boolean(article.summary && article.summary.trim()));
+  check(`${article.slug}: description 140-160`, article.summary.length >= 140 && article.summary.length <= 160, `${article.summary.length}`);
+  const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
+  const titleLength = titleMatch ? titleMatch[1].length : 0;
+  check(`${article.slug}: title 50-60`, titleLength >= 50 && titleLength <= 60, `${titleLength}`);
   check(
     `${article.slug}: FAQ schema preservado`,
     html.includes('"@type": "BlogPosting"') && html.includes('"@type": "BreadcrumbList"')
@@ -223,7 +230,10 @@ for (const article of articles) {
   if (markdown) {
     check(`${article.slug}.md: canonical declarada`, markdown.includes(`Canonical URL: ${canonical}`));
     check(`${article.slug}.md: corpo não vazio`, markdown.split('\n').length > 20);
+    check(`${article.slug}.md: fontes externas`, /## Fontes e referências/.test(markdown) && /https:\/\//.test(markdown));
   }
+  const sourcesSection = (html.match(/<section class="article-sources"[\s\S]*?<\/section>/) || [''])[0];
+  check(`${article.slug}: fontes externas no HTML`, /href="https:\/\//.test(sourcesSection));
 
   const match = html.match(/<link rel="stylesheet" href="(\/styles-artigos\.[a-f0-9]+\.css)">/);
   if (match) stylesHref = match[1];
@@ -231,13 +241,23 @@ for (const article of articles) {
 
   const ogMatch = html.match(/<meta property="og:image" content="([^"]+)">/);
   check(`${article.slug}: og:image presente`, Boolean(ogMatch));
-  if (ogMatch && ogMatch[1].startsWith('https://eu.robsoncassiano.software/')) {
-    const relOgPath = ogMatch[1].slice('https://eu.robsoncassiano.software/'.length);
+  if (ogMatch) {
     check(
-      `${article.slug}: arquivo og:image existe em dist (${relOgPath})`,
-      fs.existsSync(path.join(distDir, relOgPath))
+      `${article.slug}: og:image é asset OG local`,
+      ogMatch[1].startsWith('https://eu.robsoncassiano.software/assets/images/og/'),
+      ogMatch[1]
     );
+    if (ogMatch[1].startsWith('https://eu.robsoncassiano.software/')) {
+      const relOgPath = ogMatch[1].slice('https://eu.robsoncassiano.software/'.length);
+      check(
+        `${article.slug}: arquivo og:image existe em dist (${relOgPath})`,
+        fs.existsSync(path.join(distDir, relOgPath))
+      );
+    }
   }
+  check(`${article.slug}: og:image 1200x630`, html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'));
+  const articleImages = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').match(/<img\b[^>]*>/g) || [];
+  check(`${article.slug}: imagens do artigo com width/height`, articleImages.every((img) => /\bwidth="\d+"/.test(img) && /\bheight="\d+"/.test(img)));
 }
 
 check('CSS hasheado é referenciado de forma consistente', Boolean(stylesHref));
@@ -258,9 +278,10 @@ check('hub: markdown twin', fs.existsSync(path.join(distDir, 'artigos', 'index.m
 
 const sitemap = read(path.join(distDir, 'sitemap.xml'));
 const locs = count(sitemap, /<loc>/g);
-check(`sitemap: ${articles.length + 6} URLs`, locs === articles.length + 6, `${locs}`);
+check(`sitemap: ${articles.length + 7} URLs`, locs === articles.length + 7, `${locs}`);
 check('sitemap: hub presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/artigos/</loc>'));
 check('sitemap: privacidade presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/privacidade/</loc>'));
+check('sitemap: sobre presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/sobre/</loc>'));
 check('sitemap: depoimentos presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/depoimentos/</loc>'));
 check('sitemap: testimonials EN presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/en/testimonials/</loc>'));
 check('sitemap: /en/ com barra final', sitemap.includes('<loc>https://eu.robsoncassiano.software/en/</loc>'));
@@ -278,6 +299,14 @@ for (const disclosure of ['LGPD', 'consentimento', 'Cloudflare', 'contato@robson
   check(`privacidade: divulga "${disclosure}"`, privacy.toLowerCase().includes(disclosure.toLowerCase()));
 }
 check('privacidade: sem AggregateRating/Review', !/aggregateRating|"@type":\s*"Review"/i.test(privacy));
+
+const author = read(path.join(distDir, 'sobre', 'index.html'));
+check('sobre: canonical', author.includes('rel="canonical" href="https://eu.robsoncassiano.software/sobre/"'));
+check('sobre: indexável', /name="robots" content="index, follow/.test(author));
+check('sobre: um único <h1>', count(author, /<h1[\s>]/g) === 1);
+check('sobre: ProfilePage + Person', author.includes('"@type": "ProfilePage"') && author.includes('"@type": "Person"'));
+check('sobre: og:image local', author.includes('property="og:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg"'));
+check('sobre: link para privacidade', /href="\/privacidade\/"/.test(author));
 
 // Links para a política precisam existir onde o visitante pode clicar.
 for (const [file, html] of [
@@ -400,6 +429,7 @@ function collectHtml(dir) {
 }
 
 const generatedHtml = collectHtml(distDir);
+check('nenhum hreflang pt duplicado', !generatedHtml.some((file) => /hreflang="pt"/.test(fs.readFileSync(file, 'utf8'))));
 const offenders = generatedHtml.filter((file) => FORBIDDEN_SCHEMA.test(fs.readFileSync(file, 'utf8')));
 check(
   'nenhum markup de review/avaliação própria em páginas geradas',

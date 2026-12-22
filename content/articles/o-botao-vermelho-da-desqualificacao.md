@@ -1,5 +1,5 @@
 ---
-title: "O botão vermelho da desqualificação técnica nas entrevistas internacionais"
+title: "O Botão Vermelho da Desqualificação em Entrevistas"
 slug: "o-botao-vermelho-da-desqualificacao"
 date: "2026-11-02"
 author: "Robson Cassiano"

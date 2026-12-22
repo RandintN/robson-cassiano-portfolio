@@ -1,5 +1,5 @@
 ---
-title: "Por Dentro do ATS: Como o Workable Filtra Engenheiros nas Entrevistas Internacionais"
+title: "Workable: Como o ATS Filtra Engenheiros nas Entrevistas"
 slug: "workable-como-ats-avalia-engenheiros-entrevistas-internacionais"
 date: "2025-09-08"
 author: "Robson Cassiano"

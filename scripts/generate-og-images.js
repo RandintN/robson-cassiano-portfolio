@@ -86,4 +86,32 @@ for (const art of articles) {
   console.log(`✓ OG image: ${path.relative(process.cwd(), output)}`);
 }
 
+const defaultTitleTmp = path.join(OUT_DIR, '.default-title.png');
+const defaultOutput = path.join(OUT_DIR, 'default.jpg');
+run([
+  '-background', 'none',
+  '-fill', '#ffffff',
+  '-font', BOLD,
+  '-pointsize', '72',
+  '-size', '760x300',
+  'caption:Robson Cassiano',
+  defaultTitleTmp,
+]);
+run([
+  '-size', '1200x630', 'xc:#08080a',
+  '-fill', '#dfb15b', '-draw', 'rectangle 0,0 14,630',
+  '-font', BOLD,
+  '-gravity', 'northwest',
+  '-fill', '#dfb15b', '-pointsize', '26', '-annotate', '+70+74', 'ENGENHARIA JAVA E CARREIRA GLOBAL',
+  defaultTitleTmp, '-gravity', 'northwest', '-geometry', '+70+140', '-composite',
+  '(', PROFILE, '-resize', '300x300^', '-gravity', 'center', '-extent', '300x300', ')',
+  '-gravity', 'southeast', '-geometry', '+70+80', '-composite',
+  '-font', REGULAR,
+  '-gravity', 'southwest',
+  '-fill', '#8a8a95', '-pointsize', '24', '-annotate', '+70+74', DOMAIN,
+  '-quality', '84',
+  defaultOutput,
+]);
+fs.rmSync(defaultTitleTmp, { force: true });
+console.log(`✓ OG default: ${path.relative(process.cwd(), defaultOutput)}`);
 console.log(`✓ ${generated} imagens Open Graph (1200x630) geradas em src/assets/images/og/`);

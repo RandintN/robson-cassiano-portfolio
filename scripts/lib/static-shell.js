@@ -210,7 +210,7 @@ ${faq}
         ${socialLinks(lang)}
         </nav>
         <p>${escapeHtml(stripHtml(t('FOOTER_RIGHTS')))}</p>
-        <p><a href="/artigos/">${isEn ? 'All articles' : 'Todos os artigos'}</a> · <a href="${isEn ? '/en/testimonials/' : '/depoimentos/'}" hreflang="${isEn ? 'en' : 'pt-BR'}">${isEn ? 'Testimonials' : 'Depoimentos'}</a> · <a href="/privacidade/" hreflang="pt-BR">${isEn ? 'Privacy Policy (PT)' : 'Política de Privacidade'}</a> · <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a> · <a href="${isEn ? '/' : '/en/'}">${isEn ? 'Português' : 'English'}</a></p>
+        <p><a href="/artigos/">${isEn ? 'All articles' : 'Todos os artigos'}</a> · <a href="/sobre/" hreflang="pt-BR">${isEn ? 'About the author (PT)' : 'Sobre o autor'}</a> · <a href="${isEn ? '/en/testimonials/' : '/depoimentos/'}" hreflang="${isEn ? 'en' : 'pt-BR'}">${isEn ? 'Testimonials' : 'Depoimentos'}</a> · <a href="/privacidade/" hreflang="pt-BR">${isEn ? 'Privacy Policy (PT)' : 'Política de Privacidade'}</a> · <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a> · <a href="${isEn ? '/' : '/en/'}">${isEn ? 'Português' : 'English'}</a></p>
       </div>
     </footer>
   </div>`;
@@ -235,10 +235,9 @@ export function injectShell(html, shell) {
  */
 export function buildArticlesHub({ articles, t, stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/artigos/';
-  const title = 'Artigos e Ensaios de Engenharia de Software | Robson Cassiano';
-  const description =
-    `Os ${articles.length} ensaios técnicos de Robson Cassiano: backend Java e Spring, arquitetura resiliente, carreira internacional, negociação em dólar e entrevistas técnicas em inglês.`;
-  const ogImage = 'https://eu.robsoncassiano.software/assets/images/og/por-que-spring-boot-domina-backend-global.jpg';
+  const title = 'Ensaios de Engenharia de Software | Robson Cassiano';
+  const description = `Análises técnicas sobre Java, Spring, arquitetura, carreira internacional e entrevistas em inglês para devs. São ${articles.length} ensaios com experiência real de mercado.`;
+  const ogImage = 'https://eu.robsoncassiano.software/assets/images/og/default.jpg';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -385,7 +384,7 @@ ${cards}
   </main>
 
   <footer>
-    <p>&copy; ${new Date().getFullYear()} Robson Cassiano · <a href="/">eu.robsoncassiano.software</a> · <a href="/artigos/">Blog</a> · <a href="/depoimentos/">Depoimentos</a> · <a href="/privacidade/">Política de Privacidade</a> · <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a></p>
+    <p>&copy; ${new Date().getFullYear()} Robson Cassiano · <a href="/">eu.robsoncassiano.software</a> · <a href="/artigos/">Blog</a> · <a href="/sobre/">Sobre o autor</a> · <a href="/depoimentos/">Depoimentos</a> · <a href="/privacidade/">Política de Privacidade</a> · <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a></p>
   </footer>
 </body>
 </html>

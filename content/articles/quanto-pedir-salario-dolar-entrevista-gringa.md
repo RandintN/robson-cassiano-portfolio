@@ -1,5 +1,5 @@
 ---
-title: "Quanto Pedir de Salário em Dólar na Entrevista Internacional: O Erro de Cobrar Barato"
+title: "Salário em Dólar: Quanto Pedir na Entrevista Internacional"
 slug: "quanto-pedir-salario-dolar-entrevista-gringa"
 date: "2026-12-10"
 author: "Robson Cassiano"

@@ -1,5 +1,5 @@
 ---
-title: "Além do Binário: A Engenharia Ternária Balanceada do Computador Setun"
+title: "Computador Setun: Engenharia Ternária Balanceada na Prática"
 slug: "alem-do-binario-computador-setun-simulador"
 date: "2025-10-19"
 author: "Robson Cassiano"

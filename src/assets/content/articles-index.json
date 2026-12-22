@@ -1,7 +1,7 @@
 [
   {
     "slug": "quanto-pedir-salario-dolar-entrevista-gringa",
-    "title": "Quanto Pedir de Salário em Dólar na Entrevista Internacional: O Erro de Cobrar Barato",
+    "title": "Salário em Dólar: Quanto Pedir na Entrevista Internacional",
     "date": "2026-12-10",
     "updated": "2026-12-10",
     "author": "Robson Cassiano",
@@ -15,14 +15,15 @@
     ],
     "summary": "Entenda por que pedir um salário baixo na gringa destrói sua credibilidade técnica e como ancorar sua remuneração em moeda forte com autoridade.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
-    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/quanto-pedir-salario-dolar-entrevista-gringa.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/",
     "youtubeVideoId": "wxxdtyCQlJw",
-    "videoDuration": "PT3M13S"
+    "videoDuration": "PT3M13S",
+    "lang": "pt-BR"
   },
   {
     "slug": "o-sistema-do-joinha-no-ats",
-    "title": "O Sistema do Joinha no ATS: Como os Entrevistadores Eliminam Candidatos nos Bastidores",
+    "title": "O Sistema do Joinha no ATS e a Eliminação Silenciosa",
     "date": "2026-11-03",
     "updated": "2026-11-03",
     "author": "Robson Cassiano",
@@ -38,11 +39,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/o-sistema-do-joinha-no-ats.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/",
-    "youtubeVideoId": "5RtqWmJfMUU"
+    "youtubeVideoId": "5RtqWmJfMUU",
+    "lang": "pt-BR"
   },
   {
     "slug": "o-botao-vermelho-da-desqualificacao",
-    "title": "O botão vermelho da desqualificação técnica nas entrevistas internacionais",
+    "title": "O Botão Vermelho da Desqualificação em Entrevistas",
     "date": "2026-11-02",
     "updated": "2026-11-02",
     "author": "Robson Cassiano",
@@ -58,11 +60,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/o-botao-vermelho-da-desqualificacao.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/",
-    "youtubeVideoId": "EpXcV7uhl4A"
+    "youtubeVideoId": "EpXcV7uhl4A",
+    "lang": "pt-BR"
   },
   {
     "slug": "comunicacao-tecnica-daily-ingles-desenvolvedores",
-    "title": "Comunicação Técnica na Daily: Engenharia Verbal para Desenvolvedores Internacionais",
+    "title": "Daily em Inglês: Comunicação Técnica para Devs Globais",
     "date": "2026-10-04",
     "updated": "2026-10-04",
     "author": "Robson Cassiano",
@@ -74,11 +77,12 @@
       "Daily Stand-up",
       "Engenharia de Software"
     ],
-    "summary": "Como estruturar seus status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais.",
+    "summary": "Como estruturar status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais, com exemplos práticos de daily.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/comunicacao-tecnica-daily-ingles-desenvolvedores.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/",
-    "youtubeVideoId": "zcOg9aGBNJ4"
+    "youtubeVideoId": "zcOg9aGBNJ4",
+    "lang": "pt-BR"
   },
   {
     "slug": "por-que-recrutadores-nao-olham-github",
@@ -98,11 +102,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/por-que-recrutadores-nao-olham-github.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-recrutadores-nao-olham-github/",
-    "youtubeVideoId": "sDNJeB6oPOI"
+    "youtubeVideoId": "sDNJeB6oPOI",
+    "lang": "pt-BR"
   },
   {
     "slug": "quanto-ganha-dev-junior-pleno-senior-gringa",
-    "title": "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa (Guia Real)",
+    "title": "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje",
     "date": "2026-09-27",
     "updated": "2026-09-27",
     "author": "Robson Cassiano",
@@ -119,7 +124,8 @@
     "summary": "Faixas salariais reais para desenvolvedores júnior, pleno e sênior nos EUA e exterior com base no Glassdoor e contratos remotos B2B direto do Brasil.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/",
+    "lang": "pt-BR"
   },
   {
     "slug": "como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia",
@@ -141,27 +147,12 @@
     "ogImage": "assets/images/og/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia/",
     "youtubeVideoId": "J5yLoWYLy3A",
-    "videoDuration": "PT1H43M35S"
-  },
-  {
-    "slug": "how-to-ace-a-senior-java-interview-in-brazil",
-    "title": "How to Ace a Senior Java Interview in Brazil",
-    "date": "2026-09-03",
-    "updated": "2026-09-03",
-    "author": "Robson Cassiano",
-    "category": "Carreira & Engenharia",
-    "readTime": "5 min de leitura",
-    "tags": [],
-    "summary": "",
-    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
-    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/how-to-ace-a-senior-java-interview-in-brazil/",
-    "youtubeVideoId": "P8MMlD-_hJo",
-    "videoDuration": "PT2H35M8S"
+    "videoDuration": "PT1H43M35S",
+    "lang": "pt-BR"
   },
   {
     "slug": "coding-interview-preparation-week-by-week-study-plan",
-    "title": "Coding Interview Prep: A Week-by-Week Study Plan",
+    "title": "Coding Interview Prep: A 7-Week Study Plan for US Tech",
     "date": "2026-08-29",
     "updated": "2026-09-12",
     "author": "Robson Cassiano",
@@ -179,7 +170,8 @@
     "summary": "A structured week-by-week plan for US tech coding interviews: core algorithm patterns, dynamic programming triage and readiness checkpoints.",
     "coverImage": "assets/images/coding-interview-preparation-roadmap.webp",
     "ogImage": "assets/images/og/coding-interview-preparation-week-by-week-study-plan.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/",
+    "lang": "en"
   },
   {
     "slug": "programador-portugal-salario-euro-visto-negociacao",
@@ -201,7 +193,8 @@
     "ogImage": "assets/images/og/programador-portugal-salario-euro-visto-negociacao.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/programador-portugal-salario-euro-visto-negociacao/",
     "youtubeVideoId": "zi4agVKnnk4",
-    "videoDuration": "PT45M9S"
+    "videoDuration": "PT45M9S",
+    "lang": "pt-BR"
   },
   {
     "slug": "polyworking-estrategia-multiplos-contratos-remotos",
@@ -223,7 +216,8 @@
     "ogImage": "assets/images/og/polyworking-estrategia-multiplos-contratos-remotos.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/polyworking-estrategia-multiplos-contratos-remotos/",
     "youtubeVideoId": "HDnSaI26Knk",
-    "videoDuration": "PT1H31M6S"
+    "videoDuration": "PT1H31M6S",
+    "lang": "pt-BR"
   },
   {
     "slug": "como-criar-diferencial-era-inteligencia-artificial",
@@ -244,11 +238,12 @@
     "ogImage": "assets/images/og/como-criar-diferencial-era-inteligencia-artificial.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-criar-diferencial-era-inteligencia-artificial/",
     "youtubeVideoId": "I1IJwnWheaA",
-    "videoDuration": "PT1H9M1S"
+    "videoDuration": "PT1H9M1S",
+    "lang": "pt-BR"
   },
   {
     "slug": "the-reflected-shadow-arquitetura-e-ilusao-de-software",
-    "title": "The Reflected Shadow: O Que a Superfície do Seu Código Esconde",
+    "title": "The Reflected Shadow: O Que Seu Código Esconde Realmente",
     "date": "2026-04-25",
     "updated": "2026-04-25",
     "author": "Robson Cassiano",
@@ -264,7 +259,8 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/the-reflected-shadow-arquitetura-e-ilusao-de-software.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/the-reflected-shadow-arquitetura-e-ilusao-de-software/",
-    "youtubeVideoId": "vTaVGKmqoqU"
+    "youtubeVideoId": "vTaVGKmqoqU",
+    "lang": "pt-BR"
   },
   {
     "slug": "filosofia-classica-e-arquitetura-de-software",
@@ -283,7 +279,8 @@
     "summary": "Como as Quatro Causas de Aristóteles, a Navalha de Occam e o princípio do Telos orientam decisões de arquitetura sob incerteza em times de engenharia.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/filosofia-classica-e-arquitetura-de-software.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/filosofia-classica-e-arquitetura-de-software/"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/filosofia-classica-e-arquitetura-de-software/",
+    "lang": "pt-BR"
   },
   {
     "slug": "como-negociar-contratos-8k-mes-dev-java",
@@ -302,7 +299,8 @@
     "summary": "O maior obstáculo para devs sênior ganharem em moeda forte não é a técnica, é o método de negociação. Um framework prático de ancoragem de valor.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/como-negociar-contratos-8k-mes-dev-java.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-negociar-contratos-8k-mes-dev-java/"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-negociar-contratos-8k-mes-dev-java/",
+    "lang": "pt-BR"
   },
   {
     "slug": "por-que-spring-boot-domina-backend-global",
@@ -322,31 +320,12 @@
     "summary": "Novos frameworks surgem a cada trimestre, mas o ecossistema Java e Spring sustenta as aplicações mais críticas. Por que empresas globais pagam mais por ele.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/por-que-spring-boot-domina-backend-global.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/"
-  },
-  {
-    "slug": "injecao-de-dependencia-e-inversao-de-controle",
-    "title": "Controle de Rotas e Desenvolvimento de CRUD: Injeção de Dependência e Inversão de Controle",
-    "date": "2026-02-20",
-    "updated": "2026-02-20",
-    "author": "Robson Cassiano",
-    "category": "Carreira & Engenharia",
-    "readTime": "8 min de leitura",
-    "tags": [
-      "injeção-de-dependencia",
-      "inversao-de-controle",
-      "desenvolvimento-de-crud"
-    ],
-    "summary": "Entenda como a injeção de dependência e inversão de controle melhoram a manutenção e escalabilidade do seu código.",
-    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
-    "ogImage": "assets/images/robson-cassiano-mentor.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/injecao-de-dependencia-e-inversao-de-controle/",
-    "youtubeVideoId": "lcX3ED4eJmI",
-    "videoDuration": "PT6M39S"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/",
+    "lang": "pt-BR"
   },
   {
     "slug": "camada-view-backend-json-template-engines",
-    "title": "A Camada View no Backend: A Fronteira Entre JSON, Thymeleaf e Transpilação",
+    "title": "Camada View no Backend: JSON, Thymeleaf e Transpilação",
     "date": "2026-02-11",
     "updated": "2026-02-11",
     "author": "Robson Cassiano",
@@ -363,11 +342,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/camada-view-backend-json-template-engines.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/camada-view-backend-json-template-engines/",
-    "youtubeVideoId": "qMK28Tacg7c"
+    "youtubeVideoId": "qMK28Tacg7c",
+    "lang": "pt-BR"
   },
   {
     "slug": "resiliencia-arquitetural-circuit-breaker-falhas-cascata",
-    "title": "Circuit Breaker: Resiliência e Falhas em Cascata",
+    "title": "Circuit Breaker: Resiliência e Falhas em Cascata na Prática",
     "date": "2026-02-05",
     "updated": "2026-09-12",
     "author": "Robson Cassiano",
@@ -383,11 +363,12 @@
     "summary": "Análise técnica de resiliência em microsserviços: acoplamento síncrono, desacoplamento via filas e o padrão Circuit Breaker que prevê falhas.",
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/resiliencia-arquitetural-circuit-breaker-falhas-cascata.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/"
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/",
+    "lang": "pt-BR"
   },
   {
     "slug": "entrevista-java-senior-portugal-finops-carreira",
-    "title": "Como passar em entrevistas internacionais de Java sênior falando a língua do dinheiro",
+    "title": "Entrevista Java Sênior: Salário em Euro, FinOps e Carreira",
     "date": "2026-01-16",
     "updated": "2026-01-16",
     "author": "Robson Cassiano",
@@ -404,11 +385,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/entrevista-java-senior-portugal-finops-carreira.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/entrevista-java-senior-portugal-finops-carreira/",
-    "youtubeVideoId": "81cBovOVi0c"
+    "youtubeVideoId": "81cBovOVi0c",
+    "lang": "pt-BR"
   },
   {
     "slug": "vontade-de-concretizacao-engenharia-de-software",
-    "title": "Wille zur Vollendung: A Vontade de Concretização na Engenharia de Software",
+    "title": "Vontade de Concretização na Engenharia de Software",
     "date": "2026-01-02",
     "updated": "2026-01-02",
     "author": "Robson Cassiano",
@@ -424,11 +406,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/vontade-de-concretizacao-engenharia-de-software.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/vontade-de-concretizacao-engenharia-de-software/",
-    "youtubeVideoId": "HOO3ISTpUA4"
+    "youtubeVideoId": "HOO3ISTpUA4",
+    "lang": "pt-BR"
   },
   {
     "slug": "engenharia-da-certeza-autonomia-tecnica-mercado-global",
-    "title": "A Engenharia da Certeza: Autonomia Técnica e Construção de Valor no Mercado Global",
+    "title": "Engenharia da Certeza: Autonomia Técnica no Mercado Global",
     "date": "2026-01-01",
     "updated": "2026-01-01",
     "author": "Robson Cassiano",
@@ -444,11 +427,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/engenharia-da-certeza-autonomia-tecnica-mercado-global.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/",
-    "youtubeVideoId": "emtROO8V6p0"
+    "youtubeVideoId": "emtROO8V6p0",
+    "lang": "pt-BR"
   },
   {
     "slug": "alem-do-binario-computador-setun-simulador",
-    "title": "Além do Binário: A Engenharia Ternária Balanceada do Computador Setun",
+    "title": "Computador Setun: Engenharia Ternária Balanceada na Prática",
     "date": "2025-10-19",
     "updated": "2025-10-19",
     "author": "Robson Cassiano",
@@ -465,11 +449,12 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/alem-do-binario-computador-setun-simulador.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/",
-    "youtubeVideoId": "NuAWG3BX-GM"
+    "youtubeVideoId": "NuAWG3BX-GM",
+    "lang": "pt-BR"
   },
   {
     "slug": "o-framework-operacional-de-quatro-pilares",
-    "title": "O Framework Operacional de Quatro Pilares: Por Que o Seu Pull Request Precisa Rodar",
+    "title": "Framework de Quatro Pilares para Seu Pull Request Rodar",
     "date": "2025-10-14",
     "updated": "2025-10-14",
     "author": "Robson Cassiano",
@@ -485,7 +470,8 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/o-framework-operacional-de-quatro-pilares.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-framework-operacional-de-quatro-pilares/",
-    "youtubeVideoId": "N-F9CE5yP34"
+    "youtubeVideoId": "N-F9CE5yP34",
+    "lang": "pt-BR"
   },
   {
     "slug": "a-mecanica-oculta-dos-ats-workable-vs-greenhouse",
@@ -507,11 +493,12 @@
     "ogImage": "assets/images/og/a-mecanica-oculta-dos-ats-workable-vs-greenhouse.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/a-mecanica-oculta-dos-ats-workable-vs-greenhouse/",
     "youtubeVideoId": "sGUASE0odeI",
-    "videoDuration": "PT5M55S"
+    "videoDuration": "PT5M55S",
+    "lang": "pt-BR"
   },
   {
     "slug": "workable-como-ats-avalia-engenheiros-entrevistas-internacionais",
-    "title": "Por Dentro do ATS: Como o Workable Filtra Engenheiros nas Entrevistas Internacionais",
+    "title": "Workable: Como o ATS Filtra Engenheiros nas Entrevistas",
     "date": "2025-09-08",
     "updated": "2025-09-08",
     "author": "Robson Cassiano",
@@ -528,7 +515,8 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/workable-como-ats-avalia-engenheiros-entrevistas-internacionais.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/",
-    "youtubeVideoId": "q7Ybokodyhk"
+    "youtubeVideoId": "q7Ybokodyhk",
+    "lang": "pt-BR"
   },
   {
     "slug": "otimizacao-com-open-telemetry-e-grafana",
@@ -550,7 +538,8 @@
     "ogImage": "assets/images/og/otimizacao-com-open-telemetry-e-grafana.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/otimizacao-com-open-telemetry-e-grafana/",
     "youtubeVideoId": "h1W5z1HxrP4",
-    "videoDuration": "PT7M41S"
+    "videoDuration": "PT7M41S",
+    "lang": "pt-BR"
   },
   {
     "slug": "fase-3-live-coding-java-senior-5k-usd",
@@ -572,7 +561,8 @@
     "ogImage": "assets/images/og/fase-3-live-coding-java-senior-5k-usd.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/fase-3-live-coding-java-senior-5k-usd/",
     "youtubeVideoId": "3-5A4cZZ-6I",
-    "videoDuration": "PT1H3M8S"
+    "videoDuration": "PT1H3M8S",
+    "lang": "pt-BR"
   },
   {
     "slug": "mercado-real-engenharia-software-clecius-martinkoski",
@@ -594,6 +584,7 @@
     "ogImage": "assets/images/og/mercado-real-engenharia-software-clecius-martinkoski.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/mercado-real-engenharia-software-clecius-martinkoski/",
     "youtubeVideoId": "PAERGtw-0mk",
-    "videoDuration": "PT56M"
+    "videoDuration": "PT56M",
+    "lang": "pt-BR"
   }
 ]

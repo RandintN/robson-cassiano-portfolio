@@ -8,7 +8,6 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/" />
@@ -25,7 +24,6 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/" />
@@ -54,7 +52,6 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/depoimentos/" />
@@ -67,7 +64,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/depoimentos/" />
   </url>
@@ -80,55 +76,73 @@
     <priority>0.3</priority>
   </url>
 
-  <!-- Artigo: Quanto Pedir de Salário em Dólar na Entrevista Internacional: O Erro de Cobrar Barato -->
+  <!-- Página do autor: credenciais e E-E-A-T -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/sobre/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/sobre/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
+  </url>
+
+  <!-- Artigo: Salário em Dólar: Quanto Pedir na Entrevista Internacional -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/" />
     <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/robson-cassiano-mentor.jpg</image:loc>
-      <image:title>Quanto Pedir de Salário em Dólar na Entrevista Internacional: O Erro de Cobrar Barato</image:title>
+      <image:loc>https://eu.robsoncassiano.software/assets/images/og/quanto-pedir-salario-dolar-entrevista-gringa.jpg</image:loc>
+      <image:title>Salário em Dólar: Quanto Pedir na Entrevista Internacional</image:title>
       <image:caption>Entenda por que pedir um salário baixo na gringa destrói sua credibilidade técnica e como ancorar sua remuneração em moeda forte com autoridade.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: O Sistema do Joinha no ATS: Como os Entrevistadores Eliminam Candidatos nos Bastidores -->
+  <!-- Artigo: O Sistema do Joinha no ATS e a Eliminação Silenciosa -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/o-sistema-do-joinha-no-ats.jpg</image:loc>
-      <image:title>O Sistema do Joinha no ATS: Como os Entrevistadores Eliminam Candidatos nos Bastidores</image:title>
+      <image:title>O Sistema do Joinha no ATS e a Eliminação Silenciosa</image:title>
       <image:caption>Entenda a mecânica binária dos sistemas ATS e como os critérios de desempate técnico determinam a sua eliminação em processos seletivos internacionais.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: O botão vermelho da desqualificação técnica nas entrevistas internacionais -->
+  <!-- Artigo: O Botão Vermelho da Desqualificação em Entrevistas -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/o-botao-vermelho-da-desqualificacao.jpg</image:loc>
-      <image:title>O botão vermelho da desqualificação técnica nas entrevistas internacionais</image:title>
+      <image:title>O Botão Vermelho da Desqualificação em Entrevistas</image:title>
       <image:caption>Entenda por que a trava na fala elimina desenvolvedores qualificados em vagas globais e como alinhar sua comunicação técnica com o mercado exterior.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: Comunicação Técnica na Daily: Engenharia Verbal para Desenvolvedores Internacionais -->
+  <!-- Artigo: Daily em Inglês: Comunicação Técnica para Devs Globais -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/comunicacao-tecnica-daily-ingles-desenvolvedores.jpg</image:loc>
-      <image:title>Comunicação Técnica na Daily: Engenharia Verbal para Desenvolvedores Internacionais</image:title>
-      <image:caption>Como estruturar seus status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais.</image:caption>
+      <image:title>Daily em Inglês: Comunicação Técnica para Devs Globais</image:title>
+      <image:caption>Como estruturar status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais, com exemplos práticos de daily.</image:caption>
     </image:image>
   </url>
 
@@ -138,6 +152,8 @@
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/por-que-recrutadores-nao-olham-github/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/por-que-recrutadores-nao-olham-github/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/por-que-recrutadores-nao-olham-github.jpg</image:loc>
       <image:title>Por Que Recrutadores Não Olham Seu GitHub na Triagem Inicial</image:title>
@@ -145,15 +161,17 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa (Guia Real) -->
+  <!-- Artigo: Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/</loc>
     <lastmod>2026-09-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg</image:loc>
-      <image:title>Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa (Guia Real)</image:title>
+      <image:title>Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje</image:title>
       <image:caption>Faixas salariais reais para desenvolvedores júnior, pleno e sênior nos EUA e exterior com base no Glassdoor e contratos remotos B2B direto do Brasil.</image:caption>
     </image:image>
   </url>
@@ -164,6 +182,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia.jpg</image:loc>
       <image:title>Entrevistas Técnicas de IA: Análise de uma Sessão Real</image:title>
@@ -171,28 +191,17 @@
     </image:image>
   </url>
 
-  <!-- Artigo: How to Ace a Senior Java Interview in Brazil -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/how-to-ace-a-senior-java-interview-in-brazil/</loc>
-    <lastmod>2026-09-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/robson-cassiano-mentor.jpg</image:loc>
-      <image:title>How to Ace a Senior Java Interview in Brazil</image:title>
-      <image:caption></image:caption>
-    </image:image>
-  </url>
-
-  <!-- Artigo: Coding Interview Prep: A Week-by-Week Study Plan -->
+  <!-- Artigo: Coding Interview Prep: A 7-Week Study Plan for US Tech -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/</loc>
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/coding-interview-preparation-week-by-week-study-plan.jpg</image:loc>
-      <image:title>Coding Interview Prep: A Week-by-Week Study Plan</image:title>
+      <image:title>Coding Interview Prep: A 7-Week Study Plan for US Tech</image:title>
       <image:caption>A structured week-by-week plan for US tech coding interviews: core algorithm patterns, dynamic programming triage and readiness checkpoints.</image:caption>
     </image:image>
   </url>
@@ -203,6 +212,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/programador-portugal-salario-euro-visto-negociacao/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/programador-portugal-salario-euro-visto-negociacao/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/programador-portugal-salario-euro-visto-negociacao.jpg</image:loc>
       <image:title>Programador em Portugal: Salário, Visto e o Que Negociar</image:title>
@@ -216,6 +227,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/polyworking-estrategia-multiplos-contratos-remotos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/polyworking-estrategia-multiplos-contratos-remotos/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/polyworking-estrategia-multiplos-contratos-remotos.jpg</image:loc>
       <image:title>Polyworking: Contratos Múltiplos, Riscos e Limites Reais</image:title>
@@ -229,6 +242,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-criar-diferencial-era-inteligencia-artificial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-criar-diferencial-era-inteligencia-artificial/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-criar-diferencial-era-inteligencia-artificial.jpg</image:loc>
       <image:title>Monopólio Pessoal: como Vencer o Conteúdo Genérico da IA</image:title>
@@ -236,15 +251,17 @@
     </image:image>
   </url>
 
-  <!-- Artigo: The Reflected Shadow: O Que a Superfície do Seu Código Esconde -->
+  <!-- Artigo: The Reflected Shadow: O Que Seu Código Esconde Realmente -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/the-reflected-shadow-arquitetura-e-ilusao-de-software/</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/the-reflected-shadow-arquitetura-e-ilusao-de-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/the-reflected-shadow-arquitetura-e-ilusao-de-software/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/the-reflected-shadow-arquitetura-e-ilusao-de-software.jpg</image:loc>
-      <image:title>The Reflected Shadow: O Que a Superfície do Seu Código Esconde</image:title>
+      <image:title>The Reflected Shadow: O Que Seu Código Esconde Realmente</image:title>
       <image:caption>Uma análise prática sobre abstrações falsas, ilusões de estabilidade no código e como descer nas camadas profundas da engenharia de software.</image:caption>
     </image:image>
   </url>
@@ -255,6 +272,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/filosofia-classica-e-arquitetura-de-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/filosofia-classica-e-arquitetura-de-software/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/filosofia-classica-e-arquitetura-de-software.jpg</image:loc>
       <image:title>Aristóteles e a Arquitetura de Software: as Quatro Causas</image:title>
@@ -268,6 +287,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-negociar-contratos-8k-mes-dev-java/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-negociar-contratos-8k-mes-dev-java/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-negociar-contratos-8k-mes-dev-java.jpg</image:loc>
       <image:title>Como Negociar US$ 8k/mês no Exterior sem Inglês Nativo</image:title>
@@ -281,6 +302,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/por-que-spring-boot-domina-backend-global.jpg</image:loc>
       <image:title>Por que Spring Boot e Java Dominam Contratos Globais</image:title>
@@ -288,106 +311,107 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Controle de Rotas e Desenvolvimento de CRUD: Injeção de Dependência e Inversão de Controle -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/injecao-de-dependencia-e-inversao-de-controle/</loc>
-    <lastmod>2026-02-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/robson-cassiano-mentor.jpg</image:loc>
-      <image:title>Controle de Rotas e Desenvolvimento de CRUD: Injeção de Dependência e Inversão de Controle</image:title>
-      <image:caption>Entenda como a injeção de dependência e inversão de controle melhoram a manutenção e escalabilidade do seu código.</image:caption>
-    </image:image>
-  </url>
-
-  <!-- Artigo: A Camada View no Backend: A Fronteira Entre JSON, Thymeleaf e Transpilação -->
+  <!-- Artigo: Camada View no Backend: JSON, Thymeleaf e Transpilação -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/camada-view-backend-json-template-engines/</loc>
     <lastmod>2026-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/camada-view-backend-json-template-engines/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/camada-view-backend-json-template-engines/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/camada-view-backend-json-template-engines.jpg</image:loc>
-      <image:title>A Camada View no Backend: A Fronteira Entre JSON, Thymeleaf e Transpilação</image:title>
+      <image:title>Camada View no Backend: JSON, Thymeleaf e Transpilação</image:title>
       <image:caption>Entenda o papel real da View no backend: por que JSON é uma visualização e como templates e transpilação moldam a arquitetura dos sistemas modernos.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: Circuit Breaker: Resiliência e Falhas em Cascata -->
+  <!-- Artigo: Circuit Breaker: Resiliência e Falhas em Cascata na Prática -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/</loc>
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/resiliencia-arquitetural-circuit-breaker-falhas-cascata.jpg</image:loc>
-      <image:title>Circuit Breaker: Resiliência e Falhas em Cascata</image:title>
+      <image:title>Circuit Breaker: Resiliência e Falhas em Cascata na Prática</image:title>
       <image:caption>Análise técnica de resiliência em microsserviços: acoplamento síncrono, desacoplamento via filas e o padrão Circuit Breaker que prevê falhas.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: Como passar em entrevistas internacionais de Java sênior falando a língua do dinheiro -->
+  <!-- Artigo: Entrevista Java Sênior: Salário em Euro, FinOps e Carreira -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/entrevista-java-senior-portugal-finops-carreira/</loc>
     <lastmod>2026-01-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/entrevista-java-senior-portugal-finops-carreira/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/entrevista-java-senior-portugal-finops-carreira/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/entrevista-java-senior-portugal-finops-carreira.jpg</image:loc>
-      <image:title>Como passar em entrevistas internacionais de Java sênior falando a língua do dinheiro</image:title>
+      <image:title>Entrevista Java Sênior: Salário em Euro, FinOps e Carreira</image:title>
       <image:caption>Entenda os bastidores técnicos e de negócios para negociar salários em euro e dominar entrevistas internacionais para posições de Java sênior.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: Wille zur Vollendung: A Vontade de Concretização na Engenharia de Software -->
+  <!-- Artigo: Vontade de Concretização na Engenharia de Software -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/vontade-de-concretizacao-engenharia-de-software/</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/vontade-de-concretizacao-engenharia-de-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/vontade-de-concretizacao-engenharia-de-software/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/vontade-de-concretizacao-engenharia-de-software.jpg</image:loc>
-      <image:title>Wille zur Vollendung: A Vontade de Concretização na Engenharia de Software</image:title>
+      <image:title>Vontade de Concretização na Engenharia de Software</image:title>
       <image:caption>Como a busca pelo domínio técnico e a vontade de concretização transformam sua postura e seu código em mercados internacionais de alta exigência.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: A Engenharia da Certeza: Autonomia Técnica e Construção de Valor no Mercado Global -->
+  <!-- Artigo: Engenharia da Certeza: Autonomia Técnica no Mercado Global -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/engenharia-da-certeza-autonomia-tecnica-mercado-global.jpg</image:loc>
-      <image:title>A Engenharia da Certeza: Autonomia Técnica e Construção de Valor no Mercado Global</image:title>
+      <image:title>Engenharia da Certeza: Autonomia Técnica no Mercado Global</image:title>
       <image:caption>Analise a postura técnica, a autonomia operacional e a psicologia prática necessárias para sustentar contratos globais de alto valor em engenharia.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: Além do Binário: A Engenharia Ternária Balanceada do Computador Setun -->
+  <!-- Artigo: Computador Setun: Engenharia Ternária Balanceada na Prática -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/</loc>
     <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/alem-do-binario-computador-setun-simulador.jpg</image:loc>
-      <image:title>Além do Binário: A Engenharia Ternária Balanceada do Computador Setun</image:title>
+      <image:title>Computador Setun: Engenharia Ternária Balanceada na Prática</image:title>
       <image:caption>Por que usamos bits em vez de trits? Uma análise prática da arquitetura ternária balanceada do computador soviético Setun e seu impacto na computação moderna.</image:caption>
     </image:image>
   </url>
 
-  <!-- Artigo: O Framework Operacional de Quatro Pilares: Por Que o Seu Pull Request Precisa Rodar -->
+  <!-- Artigo: Framework de Quatro Pilares para Seu Pull Request Rodar -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/o-framework-operacional-de-quatro-pilares/</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/o-framework-operacional-de-quatro-pilares/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/o-framework-operacional-de-quatro-pilares/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/o-framework-operacional-de-quatro-pilares.jpg</image:loc>
-      <image:title>O Framework Operacional de Quatro Pilares: Por Que o Seu Pull Request Precisa Rodar</image:title>
+      <image:title>Framework de Quatro Pilares para Seu Pull Request Rodar</image:title>
       <image:caption>Entenda o modelo de quatro pilares para transformar tarefas de software em entregas funcionais e gerenciar prazos, bloqueios e visibilidade técnica.</image:caption>
     </image:image>
   </url>
@@ -398,6 +422,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/a-mecanica-oculta-dos-ats-workable-vs-greenhouse/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/a-mecanica-oculta-dos-ats-workable-vs-greenhouse/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/a-mecanica-oculta-dos-ats-workable-vs-greenhouse.jpg</image:loc>
       <image:title>ATS na Prática: Workable vs Greenhouse e o Seu Currículo</image:title>
@@ -405,15 +431,17 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Por Dentro do ATS: Como o Workable Filtra Engenheiros nas Entrevistas Internacionais -->
+  <!-- Artigo: Workable: Como o ATS Filtra Engenheiros nas Entrevistas -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/</loc>
     <lastmod>2025-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/workable-como-ats-avalia-engenheiros-entrevistas-internacionais.jpg</image:loc>
-      <image:title>Por Dentro do ATS: Como o Workable Filtra Engenheiros nas Entrevistas Internacionais</image:title>
+      <image:title>Workable: Como o ATS Filtra Engenheiros nas Entrevistas</image:title>
       <image:caption>Descubra como o Workable opera na ponta do avaliador técnico e ajuste sua resposta no Tell Me About Yourself para ser aprovado em vagas internacionais.</image:caption>
     </image:image>
   </url>
@@ -424,6 +452,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/otimizacao-com-open-telemetry-e-grafana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/otimizacao-com-open-telemetry-e-grafana/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/otimizacao-com-open-telemetry-e-grafana.jpg</image:loc>
       <image:title>OpenTelemetry e Grafana: Caching e Status 202 na Prática</image:title>
@@ -437,6 +467,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/fase-3-live-coding-java-senior-5k-usd/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/fase-3-live-coding-java-senior-5k-usd/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/fase-3-live-coding-java-senior-5k-usd.jpg</image:loc>
       <image:title>Live Coding Java Sênior: Anatomia da Fase 3 de US$ 5.2k</image:title>
@@ -450,6 +482,8 @@
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/mercado-real-engenharia-software-clecius-martinkoski/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/mercado-real-engenharia-software-clecius-martinkoski/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/mercado-real-engenharia-software-clecius-martinkoski.jpg</image:loc>
       <image:title>O Mercado Real de Engenharia de Software em 14 Anos</image:title>

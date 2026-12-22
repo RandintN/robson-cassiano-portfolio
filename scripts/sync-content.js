@@ -50,8 +50,12 @@ for (const file of files) {
 
   const slug = meta.slug || file.replace(/\.md$/, '');
   const coverImage = meta.coverImage || 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
-  const defaultOgImage = `assets/images/og/${slug}.jpg`;
-  const resolvedOgImage = meta.ogImage || (fs.existsSync(path.resolve('src', defaultOgImage)) ? defaultOgImage : coverImage);
+  const lang = meta.lang === 'en' ? 'en' : 'pt-BR';
+  const specificOgImage = meta.ogImage || `assets/images/og/${slug}.jpg`;
+  const defaultOgImage = 'assets/images/og/default.jpg';
+  const resolvedOgImage = fs.existsSync(path.resolve('src', specificOgImage))
+    ? specificOgImage
+    : (fs.existsSync(path.resolve('src', defaultOgImage)) ? defaultOgImage : coverImage);
 
   articles.push({
     slug,
@@ -68,6 +72,7 @@ for (const file of files) {
     canonicalUrl: meta.canonicalUrl || `https://eu.robsoncassiano.software/artigos/${slug}/`,
     youtubeVideoId: meta.youtubeVideoId || undefined,
     videoDuration: meta.videoDuration || undefined,
+    lang,
     content: markdownBody
   });
 }
@@ -165,7 +170,6 @@ const sitemapEntries = [
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/" />
@@ -182,7 +186,6 @@ const sitemapEntries = [
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/" />
@@ -211,7 +214,6 @@ const sitemapEntries = [
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/depoimentos/" />
@@ -224,7 +226,6 @@ const sitemapEntries = [
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/depoimentos/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/depoimentos/" />
   </url>`,
@@ -235,6 +236,16 @@ const sitemapEntries = [
     <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>`,
+
+  `  <!-- Página do autor: credenciais e E-E-A-T -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/sobre/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/sobre/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
   </url>`
 ];
 
@@ -244,12 +255,15 @@ const toAbsoluteUrl = (value) =>
     : `https://eu.robsoncassiano.software/${String(value).replace(/^\/+/, '')}`;
 
 for (const art of articles) {
+  const articleUrl = `https://eu.robsoncassiano.software/artigos/${art.slug}/`;
   sitemapEntries.push(`  <!-- Artigo: ${art.title} -->
   <url>
-    <loc>https://eu.robsoncassiano.software/artigos/${art.slug}/</loc>
+    <loc>${articleUrl}</loc>
     <lastmod>${art.updated || art.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="${art.lang || 'pt-BR'}" href="${articleUrl}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${articleUrl}" />
     <image:image>
       <image:loc>${toAbsoluteUrl(art.ogImage || art.coverImage)}</image:loc>
       <image:title>${art.title.replace(/&/g, '&amp;')}</image:title>
@@ -267,7 +281,7 @@ ${sitemapEntries.join('\n\n')}
 `;
 
 await Bun.write(targetSitemap, sitemapXml);
-console.log(`✓ Gerado sitemap.xml dinâmico com ${articles.length + 5} URLs indexáveis.`);
+console.log(`✓ Gerado sitemap.xml dinâmico com ${articles.length + 7} URLs indexáveis.`);
 
 // 3. Atualizar dinamicamente os índices de artigos dos documentos para agentes de
 // IA (GEO / AI Discovery): llms.txt, llms-full.txt e os espelhos em markdown.

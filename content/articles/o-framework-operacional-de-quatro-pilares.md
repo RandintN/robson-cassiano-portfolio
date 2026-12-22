@@ -1,5 +1,5 @@
 ---
-title: "O Framework Operacional de Quatro Pilares: Por Que o Seu Pull Request Precisa Rodar"
+title: "Framework de Quatro Pilares para Seu Pull Request Rodar"
 slug: "o-framework-operacional-de-quatro-pilares"
 date: "2025-10-14"
 author: "Robson Cassiano"

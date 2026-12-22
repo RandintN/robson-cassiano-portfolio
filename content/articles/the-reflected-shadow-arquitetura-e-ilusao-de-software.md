@@ -1,5 +1,5 @@
 ---
-title: "The Reflected Shadow: O Que a Superfície do Seu Código Esconde"
+title: "The Reflected Shadow: O Que Seu Código Esconde Realmente"
 slug: "the-reflected-shadow-arquitetura-e-ilusao-de-software"
 date: "2026-04-25"
 author: "Robson Cassiano"

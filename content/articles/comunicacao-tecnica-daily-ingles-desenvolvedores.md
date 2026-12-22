@@ -1,5 +1,5 @@
 ---
-title: "Comunicação Técnica na Daily: Engenharia Verbal para Desenvolvedores Internacionais"
+title: "Daily em Inglês: Comunicação Técnica para Devs Globais"
 slug: "comunicacao-tecnica-daily-ingles-desenvolvedores"
 date: "2026-10-04"
 author: "Robson Cassiano"
@@ -7,7 +7,7 @@ category: "Carreira & Engenharia"
 readTime: "9 min de leitura"
 tags: ["Comunicação Técnica", "Carreira Internacional", "Daily Stand-up", "Engenharia de Software"]
 youtubeVideoId: "zcOg9aGBNJ4"
-summary: "Como estruturar seus status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais."
+summary: "Como estruturar status updates em inglês com clareza técnica, previsibilidade e autoridade em times globais, com exemplos práticos de daily."
 coverImage: "assets/images/robson-cassiano-mentor.jpg"
 canonicalUrl: "https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/"
 preSoldTarget: "mentoria"

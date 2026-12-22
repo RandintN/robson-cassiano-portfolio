@@ -1,5 +1,5 @@
 ---
-title: "Circuit Breaker: Resiliência e Falhas em Cascata"
+title: "Circuit Breaker: Resiliência e Falhas em Cascata na Prática"
 slug: "resiliencia-arquitetural-circuit-breaker-falhas-cascata"
 date: "2026-02-05"
 author: "Robson Cassiano"

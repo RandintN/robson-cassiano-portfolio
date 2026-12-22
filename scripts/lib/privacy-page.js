@@ -28,7 +28,7 @@ export const PRIVACY_UPDATED = '2026-09-12';
 
 export function buildPrivacyPage({ stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/privacidade/';
-  const title = 'Política de Privacidade | Robson Cassiano';
+  const title = 'Política de Privacidade e LGPD do Site | Robson Cassiano';
   const description =
     'Como os dados de contato enviados pelo formulário deste site são coletados, usados, armazenados e eliminados, conforme a LGPD (Lei 13.709/2018).';
 
@@ -81,9 +81,14 @@ export function buildPrivacyPage({ stylesHref }) {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="https://storage.robsoncassiano.software/Robson-Cassiano.webp">
+  <meta property="og:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Robson Cassiano - Senior Software Engineer">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="https://eu.robsoncassiano.software/assets/images/og/default.jpg">
 
   <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}

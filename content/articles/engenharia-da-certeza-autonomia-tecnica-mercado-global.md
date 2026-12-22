@@ -1,5 +1,5 @@
 ---
-title: "A Engenharia da Certeza: Autonomia Técnica e Construção de Valor no Mercado Global"
+title: "Engenharia da Certeza: Autonomia Técnica no Mercado Global"
 slug: "engenharia-da-certeza-autonomia-tecnica-mercado-global"
 date: "2026-01-01"
 author: "Robson Cassiano"

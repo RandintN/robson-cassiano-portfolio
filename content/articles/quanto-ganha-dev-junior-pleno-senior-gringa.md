@@ -1,5 +1,5 @@
 ---
-title: "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa (Guia Real)"
+title: "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje"
 slug: "quanto-ganha-dev-junior-pleno-senior-gringa"
 date: "2026-09-27"
 author: "Robson Cassiano"

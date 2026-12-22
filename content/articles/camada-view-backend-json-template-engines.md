@@ -1,5 +1,5 @@
 ---
-title: "A Camada View no Backend: A Fronteira Entre JSON, Thymeleaf e Transpilação"
+title: "Camada View no Backend: JSON, Thymeleaf e Transpilação"
 slug: "camada-view-backend-json-template-engines"
 date: "2026-02-11"
 author: "Robson Cassiano"
