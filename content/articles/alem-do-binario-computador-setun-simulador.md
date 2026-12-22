@@ -155,8 +155,8 @@ Entender os alicerces profundos da computação livra o desenvolvedor da depend�
 
 O repositório do simulador e o conversor de bases estão publicados em código aberto. Você pode navegar pelo simulador, depurar as instruções fita a fita e acompanhar como uma soma de trits é processada na tela:
 
-* Simulador Setun: [github.com/robsoncassiano/setun-simulator](https://github.com/robsoncassiano/setun-simulator)
-* Conversor de Bases Ternário Balanceado: [github.com/robsoncassiano/rx-converter](https://github.com/robsoncassiano/rx-converter)
+* Simulador Setun: [github.com/Tryquetra/setun-online-simulator](https://github.com/Tryquetra/setun-online-simulator)
+* Conversor de Bases Ternário Balanceado: [github.com/Tryquetra/radix-converter-balanced-ternary](https://github.com/Tryquetra/radix-converter-balanced-ternary)
 * Tese do Dr. Steven Boss: *Ternary Balanced Computer Architecture and Information Theory*, Universidade do Sudeste da Noruega (USN).
 
 O estudo das bases da computação demonstra que a nossa tecnologia dominante atual resulta de contingências de fabricação do século passado, e não de limites intransponíveis da matemática. Conhecer caminhos alternativos amplia seu repertório crítico para projetar sistemas de software e hardware mais robustos, velozes e enxutos.

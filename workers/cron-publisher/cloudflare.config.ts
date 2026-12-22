@@ -39,6 +39,7 @@ export default defineConfig({
 		],
 		env: {
 			GEMINI_MODEL: bindings.text("gemini-3.8-flash"),
+			ADMIN_EMAIL: bindings.text("robson.cassiano.pro@gmail.com"),
 			DB: bindings.d1({
 				name: "robson-cassiano-portfolio-db",
 				id: "0bfffdf2-cba9-4abb-90e4-72325fb1b640",

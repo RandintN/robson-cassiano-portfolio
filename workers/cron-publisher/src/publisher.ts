@@ -1,5 +1,6 @@
 import { BroadcastRequest, Env, PublishMode, YouTubeVideoItem } from './types';
 import { processBroadcast } from './broadcast';
+import { validateGeneratedArticle } from '../../../shared/article-validation.ts';
 
 const DEFAULT_SITE_ORIGIN = 'https://eu.robsoncassiano.software';
 const MAX_GITHUB_FRONTMATTER_READS = 40;
@@ -124,6 +125,15 @@ function upsertFrontmatterField(frontmatter: string, key: string, value: string)
   return `${frontmatter.trimEnd()}\n${newLine}`;
 }
 
+function upsertFrontmatterArrayField(frontmatter: string, key: string, values: string[]): string {
+  const lineRegex = new RegExp(`^${key}:.*$`, 'im');
+  const newLine = `${key}: ${JSON.stringify(values)}`;
+  if (lineRegex.test(frontmatter)) {
+    return frontmatter.replace(lineRegex, () => newLine);
+  }
+  return `${frontmatter.trimEnd()}\n${newLine}`;
+}
+
 export function normalizeEssayMarkdown(
   rawMarkdown: string,
   video: YouTubeVideoItem,
@@ -156,6 +166,10 @@ export function normalizeEssayMarkdown(
     fm = upsertFrontmatterField(fm, 'slug', slug);
     fm = upsertFrontmatterField(fm, 'canonicalUrl', canonicalUrl);
     fm = upsertFrontmatterField(fm, 'youtubeVideoId', video.id);
+    fm = upsertFrontmatterField(fm, 'lang', 'pt-BR');
+    if (!/^sources:\s*/im.test(fm)) {
+      fm = upsertFrontmatterArrayField(fm, 'sources', [`https://www.youtube.com/watch?v=${video.id}`]);
+    }
     if (video.durationIso) {
       fm = upsertFrontmatterField(fm, 'videoDuration', video.durationIso);
     }
@@ -163,7 +177,7 @@ export function normalizeEssayMarkdown(
   } else {
     const durationLine = video.durationIso ? `\nvideoDuration: "${video.durationIso}"` : '';
     const escapedTitle = title.replace(/"/g, '\\"');
-    markdown = `---\ntitle: "${escapedTitle}"\nslug: "${slug}"\ndate: "${video.publishedAt}"\nauthor: "Robson Cassiano"\ncategory: "Carreira & Engenharia"\nyoutubeVideoId: "${video.id}"${durationLine}\ncoverImage: "assets/images/robson-cassiano-mentor.jpg"\ncanonicalUrl: "${canonicalUrl}"\n---\n\n${markdown}`;
+    markdown = `---\ntitle: "${escapedTitle}"\nslug: "${slug}"\ndate: "${video.publishedAt}"\nauthor: "Robson Cassiano"\ncategory: "Carreira & Engenharia"\nyoutubeVideoId: "${video.id}"${durationLine}\nlang: "pt-BR"\nsources: ${JSON.stringify([`https://www.youtube.com/watch?v=${video.id}`])}\ncoverImage: "assets/images/robson-cassiano-mentor.jpg"\ncanonicalUrl: "${canonicalUrl}"\n---\n\n${markdown}`;
   }
 
   return { title, slug, summary, canonicalUrl, markdown };
@@ -506,12 +520,14 @@ REGRAS DE LINGUAGEM E ESTILO OBRIGATÓRIAS (RIGOR MÁXIMO):
 7. PROIBIDO FÓRMULAS DE FECHO: Proibido encerrar com "em conclusão", "por fim", "finalmente", "e por fim". Finalize diretamente no último ponto prático ou argumento factual.
 8. CITAÇÕES E RELATOS REAIS: Inclua falas fiéis de Robson Cassiano e preserve os casos reais relatados durante a transmissão.
 9. DIRETRIZ FIX-MY-COPY (ESPELHO DO LEITOR): O texto deve atuar como um espelho da realidade prática do desenvolvedor leitor. Aplique o princípio de foco no cliente/leitor ('mesmo fato, dono diferente'): ao apresentar experiências, ferramentas ou cases de Robson Cassiano, traduza imediatamente para o ganho prático do leitor ('o que isso muda na sua rotina, na sua visibilidade e no seu código'). Mantenha fatos e provas concretas ancorados nos desafios diários enfrentados pelo profissional.
+10. METADADOS OBRIGATÓRIOS: title entre 50 e 60 caracteres; summary entre 140 e 160 caracteres; tags com pelo menos 1 item; lang "pt-BR"; sources com a URL do vídeo; corpo com um único h1 seguido de h2/h3 sem pular níveis.
+11. PROIBIDO PLACEHOLDER: não devolva textos como "Título Analítico e Preciso", "Resumo objetivo" ou colchetes de instrução como conteúdo final.
 
 ESTRUTURA DE RESPOSTA OBRIGATÓRIA:
 Retorne EXCLUSIVAMENTE o conteúdo do arquivo Markdown com frontmatter YAML completo no início:
 
 ---
-title: "Título Analítico e Preciso"
+title: "Título analítico com 50 a 60 caracteres sobre o tema da live"
 slug: "slug-otimizado-em-kebab-case"
 date: "${video.publishedAt}"
 author: "Robson Cassiano"
@@ -519,7 +535,9 @@ category: "Carreira & Engenharia"
 readTime: "8 min de leitura"
 tags: ["Tag1", "Tag2", "Tag3"]
 youtubeVideoId: "${video.id}"${durationLine}
-summary: "Resumo objetivo e persuasivo de até 160 caracteres para SEO."
+lang: "pt-BR"
+sources: ["https://www.youtube.com/watch?v=${video.id}"]
+summary: "Resumo objetivo com 140 a 160 caracteres explicando a tese central, o problema e o ganho prático para o leitor."
 coverImage: "assets/images/robson-cassiano-mentor.jpg"
 canonicalUrl: "${cleanOrigin}/artigos/slug-otimizado-em-kebab-case/"
 preSoldTarget: "mentoria"
@@ -598,7 +616,16 @@ async function generateEssayWithAI(
     throw new Error(`Falha ao gerar o ensaio. Detalhes: ${lastAiError}`);
   }
 
-  return normalizeEssayMarkdown(rawMarkdown, video, existingSlugs, siteOrigin);
+  const essay = normalizeEssayMarkdown(rawMarkdown, video, existingSlugs, siteOrigin);
+  const validation = validateGeneratedArticle(essay.markdown, {
+    fileName: `${essay.slug}.md`,
+    canonicalBase: siteOrigin,
+  });
+  if (!validation.valid) {
+    throw new Error(`Ensaio gerado reprovado na validação: ${validation.errors.join(' | ')}`);
+  }
+
+  return essay;
 }
 
 async function commitArticleToGitHub(env: Env, slug: string, markdown: string, videoTitle: string): Promise<string> {

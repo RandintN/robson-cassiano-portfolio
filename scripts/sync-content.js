@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseFrontmatter, validateArticle } from '../shared/article-validation.ts';
+import { ARTICLE_SOURCES } from './lib/article-sources.js';
+import { notifyAlert } from './lib/alert.js';
 
 const contentDir = path.resolve('content/articles');
 const targetJson = path.resolve('src/assets/content/articles.json');
@@ -14,44 +17,46 @@ const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
 const articles = [];
 const today = new Date().toISOString().split('T')[0];
 
+const contentErrors = [];
+
 for (const file of files) {
   const filePath = path.join(contentDir, file);
   const raw = await Bun.file(filePath).text();
-  
-  // Parse frontmatter
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!match) continue;
+  const preliminary = parseFrontmatter(raw);
+  const preliminarySlug = typeof preliminary.meta.slug === 'string'
+    ? preliminary.meta.slug.trim()
+    : file.replace(/\.md$/, '');
+  const mappedSources = ARTICLE_SOURCES[preliminarySlug] || [];
 
-  const frontmatterStr = match[1];
-  const markdownBody = match[2].trim();
+  const validation = validateArticle(raw, {
+    fileName: file,
+    hasExternalSources: mappedSources.length > 0,
+    requireSources: true,
+    fileExists: (relativePath) => fs.existsSync(path.resolve('src', relativePath)),
+  });
 
-  const meta = {};
-  for (const line of frontmatterStr.split('\n')) {
-    const colonIdx = line.indexOf(':');
-    if (colonIdx !== -1) {
-      const key = line.slice(0, colonIdx).trim();
-      let val = line.slice(colonIdx + 1).trim();
-      
-      // Remove aspas
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.slice(1, -1);
-      }
-      // Parse array
-      if (val.startsWith('[') && val.endsWith(']')) {
-        try {
-          val = JSON.parse(val.replace(/'/g, '"'));
-        } catch (e) {
-          val = val.slice(1, -1).split(',').map(s => s.trim().replace(/['"]/g, ''));
-        }
-      }
-      meta[key] = val;
-    }
+  if (!validation.valid) {
+    contentErrors.push(...validation.errors);
+    continue;
   }
 
-  const slug = meta.slug || file.replace(/\.md$/, '');
-  const coverImage = meta.coverImage || 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
-  const lang = meta.lang === 'en' ? 'en' : 'pt-BR';
-  const specificOgImage = meta.ogImage || `assets/images/og/${slug}.jpg`;
+  const meta = validation.meta;
+  const slug = validation.slug;
+  const markdownBody = validation.body;
+  const explicitSources = Array.isArray(meta.sources)
+    ? meta.sources.filter((source) => typeof source === 'string')
+    : [];
+  const explicitSourcePairs = explicitSources.map((sourceUrl) => [
+    /youtube\.com|youtu\.be/i.test(sourceUrl) ? 'Vídeo original no YouTube' : 'Fonte',
+    sourceUrl,
+  ]);
+  const sourcePairs = [...mappedSources, ...explicitSourcePairs];
+  const coverImage = typeof meta.coverImage === 'string'
+    ? meta.coverImage
+    : 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
+  const specificOgImage = typeof meta.ogImage === 'string'
+    ? meta.ogImage
+    : `assets/images/og/${slug}.jpg`;
   const defaultOgImage = 'assets/images/og/default.jpg';
   const resolvedOgImage = fs.existsSync(path.resolve('src', specificOgImage))
     ? specificOgImage
@@ -59,22 +64,35 @@ for (const file of files) {
 
   articles.push({
     slug,
-    title: meta.title || 'Sem título',
-    date: meta.date || '2026-08-25',
-    updated: meta.updated || meta.date || '2026-08-25',
-    author: meta.author || 'Robson Cassiano',
+    title: meta.title,
+    date: meta.date,
+    updated: meta.updated || meta.date,
+    author: meta.author,
     category: meta.category || 'Geral',
     readTime: meta.readTime || '5 min de leitura',
     tags: Array.isArray(meta.tags) ? meta.tags : [],
-    summary: meta.summary || '',
+    summary: meta.summary,
     coverImage,
     ogImage: resolvedOgImage,
     canonicalUrl: meta.canonicalUrl || `https://eu.robsoncassiano.software/artigos/${slug}/`,
     youtubeVideoId: meta.youtubeVideoId || undefined,
     videoDuration: meta.videoDuration || undefined,
-    lang,
+    lang: validation.lang,
+    sources: sourcePairs,
     content: markdownBody
   });
+}
+
+if (contentErrors.length > 0) {
+  console.error('✗ Validação de conteúdo falhou:');
+  for (const error of contentErrors) console.error(`  - ${error}`);
+  await notifyAlert({
+    source: 'content-sync',
+    title: 'Validação de conteúdo falhou',
+    message: `${contentErrors.length} erro(s) de frontmatter/Markdown encontrados em content/articles`,
+    details: contentErrors.slice(0, 20),
+  });
+  process.exit(1);
 }
 
 // Ordenar por data decrescente

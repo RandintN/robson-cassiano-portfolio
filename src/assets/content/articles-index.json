@@ -19,7 +19,17 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/",
     "youtubeVideoId": "wxxdtyCQlJw",
     "videoDuration": "PT3M13S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Levels.fyi",
+        "https://www.levels.fyi/"
+      ],
+      [
+        "Anchoring effect, Wikipedia",
+        "https://en.wikipedia.org/wiki/Anchoring_effect"
+      ]
+    ]
   },
   {
     "slug": "o-sistema-do-joinha-no-ats",
@@ -40,7 +50,17 @@
     "ogImage": "assets/images/og/o-sistema-do-joinha-no-ats.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/",
     "youtubeVideoId": "5RtqWmJfMUU",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Greenhouse",
+        "https://www.greenhouse.com/"
+      ],
+      [
+        "Lever",
+        "https://www.lever.co/"
+      ]
+    ]
   },
   {
     "slug": "o-botao-vermelho-da-desqualificacao",
@@ -61,7 +81,13 @@
     "ogImage": "assets/images/og/o-botao-vermelho-da-desqualificacao.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/",
     "youtubeVideoId": "EpXcV7uhl4A",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Acervo de entrevistas de Robson Cassiano",
+        "https://www.youtube.com/@RobsonCassianoSoftware"
+      ]
+    ]
   },
   {
     "slug": "comunicacao-tecnica-daily-ingles-desenvolvedores",
@@ -82,7 +108,13 @@
     "ogImage": "assets/images/og/comunicacao-tecnica-daily-ingles-desenvolvedores.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/comunicacao-tecnica-daily-ingles-desenvolvedores/",
     "youtubeVideoId": "zcOg9aGBNJ4",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Atlassian: Daily Standups",
+        "https://www.atlassian.com/agile/scrum/standups"
+      ]
+    ]
   },
   {
     "slug": "por-que-recrutadores-nao-olham-github",
@@ -103,7 +135,17 @@
     "ogImage": "assets/images/og/por-que-recrutadores-nao-olham-github.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-recrutadores-nao-olham-github/",
     "youtubeVideoId": "sDNJeB6oPOI",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/"
+      ],
+      [
+        "Greenhouse",
+        "https://www.greenhouse.com/"
+      ]
+    ]
   },
   {
     "slug": "quanto-ganha-dev-junior-pleno-senior-gringa",
@@ -125,7 +167,13 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Levels.fyi",
+        "https://www.levels.fyi/"
+      ]
+    ]
   },
   {
     "slug": "como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia",
@@ -148,7 +196,17 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-passar-em-entrevistas-tecnicas-internacionais-feitas-por-ia/",
     "youtubeVideoId": "J5yLoWYLy3A",
     "videoDuration": "PT1H43M35S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Pramp",
+        "https://www.pramp.com/"
+      ],
+      [
+        "Acervo de entrevistas de Robson Cassiano",
+        "https://www.youtube.com/@RobsonCassianoSoftware"
+      ]
+    ]
   },
   {
     "slug": "coding-interview-preparation-week-by-week-study-plan",
@@ -171,7 +229,17 @@
     "coverImage": "assets/images/coding-interview-preparation-roadmap.webp",
     "ogImage": "assets/images/og/coding-interview-preparation-week-by-week-study-plan.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/",
-    "lang": "en"
+    "lang": "en",
+    "sources": [
+      [
+        "LeetCode",
+        "https://leetcode.com/"
+      ],
+      [
+        "HackerRank",
+        "https://www.hackerrank.com/"
+      ]
+    ]
   },
   {
     "slug": "programador-portugal-salario-euro-visto-negociacao",
@@ -194,7 +262,13 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/programador-portugal-salario-euro-visto-negociacao/",
     "youtubeVideoId": "zi4agVKnnk4",
     "videoDuration": "PT45M9S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Portal ePortugal",
+        "https://www.gov.pt/"
+      ]
+    ]
   },
   {
     "slug": "polyworking-estrategia-multiplos-contratos-remotos",
@@ -217,7 +291,13 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/polyworking-estrategia-multiplos-contratos-remotos/",
     "youtubeVideoId": "HDnSaI26Knk",
     "videoDuration": "PT1H31M6S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Overemployment, Wikipedia",
+        "https://en.wikipedia.org/wiki/Overemployment"
+      ]
+    ]
   },
   {
     "slug": "como-criar-diferencial-era-inteligencia-artificial",
@@ -239,7 +319,13 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-criar-diferencial-era-inteligencia-artificial/",
     "youtubeVideoId": "I1IJwnWheaA",
     "videoDuration": "PT1H9M1S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Carl Jung, Wikipedia",
+        "https://en.wikipedia.org/wiki/Carl_Jung"
+      ]
+    ]
   },
   {
     "slug": "the-reflected-shadow-arquitetura-e-ilusao-de-software",
@@ -260,7 +346,13 @@
     "ogImage": "assets/images/og/the-reflected-shadow-arquitetura-e-ilusao-de-software.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/the-reflected-shadow-arquitetura-e-ilusao-de-software/",
     "youtubeVideoId": "vTaVGKmqoqU",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Abstraction, Wikipedia",
+        "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+      ]
+    ]
   },
   {
     "slug": "filosofia-classica-e-arquitetura-de-software",
@@ -280,7 +372,13 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/filosofia-classica-e-arquitetura-de-software.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/filosofia-classica-e-arquitetura-de-software/",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Stanford Encyclopedia: Aristotle on Causality",
+        "https://plato.stanford.edu/entries/aristotle-causality/"
+      ]
+    ]
   },
   {
     "slug": "como-negociar-contratos-8k-mes-dev-java",
@@ -300,7 +398,13 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/como-negociar-contratos-8k-mes-dev-java.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/como-negociar-contratos-8k-mes-dev-java/",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Levels.fyi",
+        "https://www.levels.fyi/"
+      ]
+    ]
   },
   {
     "slug": "por-que-spring-boot-domina-backend-global",
@@ -321,7 +425,17 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/por-que-spring-boot-domina-backend-global.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/por-que-spring-boot-domina-backend-global/",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Spring Boot",
+        "https://spring.io/projects/spring-boot"
+      ],
+      [
+        "Spring Boot Documentation",
+        "https://docs.spring.io/spring-boot/"
+      ]
+    ]
   },
   {
     "slug": "camada-view-backend-json-template-engines",
@@ -343,7 +457,13 @@
     "ogImage": "assets/images/og/camada-view-backend-json-template-engines.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/camada-view-backend-json-template-engines/",
     "youtubeVideoId": "qMK28Tacg7c",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Spring Web MVC View Technologies",
+        "https://docs.spring.io/spring-framework/reference/web/webmvc-view.html"
+      ]
+    ]
   },
   {
     "slug": "resiliencia-arquitetural-circuit-breaker-falhas-cascata",
@@ -364,7 +484,17 @@
     "coverImage": "assets/images/robson-cassiano-mentor.jpg",
     "ogImage": "assets/images/og/resiliencia-arquitetural-circuit-breaker-falhas-cascata.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/resiliencia-arquitetural-circuit-breaker-falhas-cascata/",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Martin Fowler: CircuitBreaker",
+        "https://martinfowler.com/bliki/CircuitBreaker.html"
+      ],
+      [
+        "Resilience4j Documentation",
+        "https://resilience4j.readme.io/docs"
+      ]
+    ]
   },
   {
     "slug": "entrevista-java-senior-portugal-finops-carreira",
@@ -386,7 +516,17 @@
     "ogImage": "assets/images/og/entrevista-java-senior-portugal-finops-carreira.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/entrevista-java-senior-portugal-finops-carreira/",
     "youtubeVideoId": "81cBovOVi0c",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "FinOps Foundation",
+        "https://www.finops.org/"
+      ],
+      [
+        "Oracle Java Documentation",
+        "https://docs.oracle.com/en/java/"
+      ]
+    ]
   },
   {
     "slug": "vontade-de-concretizacao-engenharia-de-software",
@@ -407,7 +547,13 @@
     "ogImage": "assets/images/og/vontade-de-concretizacao-engenharia-de-software.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/vontade-de-concretizacao-engenharia-de-software/",
     "youtubeVideoId": "HOO3ISTpUA4",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Stanford Encyclopedia: Nietzsche",
+        "https://plato.stanford.edu/entries/nietzsche/"
+      ]
+    ]
   },
   {
     "slug": "engenharia-da-certeza-autonomia-tecnica-mercado-global",
@@ -428,7 +574,13 @@
     "ogImage": "assets/images/og/engenharia-da-certeza-autonomia-tecnica-mercado-global.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/engenharia-da-certeza-autonomia-tecnica-mercado-global/",
     "youtubeVideoId": "emtROO8V6p0",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Systems engineering, Wikipedia",
+        "https://en.wikipedia.org/wiki/Systems_engineering"
+      ]
+    ]
   },
   {
     "slug": "alem-do-binario-computador-setun-simulador",
@@ -450,7 +602,17 @@
     "ogImage": "assets/images/og/alem-do-binario-computador-setun-simulador.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/alem-do-binario-computador-setun-simulador/",
     "youtubeVideoId": "NuAWG3BX-GM",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Setun, Wikipedia",
+        "https://en.wikipedia.org/wiki/Setun"
+      ],
+      [
+        "Balanced ternary, Wikipedia",
+        "https://en.wikipedia.org/wiki/Balanced_ternary"
+      ]
+    ]
   },
   {
     "slug": "o-framework-operacional-de-quatro-pilares",
@@ -471,7 +633,13 @@
     "ogImage": "assets/images/og/o-framework-operacional-de-quatro-pilares.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/o-framework-operacional-de-quatro-pilares/",
     "youtubeVideoId": "N-F9CE5yP34",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "GitHub Docs: Pull Requests",
+        "https://docs.github.com/en/pull-requests"
+      ]
+    ]
   },
   {
     "slug": "a-mecanica-oculta-dos-ats-workable-vs-greenhouse",
@@ -494,7 +662,17 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/a-mecanica-oculta-dos-ats-workable-vs-greenhouse/",
     "youtubeVideoId": "sGUASE0odeI",
     "videoDuration": "PT5M55S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Workable",
+        "https://www.workable.com/"
+      ],
+      [
+        "Greenhouse",
+        "https://www.greenhouse.com/"
+      ]
+    ]
   },
   {
     "slug": "workable-como-ats-avalia-engenheiros-entrevistas-internacionais",
@@ -516,7 +694,17 @@
     "ogImage": "assets/images/og/workable-como-ats-avalia-engenheiros-entrevistas-internacionais.jpg",
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/workable-como-ats-avalia-engenheiros-entrevistas-internacionais/",
     "youtubeVideoId": "q7Ybokodyhk",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Workable",
+        "https://www.workable.com/"
+      ],
+      [
+        "Lever",
+        "https://www.lever.co/"
+      ]
+    ]
   },
   {
     "slug": "otimizacao-com-open-telemetry-e-grafana",
@@ -539,7 +727,17 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/otimizacao-com-open-telemetry-e-grafana/",
     "youtubeVideoId": "h1W5z1HxrP4",
     "videoDuration": "PT7M41S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "OpenTelemetry Documentation",
+        "https://opentelemetry.io/docs/"
+      ],
+      [
+        "Grafana Documentation",
+        "https://grafana.com/docs/"
+      ]
+    ]
   },
   {
     "slug": "fase-3-live-coding-java-senior-5k-usd",
@@ -562,7 +760,17 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/fase-3-live-coding-java-senior-5k-usd/",
     "youtubeVideoId": "3-5A4cZZ-6I",
     "videoDuration": "PT1H3M8S",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Oracle: Virtual Threads",
+        "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"
+      ],
+      [
+        "Oracle Java Documentation",
+        "https://docs.oracle.com/en/java/"
+      ]
+    ]
   },
   {
     "slug": "mercado-real-engenharia-software-clecius-martinkoski",
@@ -585,6 +793,16 @@
     "canonicalUrl": "https://eu.robsoncassiano.software/artigos/mercado-real-engenharia-software-clecius-martinkoski/",
     "youtubeVideoId": "PAERGtw-0mk",
     "videoDuration": "PT56M",
-    "lang": "pt-BR"
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Conversa original no YouTube",
+        "https://www.youtube.com/watch?v=PAERGtw-0mk"
+      ],
+      [
+        "Software engineering, Wikipedia",
+        "https://en.wikipedia.org/wiki/Software_engineering"
+      ]
+    ]
   }
 ]

@@ -92,7 +92,9 @@ for (const art of articles) {
   rawContent = rawContent.replace(/^#\s+[^\n]+\n+/, '');
   let articleHtml = renderMarkdown(rawContent);
   articleHtml = injectLocalImageDimensions(articleHtml);
-  const sources = ARTICLE_SOURCES[art.slug] || [];
+  const sources = Array.isArray(art.sources) && art.sources.length
+    ? art.sources
+    : (ARTICLE_SOURCES[art.slug] || []);
   const sourcesHtml = renderArticleSourcesHtml(sources);
 
   if (art.youtubeVideoId) {
