@@ -182,7 +182,9 @@ dump SQL local via `wrangler d1 export` para backup fora da conta.
     não está configurado.
     Alertas de erro são enviados para `robson.cassiano.pro@gmail.com` via
     `POST /api/alert` autenticado e binding `EMAIL_ROUTER`. O destino pode ser trocado
-    pela variável `ADMIN_EMAIL` no worker.
+    pela variável `ADMIN_EMAIL` no worker. Para o build do Pages, configure
+    `ALERT_SECRET` no worker e nas variáveis de produção do projeto Pages com o mesmo
+    valor; o wrapper usa esse segredo para chamar `/api/alert`.
 3. A production deploy takes ~1 minute; the new alias can serve stale HTML until propagation
    finishes. Re-check with a cache-busting query before assuming a bug.
 4. **Two images still carry a pre-`_headers`-rewrite cached response**

@@ -27,6 +27,20 @@ async function isAuthorized(request: Request, env: Env): Promise<boolean> {
   return false;
 }
 
+async function isAlertAuthorized(request: Request, env: Env): Promise<boolean> {
+  const authHeader = request.headers.get('Authorization');
+  if (!authHeader) return false;
+  const secrets = [env.ALERT_SECRET, env.CRON_SECRET, env.ADMIN_SECRET].filter(
+    (secret): secret is string => Boolean(secret)
+  );
+  for (const secret of secrets) {
+    if (await isTimingSafeEqual(authHeader, `Bearer ${secret}`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export default {
   // Disparos agendados na Cloudflare (Crons nativos)
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
@@ -129,20 +143,17 @@ export default {
       });
     }
 
-    // 3. Rotas Protegidas (Exigem autenticação Bearer Token)
-    const authorized = await isAuthorized(request, env);
-    if (!authorized) {
-      return new Response(JSON.stringify({ error: 'Não autorizado.' }), {
-        status: 401,
-        headers: {
-          'Content-Type': 'application/json',
-          ...corsHeaders,
-        },
-      });
-    }
-
     // Alerta administrativo usado por scripts de build e validação
     if ((path === '/api/alert' || path === '/alert') && request.method === 'POST') {
+      if (!(await isAlertAuthorized(request, env))) {
+        return new Response(JSON.stringify({ error: 'Não autorizado.' }), {
+          status: 401,
+          headers: {
+            'Content-Type': 'application/json',
+            ...corsHeaders,
+          },
+        });
+      }
       try {
         const body = await request.json<any>();
         if (!body || typeof body.message !== 'string' || !body.message.trim()) {
@@ -178,6 +189,18 @@ export default {
           },
         });
       }
+    }
+
+    // 3. Rotas Protegidas (Exigem autenticação Bearer Token)
+    const authorized = await isAuthorized(request, env);
+    if (!authorized) {
+      return new Response(JSON.stringify({ error: 'Não autorizado.' }), {
+        status: 401,
+        headers: {
+          'Content-Type': 'application/json',
+          ...corsHeaders,
+        },
+      });
     }
 
     // Disparo manual da sequência cadenciada

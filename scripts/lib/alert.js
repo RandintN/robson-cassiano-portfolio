@@ -5,7 +5,7 @@ export async function notifyAlert({ source = 'project', title, message, details 
     return false;
   }
 
-  const token = process.env.ADMIN_SECRET || process.env.CRON_SECRET;
+  const token = process.env.ALERT_SECRET || process.env.ADMIN_SECRET || process.env.CRON_SECRET;
   const endpoint = process.env.PORTFOLIO_ALERT_ENDPOINT || DEFAULT_ALERT_ENDPOINT;
 
   if (!token) {

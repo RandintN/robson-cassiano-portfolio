@@ -10,6 +10,7 @@ export interface Env {
   SITE_ORIGIN?: string;
   CRON_SECRET?: string;
   ADMIN_SECRET?: string;
+  ALERT_SECRET?: string;
   ADMIN_EMAIL?: string;
   AI?: any;
   DB?: D1Database;

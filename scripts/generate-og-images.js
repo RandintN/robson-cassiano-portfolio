@@ -28,8 +28,14 @@ const pickFont = (candidates) => candidates.find((f) => fs.existsSync(f));
 const BOLD = pickFont(FONT_CANDIDATES);
 const REGULAR = pickFont(REGULAR_CANDIDATES);
 
-const magickCheck = Bun.spawnSync(['magick', '-version'], { stdout: 'pipe', stderr: 'pipe' });
-if (magickCheck.exitCode !== 0) {
+let magickAvailable = false;
+try {
+  const magickCheck = Bun.spawnSync(['magick', '-version'], { stdout: 'pipe', stderr: 'pipe' });
+  magickAvailable = magickCheck.exitCode === 0;
+} catch {
+  magickAvailable = false;
+}
+if (!magickAvailable) {
   console.warn('⚠ ImageMagick (magick) não disponível; OG images existentes foram mantidas.');
   process.exit(0);
 }
