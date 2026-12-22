@@ -1,5 +1,6 @@
 import { Env, Subscriber } from './types';
 import { sendEmail } from './email';
+import { markSubscriberSuppressed } from './subscriber-status';
 import { SEQUENCE_TEMPLATES } from './sequence_templates';
 import { escapeHtml, generateUnsubscribeToken, resolveTokenSecret } from './security';
 
@@ -100,7 +101,7 @@ export async function processSequenceDispatch(env: Env): Promise<{
       const text = template.renderText(firstName, unsubLink);
 
       try {
-        const ok = await sendEmail({
+        const delivery = await sendEmail({
           to: subscriber.email,
           subject: template.subject,
           html,
@@ -111,7 +112,7 @@ export async function processSequenceDispatch(env: Env): Promise<{
           },
         }, env);
 
-        if (ok) {
+        if (delivery.ok) {
           // Registra no log da sequência (protegido por índice único)
           await env.DB.prepare(`
             INSERT OR IGNORE INTO sequence_logs (subscriber_id, email, step, video_id, subject, status)
@@ -126,6 +127,10 @@ export async function processSequenceDispatch(env: Env): Promise<{
 
           sentCount++;
           details.push({ email: subscriber.email, step: nextStep, status: 'sent' });
+        } else if (delivery.code === 'E_RECIPIENT_SUPPRESSED') {
+          const marked = await markSubscriberSuppressed(env, subscriber.email);
+          console.warn(`[Sequence Suppression] ${subscriber.email} marcado como bounced (marked=${marked}).`);
+          details.push({ email: subscriber.email, step: nextStep, status: 'suppressed' });
         } else {
           // Reverte a reserva em caso de falha no envio condicionada ao estado
           await env.DB.prepare(`
@@ -209,7 +214,7 @@ export async function previewSequenceStep(
   const html = template.renderHtml(firstName, unsubLink);
   const text = template.renderText(firstName, unsubLink);
 
-  const ok = await sendEmail({
+  const delivery = await sendEmail({
     to: body.email,
     subject: `[PREVIEW TESTE] ${template.subject}`,
     html,
@@ -221,11 +226,11 @@ export async function previewSequenceStep(
   }, env);
 
   return {
-    success: ok,
+    success: delivery.ok,
     step: body.step,
     targetEmail: body.email,
     subject: template.subject,
     videoId: template.videoId,
-    message: ok ? `E-mail do Dia ${body.step} enviado com sucesso!` : 'Falha no disparo.',
+    message: delivery.ok ? `E-mail do Dia ${body.step} enviado com sucesso!` : 'Falha no disparo.',
   };
 }

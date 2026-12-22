@@ -177,8 +177,15 @@ export function isVideoAlreadyPublished(video: YouTubeVideoItem, index: Publishe
   return normalized.length >= 12 && index.normalizedTitles.has(normalized);
 }
 
-async function waitForArticleLive(url: string, maxAttempts = 15, delayMs = 10000): Promise<boolean> {
-  console.log(`[HealthCheck] Aguardando propagação do artigo em ${url}...`);
+const DEFAULT_HEALTH_CHECK_ATTEMPTS = 30;
+const DEFAULT_HEALTH_CHECK_DELAY_MS = 10000;
+
+async function waitForArticleLive(
+  url: string,
+  maxAttempts = DEFAULT_HEALTH_CHECK_ATTEMPTS,
+  delayMs = DEFAULT_HEALTH_CHECK_DELAY_MS
+): Promise<boolean> {
+  console.log(`[HealthCheck] Aguardando propagação do artigo em ${url} (${maxAttempts} tentativas)...`);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const res = await fetch(url, {
@@ -186,6 +193,7 @@ async function waitForArticleLive(url: string, maxAttempts = 15, delayMs = 10000
         headers: {
           'User-Agent': 'Cloudflare-Worker-Cron-Publisher-HealthCheck',
         },
+        cache: 'no-store',
       });
       if (res.status === 200) {
         console.log(`[HealthCheck] Artigo disponível em produção na tentativa ${attempt}! Status 200.`);
@@ -801,8 +809,8 @@ export async function processAutomatedPublishing(
   const articleUrl = essay.canonicalUrl || `${siteOrigin}/artigos/${essay.slug}/`;
   const isArticleLive = await waitForArticleLive(
     articleUrl,
-    options?.healthCheckAttempts ?? 15,
-    options?.healthCheckDelayMs ?? 10000
+    options?.healthCheckAttempts ?? DEFAULT_HEALTH_CHECK_ATTEMPTS,
+    options?.healthCheckDelayMs ?? DEFAULT_HEALTH_CHECK_DELAY_MS
   );
 
   if (!isArticleLive) {

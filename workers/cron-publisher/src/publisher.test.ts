@@ -439,6 +439,30 @@ describe('processAutomatedPublishing', () => {
     expect(json.githubCanPush).toBe(true);
     expect(json.videoId).toBe('vidNew4');
   });
+
+  it('aceita CRON_SECRET como Bearer mesmo com ADMIN_SECRET configurado', async () => {
+    const state: MockDbState = {
+      publishedVideos: [{ video_id: 'vidD13', slug: 'live-no-d1', title: 'Live no D1' }],
+      subscribers: [],
+      sentEmails: [],
+      newslettersSent: [],
+    };
+    const env = { ...createMockEnv(state), CRON_SECRET: 'cron-secret-rotated' };
+    const ctx = { waitUntil: () => {}, passThroughOnException: () => {} } as unknown as ExecutionContext;
+    setupMockFetch({ healthStatus: 200 });
+
+    const res = await worker.fetch(
+      new Request('https://worker.local/api/publish?mode=random-archive&dryRun=true', {
+        headers: { Authorization: 'Bearer cron-secret-rotated' },
+      }),
+      env,
+      ctx
+    );
+
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as { dryRun?: boolean };
+    expect(json.dryRun).toBe(true);
+  });
 });
 
 describe('scheduled cron routing', () => {

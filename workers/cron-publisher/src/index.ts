@@ -14,9 +14,15 @@ export * from './security';
 
 async function isAuthorized(request: Request, env: Env): Promise<boolean> {
   const authHeader = request.headers.get('Authorization');
-  const secret = env.ADMIN_SECRET || env.CRON_SECRET;
-  if (!secret || !authHeader) return false;
-  return isTimingSafeEqual(authHeader, `Bearer ${secret}`);
+  if (!authHeader) return false;
+
+  const secrets = [env.CRON_SECRET, env.ADMIN_SECRET].filter((secret): secret is string => Boolean(secret));
+  for (const secret of secrets) {
+    if (await isTimingSafeEqual(authHeader, `Bearer ${secret}`)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export default {

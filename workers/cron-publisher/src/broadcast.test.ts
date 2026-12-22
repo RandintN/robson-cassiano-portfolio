@@ -201,6 +201,61 @@ describe('Broadcast', () => {
     expect(result.nextAfterId).toBeNull();
   });
 
+  it('deve marcar assinante como bounced quando o email-router retorna E_RECIPIENT_SUPPRESSED', async () => {
+    const updates: Array<{ sql: string; bindings: unknown[] }> = [];
+    const db = {
+      prepare: (sql: string) => ({
+        all: async () => ({
+          results: sql.includes('FROM subscribers')
+            ? [{ id: 1, email: 'suppressed@exemplo.com', name: 'Suprimido' }]
+            : [],
+        }),
+        first: async () => ({ total: 1 }),
+        bind: (...bindings: unknown[]) => ({
+          run: async () => {
+            if (sql.includes("SET status = 'bounced'")) {
+              updates.push({ sql, bindings });
+            }
+            return { meta: { changes: 1 } };
+          },
+        }),
+      }),
+    };
+
+    const env: Env = {
+      YOUTUBE_CLIENT_ID: '',
+      YOUTUBE_CLIENT_SECRET: '',
+      YOUTUBE_REFRESH_TOKEN: '',
+      GITHUB_TOKEN: '',
+      ADMIN_SECRET: 'segredo-de-teste',
+      ROUTER_SECRET: 'router-secret',
+      DB: db as unknown as D1Database,
+      EMAIL_ROUTER: {
+        fetch: async () => new Response(
+          JSON.stringify({
+            success: false,
+            code: 'E_RECIPIENT_SUPPRESSED',
+            error: 'This email address has been suppressed.',
+          }),
+          { status: 400 }
+        ),
+      },
+    };
+
+    const result = await processBroadcast(env, {
+      subject: 'Assunto',
+      title: 'Título',
+      previewText: 'Resumo',
+      articleUrl: 'https://eu.robsoncassiano.software/artigos/x/',
+    });
+
+    expect(result.sentCount).toBe(0);
+    expect(updates).toHaveLength(1);
+    expect(updates[0].sql).toContain("status = 'bounced'");
+    expect(updates[0].sql).toContain('sequence_enabled = 0');
+    expect(updates[0].bindings).toEqual(['suppressed@exemplo.com']);
+  });
+
   it('deve paginar com afterId e retornar nextAfterId quando houver mais inscritos', async () => {
     const rows = Array.from({ length: 200 }, (_, index) => ({
       id: 201 + index,

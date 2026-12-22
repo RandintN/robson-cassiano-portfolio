@@ -1,5 +1,6 @@
-import { Env, BroadcastRequest } from './types';
+import { Env, BroadcastRequest, SendEmailResult } from './types';
 import { sendEmail } from './email';
+import { markSubscriberSuppressed } from './subscriber-status';
 import { escapeHtml, generateUnsubscribeToken, resolveTokenSecret } from './security';
 
 const ARTICLE_ORIGIN = 'https://eu.robsoncassiano.software';
@@ -203,7 +204,7 @@ async function dispatchToRecipient(params: {
   safeUrlHtml: string;
   secret: string;
   body: BroadcastRequest;
-}): Promise<boolean> {
+}): Promise<SendEmailResult> {
   const { env, email, name, mode, safeTitle, safePreviewText, safeUrl, safeUrlHtml, secret, body } = params;
   const token = await generateUnsubscribeToken(email, secret);
   const unsubLink = `https://eu.robsoncassiano.software/api/unsubscribe?email=${encodeURIComponent(email)}&token=${token}`;
@@ -214,6 +215,7 @@ async function dispatchToRecipient(params: {
     : renderArticleEmail({ firstName, safeTitle, safePreviewText, safeUrl, safeUrlHtml, unsubLink, body });
 
   return sendEmail({
+    // O resultado detalhado preserva o código de erro para a desativação automática de suprimidos.
     to: email,
     subject: body.subject,
     html: rendered.html,
@@ -248,7 +250,7 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
       throw new BroadcastInputError('O e-mail de teste informado é inválido.');
     }
 
-    const ok = await dispatchToRecipient({
+    const delivery = await dispatchToRecipient({
       env,
       email: testEmail,
       name: body.testName?.trim() || 'Robson',
@@ -262,12 +264,12 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
     });
 
     return {
-      success: ok,
+      success: delivery.ok,
       testMode: true,
-      message: ok
+      message: delivery.ok
         ? `E-mail de teste enviado para ${testEmail}.`
         : `Falha ao enviar e-mail de teste para ${testEmail}.`,
-      sentCount: ok ? 1 : 0,
+      sentCount: delivery.ok ? 1 : 0,
       hasMore: false,
       remaining: 0,
       nextAfterId: null,
@@ -312,7 +314,7 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
     for (const subscriber of results) {
       lastProcessedId = subscriber.id;
       try {
-        const ok = await dispatchToRecipient({
+        const delivery = await dispatchToRecipient({
           env,
           email: subscriber.email,
           name: subscriber.name,
@@ -324,7 +326,22 @@ export async function processBroadcast(env: Env, body: BroadcastRequest): Promis
           secret,
           body,
         });
-        if (ok) sentCount++;
+
+        if (delivery.ok) {
+          sentCount++;
+          continue;
+        }
+
+        if (delivery.code === 'E_RECIPIENT_SUPPRESSED') {
+          const marked = await markSubscriberSuppressed(env, subscriber.email);
+          console.warn(`[Broadcast Suppression] ${subscriber.email} marcado como bounced (marked=${marked}).`);
+        } else {
+          console.error(
+            `[Broadcast Dispatch Error] ${subscriber.email}:`,
+            delivery.code || 'UNKNOWN',
+            delivery.message || ''
+          );
+        }
       } catch (e) {
         console.error(`[Broadcast Dispatch Error] ${subscriber.email}:`, e);
       }

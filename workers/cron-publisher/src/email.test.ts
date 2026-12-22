@@ -36,9 +36,9 @@ describe('sendEmail e autenticação do email-router', () => {
       },
     });
 
-    const ok = await sendEmail(payload, env);
+    const result = await sendEmail(payload, env);
 
-    expect(ok).toBe(true);
+    expect(result).toEqual({ ok: true });
     expect(calledUrl).toBe('http://internal/send');
     expect(authHeader).toBe('Bearer router-secret');
     expect(body).toContain('dev@exemplo.com');
@@ -55,19 +55,21 @@ describe('sendEmail e autenticação do email-router', () => {
       },
     });
 
-    const ok = await sendEmail(payload, env);
+    const result = await sendEmail(payload, env);
 
-    expect(ok).toBe(false);
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('ROUTER_SECRET_NOT_CONFIGURED');
     expect(called).toBe(false);
   });
 
   it('não deve despachar quando o service binding EMAIL_ROUTER não está disponível', async () => {
-    const ok = await sendEmail(payload, baseEnv({ ROUTER_SECRET: 'router-secret' }));
+    const result = await sendEmail(payload, baseEnv({ ROUTER_SECRET: 'router-secret' }));
 
-    expect(ok).toBe(false);
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('EMAIL_ROUTER_NOT_CONFIGURED');
   });
 
-  it('deve retornar false quando o email-router responde erro', async () => {
+  it('deve propagar o código do email-router quando o envio falha', async () => {
     const env = baseEnv({
       ROUTER_SECRET: 'router-secret',
       EMAIL_ROUTER: {
@@ -75,8 +77,32 @@ describe('sendEmail e autenticação do email-router', () => {
       },
     });
 
-    const ok = await sendEmail(payload, env);
+    const result = await sendEmail(payload, env);
 
-    expect(ok).toBe(false);
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('HTTP_500');
+    expect(result.message).toBe('falha');
+  });
+
+  it('deve propagar E_RECIPIENT_SUPPRESSED do email-router', async () => {
+    const env = baseEnv({
+      ROUTER_SECRET: 'router-secret',
+      EMAIL_ROUTER: {
+        fetch: async () => new Response(
+          JSON.stringify({
+            success: false,
+            code: 'E_RECIPIENT_SUPPRESSED',
+            error: 'This email address has been suppressed.',
+          }),
+          { status: 400 }
+        ),
+      },
+    });
+
+    const result = await sendEmail(payload, env);
+
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('E_RECIPIENT_SUPPRESSED');
+    expect(result.message).toBe('This email address has been suppressed.');
   });
 });

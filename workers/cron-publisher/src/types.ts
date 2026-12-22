@@ -42,6 +42,12 @@ export interface SendMailPayload {
   headers?: Record<string, string>;
 }
 
+export interface SendEmailResult {
+  ok: boolean;
+  code?: string;
+  message?: string;
+}
+
 export interface SequenceEmailTemplate {
   step: number;
   subject: string;

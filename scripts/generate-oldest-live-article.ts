@@ -15,6 +15,13 @@ function cleanSrt(srt: string): string {
 }
 
 async function main() {
+  const authSecret = process.env.ADMIN_SECRET || process.env.CRON_SECRET;
+  if (!authSecret) {
+    throw new Error(
+      'ADMIN_SECRET ou CRON_SECRET não configurada. Exporte a variável de ambiente antes de executar o script.'
+    );
+  }
+
   console.log('============================================================');
   console.log('📜 GERANDO ENSAIO DA LIVE MAIS ANTIGA DO CANAL (2023-10-12)');
   console.log('============================================================\n');
@@ -76,7 +83,10 @@ preSoldTarget: "mentoria"
   console.log('[*] Enviando requisição para o Google Gemini 3.6 Flash via Cloudflare Edge...');
   const res = await fetch('https://robson-cassiano-cron-publisher.robson-cassiano.workers.dev/generate-custom', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authSecret}`,
+    },
     body: JSON.stringify({ prompt })
   });
 
@@ -97,4 +107,7 @@ preSoldTarget: "mentoria"
   console.log(`[i] Tamanho do artigo gerado: ${markdown.length} caracteres.`);
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err?.message || err);
+  process.exit(1);
+});

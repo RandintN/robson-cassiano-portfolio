@@ -9,12 +9,18 @@ interface SentMessage {
   headers?: Record<string, string>;
 }
 
-function fakeEnv(sent: SentMessage[]): Env {
+function fakeEnv(
+  sent: SentMessage[],
+  onBindRun?: (sql: string, bindings: unknown[]) => void
+): Env {
   const db = {
     prepare: (sql: string) => ({
       run: async () => ({ meta: { changes: 1 } }),
-      bind: () => ({
-        run: async () => ({ meta: { changes: 1 } }),
+      bind: (...bindings: unknown[]) => ({
+        run: async () => {
+          onBindRun?.(sql, bindings);
+          return { meta: { changes: 1 } };
+        },
       }),
       all: async () => ({
         results: sql.includes('FROM subscribers')
@@ -63,5 +69,35 @@ describe('Sequence dispatch', () => {
 
     expect(sent[0].html).toContain('Olá, &lt;b&gt;Leo&lt;/b&gt;!');
     expect(sent[0].html).not.toContain('Olá, <b>Leo</b>!');
+  });
+
+  it('deve marcar o inscrito como bounced quando o envio retorna E_RECIPIENT_SUPPRESSED', async () => {
+    const sent: SentMessage[] = [];
+    const updates: Array<{ sql: string; bindings: unknown[] }> = [];
+    const env = fakeEnv(sent, (sql, bindings) => {
+      if (sql.includes("SET status = 'bounced'")) {
+        updates.push({ sql, bindings });
+      }
+    });
+    env.EMAIL_ROUTER = {
+      fetch: async () => new Response(
+        JSON.stringify({
+          success: false,
+          code: 'E_RECIPIENT_SUPPRESSED',
+          error: 'This email address has been suppressed.',
+        }),
+        { status: 400 }
+      ),
+    };
+
+    const result = await processSequenceDispatch(env);
+
+    expect(result.success).toBe(true);
+    expect(result.sentCount).toBe(0);
+    expect(result.details?.[0].status).toBe('suppressed');
+    expect(updates).toHaveLength(1);
+    expect(updates[0].sql).toContain("status = 'bounced'");
+    expect(updates[0].sql).toContain('sequence_enabled = 0');
+    expect(updates[0].bindings).toEqual(['dev@exemplo.com']);
   });
 });
