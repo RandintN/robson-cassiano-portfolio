@@ -9,6 +9,14 @@ export default defineConfig({
 		],
 		entrypoint: "src/index.ts",
 		workersDev: false,
+		observability: {
+			logs: {
+				enabled: true,
+				headSamplingRate: 1,
+				invocationLogs: true,
+				persist: true,
+			},
+		},
 		env: {
 			EMAIL: bindings.sendEmail({}),
 		},
