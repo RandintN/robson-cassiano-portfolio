@@ -97,11 +97,13 @@
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
 
 /atom.xml
   Content-Type: application/atom+xml; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
 
 /robots.txt
   Content-Type: text/plain

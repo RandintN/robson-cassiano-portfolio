@@ -530,6 +530,14 @@ if (distHeaders) {
     '_headers: regra /atom.xml com application/atom+xml',
     /\/atom\.xml[\s\S]*?Content-Type:\s*application\/atom\+xml/i.test(distHeaders)
   );
+  check(
+    '_headers: /rss.xml com X-Robots-Tag noindex',
+    /\/rss\.xml[\s\S]*?X-Robots-Tag:\s*noindex,\s*nofollow/i.test(distHeaders)
+  );
+  check(
+    '_headers: /atom.xml com X-Robots-Tag noindex',
+    /\/atom\.xml[\s\S]*?X-Robots-Tag:\s*noindex,\s*nofollow/i.test(distHeaders)
+  );
 }
 
 // ---------------------------------------------------------------------------

@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # Sitemaps
@@ -11,40 +13,60 @@ Sitemap: https://eu.robsoncassiano.software/sitemap.xml
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: Slurp
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 # AI / LLM Crawlers for AEO & Agent Readiness
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: CCBot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 User-agent: YouBot
 Allow: /
 Disallow: /api/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
