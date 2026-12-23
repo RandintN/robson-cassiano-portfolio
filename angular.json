@@ -24,7 +24,10 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets",
-                "ignore": ["content/articles.json"]
+                "ignore": [
+                  "content/articles.json",
+                  "images/Robson-Cassiano-512.webp"
+                ]
               },
               "robots.txt",
               "sitemap.xml",
