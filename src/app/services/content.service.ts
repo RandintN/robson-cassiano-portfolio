@@ -34,12 +34,29 @@ export class ContentService {
   private readonly articlesData = signal<Article[]>([]);
   private readonly articlesEnData = signal<Record<string, ArticleTranslation>>({});
   readonly selectedCategory = signal<string>('all');
+  readonly searchQuery = signal('');
 
   readonly articles = computed(() => {
     const category = this.selectedCategory();
+    const query = this.normalize(this.searchQuery());
     const all = this.articlesData();
-    if (category === 'all') return all;
-    return all.filter(a => a.category.toLowerCase() === category.toLowerCase());
+    const translations = this.articlesEnData();
+    return all.filter(article => {
+      const matchesCategory = category === 'all' || article.category.toLowerCase() === category.toLowerCase();
+      if (!matchesCategory) return false;
+      if (!query) return true;
+
+      const searchableText = this.normalize([
+        article.title,
+        article.summary,
+        article.category,
+        ...article.tags,
+        translations[article.slug]?.title ?? '',
+        translations[article.slug]?.summary ?? '',
+        translations[article.slug]?.category ?? '',
+      ].join(' '));
+      return searchableText.includes(query);
+    });
   });
 
   readonly articlesEn = this.articlesEnData.asReadonly();
@@ -81,5 +98,13 @@ export class ContentService {
 
   setCategory(cat: string) {
     this.selectedCategory.set(cat);
+  }
+
+  setSearchQuery(query: string) {
+    this.searchQuery.set(query);
+  }
+
+  private normalize(value: string): string {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().trim();
   }
 }

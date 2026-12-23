@@ -140,7 +140,7 @@ O canal principal é o LinkedIn (https://www.linkedin.com/in/robsoncassiano-soft
       "url": "https://eu.robsoncassiano.software/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://eu.robsoncassiano.software/assets/images/Robson-Cassiano-512.webp",
+        "url": "https://storage.robsoncassiano.software/Robson-Cassiano.webp",
         "width": 512,
         "height": 512,
         "caption": "Robson Cassiano - Software Engineer na Epic Games & Cambridge CELTA Certified Teacher"

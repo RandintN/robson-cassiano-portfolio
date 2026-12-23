@@ -21,7 +21,7 @@ const PROFILE_PAGE_ID = 'https://eu.robsoncassiano.software/#profilepage';
 const EN_PROFILE_PAGE_ID = 'https://eu.robsoncassiano.software/en/#profilepage';
 const ARCHIVE_URL = 'https://www.youtube.com/playlist?list=PLuL_sXVvkAaLvbKq4oSmzbgrn1iB3zwS-';
 const LOGO_URL = 'https://eu.robsoncassiano.software/assets/icons/logo-header.webp';
-const PHOTO_URL = 'https://eu.robsoncassiano.software/assets/images/Robson-Cassiano-512.webp';
+const PHOTO_URL = 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
 
 const stripMarkup = (value) => String(value ?? '').replace(/<[^>]*>/g, '').trim();
 
@@ -208,8 +208,8 @@ for (const [file, lang, minText] of [
           JSON.stringify(person.hasCredential || person.alumniOf)
         );
         check(
-          `${file}: Person image 512x512 local`,
-          person.image?.url === PHOTO_URL && person.image?.width === 512 && person.image?.height === 512,
+          `${file}: Person image uses the primary storage URL`,
+          person.image?.url === PHOTO_URL,
           JSON.stringify(person.image)
         );
       }

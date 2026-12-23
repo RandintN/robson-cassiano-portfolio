@@ -14,9 +14,7 @@ export const LOGO_ID = `${SITE_URL}#logo`;
 export const PROFILE_PAGE_ID = `${SITE_URL}#profilepage`;
 export const EN_PROFILE_PAGE_ID = `${EN_SITE_URL}#profilepage`;
 
-export const PERSON_IMAGE_URL = `${SITE_URL}assets/images/Robson-Cassiano-512.webp`;
-export const PERSON_IMAGE_WIDTH = 512;
-export const PERSON_IMAGE_HEIGHT = 512;
+export const PERSON_IMAGE_URL = 'https://storage.robsoncassiano.software/Robson-Cassiano.webp';
 export const ORGANIZATION_LOGO_URL = `${SITE_URL}assets/icons/logo-header.webp`;
 export const ORGANIZATION_LOGO_WIDTH = 72;
 export const ORGANIZATION_LOGO_HEIGHT = 72;
@@ -92,8 +90,6 @@ export function buildPerson(lang: SchemaLang) {
     image: {
       '@type': 'ImageObject',
       url: PERSON_IMAGE_URL,
-      width: PERSON_IMAGE_WIDTH,
-      height: PERSON_IMAGE_HEIGHT,
       caption: isBr
         ? 'Robson Cassiano - Software Engineer na Epic Games & Cambridge CELTA Certified Teacher'
         : 'Robson Cassiano - Software Engineer at Epic Games & Cambridge CELTA Certified Teacher',

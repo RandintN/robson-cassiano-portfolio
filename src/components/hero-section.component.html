@@ -47,6 +47,49 @@
       </section>
     </article>
 
+    <article>
+      <section class="mb-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] gap-6 items-stretch" aria-label="{{ 'SOCIAL_PROOF_TITLE' | translate }}">
+        <div class="p-6 lg:p-8 rounded-2xl bg-gradient-to-br from-[#141418] to-[#0e0e12] border border-[#252530] flex flex-col justify-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#dfb15b] mb-2">{{ 'SOCIAL_PROOF_BADGE' | translate }}</p>
+          <h2 class="text-2xl font-bold text-white mb-2">{{ 'SOCIAL_PROOF_TITLE' | translate }}</h2>
+          <p class="text-sm text-slate-400 mb-5">{{ 'SOCIAL_PROOF_TEXT' | translate }}</p>
+          <div class="flex flex-wrap gap-3">
+            @for (social of socialProfiles; track social.id) {
+              <a [href]="social.url" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-[#252530] bg-[#08080a]/60 px-3.5 py-2.5 hover:border-[#dfb15b]/50 transition-colors"
+                [attr.aria-label]="social.name + ': ' + (social.followers || ('SOCIAL_FOLLOW' | translate))">
+                <span class="text-sm font-semibold text-white">{{ social.name }}</span>
+                @if (social.followers) {
+                  <span class="text-xs font-bold text-[#dfb15b]">{{ social.followers }}</span>
+                } @else {
+                  <span class="text-xs text-slate-400">{{ 'SOCIAL_FOLLOW' | translate }}</span>
+                }
+              </a>
+            }
+          </div>
+        </div>
+
+        <aside class="rounded-2xl border border-[#252530] bg-[#08080a] p-5 shadow-xl" aria-label="Perfil de Robson Cassiano no X">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <img [ngSrc]="profileImage" width="48" height="48" alt="" class="w-12 h-12 rounded-full object-cover border border-[#dfb15b]/40" />
+              <div class="min-w-0">
+                <p class="font-bold text-white truncate">Robson Cassiano</p>
+                <p class="text-sm text-slate-400">@RobsonDev</p>
+              </div>
+            </div>
+            <a href="https://x.com/RobsonDev" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#08080a] hover:bg-slate-200 transition-colors">
+              {{ 'SOCIAL_X_FOLLOW' | translate }}
+            </a>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-200">{{ 'SOCIAL_X_BIO' | translate }}</p>
+          <a href="https://x.com/RobsonDev" target="_blank" rel="noopener noreferrer"
+            class="mt-4 inline-flex text-xs font-semibold text-slate-400 hover:text-[#dfb15b] transition-colors">x.com/RobsonDev ↗</a>
+        </aside>
+      </section>
+    </article>
+
     <!-- Social Proof / Verifiable Numbers (E-E-A-T + CRO) -->
     <article>
       <section class="mb-20">
