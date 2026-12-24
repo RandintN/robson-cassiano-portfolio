@@ -1,0 +1,15 @@
+[Unit]
+Description=Gera e publica artigo diario do portfolio com base em palavras-chave
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__REPO_DIR__
+EnvironmentFile=-%h/.config/portfolio-daily-article/env
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env bun run automation/daily-article/daily-article.ts
+TimeoutStartSec=15min
+Nice=10
+StandardOutput=journal
+StandardError=journal

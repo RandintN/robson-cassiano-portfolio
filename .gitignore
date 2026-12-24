@@ -34,6 +34,7 @@ token.json
 .dev.vars.*
 .env
 .env.*
+!automation/daily-article/.env.example
 
 # Python build artifacts
 __pycache__/

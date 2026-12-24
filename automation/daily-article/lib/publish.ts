@@ -1,0 +1,181 @@
+import type { AppConfig } from '../config.ts';
+import type { Candidate } from './keywords.ts';
+
+export interface PublishInput {
+  config: AppConfig;
+  slug: string;
+  title: string;
+  candidate: Candidate;
+  today: string;
+  validationSummary: string;
+}
+
+export interface PublishResult {
+  mode: 'pr' | 'direct';
+  branch?: string;
+  url?: string;
+  commit: string;
+  files: string[];
+}
+
+function runCommand(
+  args: string[],
+  cwd: string,
+  allowFailure = false
+): { exitCode: number; stdout: string; stderr: string } {
+  const proc = Bun.spawnSync(args, {
+    cwd,
+    stdout: 'pipe',
+    stderr: 'pipe',
+    stdin: 'ignore',
+    env: process.env,
+  });
+  const result = {
+    exitCode: proc.exitCode,
+    stdout: proc.stdout.toString().trim(),
+    stderr: proc.stderr.toString().trim(),
+  };
+  if (!allowFailure && result.exitCode !== 0) {
+    throw new Error(
+      `comando falhou (${result.exitCode}): ${args.join(' ')}\n${result.stderr || result.stdout}`
+    );
+  }
+  return result;
+}
+
+export function gitStatusLines(repoDir: string): string[] {
+  const proc = Bun.spawnSync(['git', 'status', '--porcelain=v1', '--untracked-files=all'], {
+    cwd: repoDir,
+    stdout: 'pipe',
+    stderr: 'pipe',
+    stdin: 'ignore',
+    env: process.env,
+  });
+  if (proc.exitCode !== 0) {
+    throw new Error(`git status falhou: ${proc.stderr.toString().trim()}`);
+  }
+  return proc.stdout
+    .toString()
+    .split('\n')
+    .filter((line) => line.trim().length > 0);
+}
+
+export function ensureCleanWorktree(repoDir: string): void {
+  const lines = gitStatusLines(repoDir);
+  if (lines.length > 0) {
+    throw new Error(`Worktree sujo, abortando para não misturar mudanças:\n${lines.join('\n')}`);
+  }
+}
+
+const ALLOWED_CHANGE_PREFIXES = [
+  'content/articles/',
+  'src/assets/content/',
+];
+
+const ALLOWED_CHANGE_EXACT = new Set([
+  'sitemap.xml',
+  'index.md',
+  'index-en.md',
+  'llms.txt',
+  'llms-full.txt',
+]);
+
+function parsePorcelainPath(line: string): string {
+  let value = line.slice(3).trim();
+  if (value.includes(' -> ')) value = value.split(' -> ').pop()!.trim();
+  if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1);
+  return value;
+}
+
+export async function publishArticle(input: PublishInput): Promise<PublishResult> {
+  const { config, slug, title, candidate, today, validationSummary } = input;
+  const repoDir = config.repoDir;
+  const statusLines = gitStatusLines(repoDir);
+  if (statusLines.length === 0) {
+    throw new Error('Nenhuma alteração encontrada para publicar');
+  }
+
+  const allowedChanged = (file: string) =>
+    ALLOWED_CHANGE_EXACT.has(file) ||
+    ALLOWED_CHANGE_PREFIXES.some((prefix) => file.startsWith(prefix)) ||
+    file === `content/articles/${slug}.md` ||
+    file === `src/assets/images/og/${slug}.jpg`;
+
+  const files = statusLines.map(parsePorcelainPath);
+  for (const file of files) {
+    if (!allowedChanged(file)) {
+      throw new Error(`Arquivo inesperado alterado durante a geração: ${file}`);
+    }
+  }
+  if (!files.includes(`content/articles/${slug}.md`)) {
+    throw new Error(`Artigo novo não encontrado em content/articles/${slug}.md`);
+  }
+
+  const currentBranch = runCommand(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], repoDir).stdout;
+  if (config.publishMode === 'direct' && currentBranch !== 'master') {
+    throw new Error(`PUBLISH_MODE=direct exige checkout em master; atual: ${currentBranch}`);
+  }
+
+  const branch = config.publishMode === 'pr' ? `content/auto-article-${today}` : 'master';
+  if (config.publishMode === 'pr') {
+    const exists = runCommand(['git', 'rev-parse', '--verify', `refs/heads/${branch}`], repoDir, true);
+    if (exists.exitCode === 0) {
+      throw new Error(`Branch ${branch} já existe; remova antes de reexecutar`);
+    }
+    runCommand(['git', 'checkout', '-b', branch], repoDir);
+  }
+
+  runCommand(['git', 'add', '-A'], repoDir);
+  const staged = runCommand(['git', 'diff', '--cached', '--name-only'], repoDir)
+    .stdout.split('\n')
+    .filter(Boolean);
+  for (const file of staged) {
+    if (!allowedChanged(file)) {
+      runCommand(['git', 'reset'], repoDir, true);
+      throw new Error(`Arquivo fora da lista permitida ficou staged: ${file}`);
+    }
+  }
+
+  runCommand(['git', 'commit', '-m', `content(auto): ${title}`], repoDir);
+  const commit = runCommand(['git', 'rev-parse', '--short', 'HEAD'], repoDir).stdout;
+
+  if (config.publishMode === 'pr') {
+    runCommand(['git', 'push', '-u', config.gitRemote, branch], repoDir);
+    const prBody = [
+      '## Artigo automático',
+      '',
+      `- Consulta alvo: ${candidate.query}`,
+      `- Volume mensal médio: ${candidate.volume}`,
+      `- Search Console: ${candidate.impressions} impressões, ${candidate.clicks} cliques, posição ${candidate.position.toFixed(1)}`,
+      `- Pontuação: ${candidate.score}`,
+      `- Slug: ${slug}`,
+      `- Data: ${today}`,
+      '',
+      '## Validação',
+      '',
+      validationSummary,
+      '',
+      'Revise copy, fontes e dados proprietários antes do merge.',
+    ].join('\n');
+    const pr = runCommand(
+      [
+        config.ghBin,
+        'pr',
+        'create',
+        '--base',
+        'master',
+        '--head',
+        branch,
+        '--title',
+        `content(auto): ${title}`,
+        '--body',
+        prBody,
+      ],
+      repoDir
+    );
+    return { mode: 'pr', branch, url: pr.stdout.split('\n').pop()?.trim(), commit, files: staged };
+  }
+
+  runCommand(['git', 'push', config.gitRemote, 'master'], repoDir);
+  return { mode: 'direct', branch: 'master', commit, files: staged };
+}

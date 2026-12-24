@@ -24,6 +24,8 @@
     "pages:dev": "bunx wrangler pages dev dist",
     "yt:transcript": "bun run scripts/fetch-youtube-transcript.ts",
     "auto:publish": "bun run scripts/auto-publish.ts",
+    "keywords:research": "bun run automation/daily-article/keyword-research.ts",
+    "article:daily": "bun run automation/daily-article/daily-article.ts",
     "preview": "bunx ng serve --configuration=production"
   },
   "dependencies": {
