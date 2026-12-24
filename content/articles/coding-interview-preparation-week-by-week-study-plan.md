@@ -3,12 +3,12 @@ title: "Coding Interview Prep: A 7-Week Study Plan for US Tech"
 slug: "coding-interview-preparation-week-by-week-study-plan"
 date: "2026-08-29"
 author: "Robson Cassiano"
-updated: "2026-09-12"
+updated: "2026-12-24"
 category: "Carreira & Engenharia"
 lang: "en"
-readTime: "12 min de leitura"
-tags: ["Coding Interview", "LeetCode", "Algorithm Patterns", "System Design", "Behavioral Interview", "US Tech Jobs", "Dev na Gringa"]
-summary: "A structured week-by-week plan for US tech coding interviews: core algorithm patterns, dynamic programming triage and readiness checkpoints."
+readTime: "14 min de leitura"
+tags: ["Coding Interview", "LeetCode", "Algorithm Patterns", "System Design", "Behavioral Interview", "US Tech Jobs", "Dev na Gringa", "Coding Interview Prep"]
+summary: "A practical coding interview prep guide for US tech: 1-week triage, 7-week study plan, core algorithm patterns, system design and behavioral readiness."
 coverImage: "assets/images/coding-interview-preparation-roadmap.webp"
 canonicalUrl: "https://eu.robsoncassiano.software/artigos/coding-interview-preparation-week-by-week-study-plan/"
 preSoldTarget: "mentoria"
@@ -18,7 +18,7 @@ preSoldTarget: "mentoria"
 
 ![Your 7-Week Interview Prep Roadmap: From Foundations to Acing US Tech Loops](/assets/images/coding-interview-preparation-roadmap.webp)
 
-Most developers preparing for US tech interviews don't fail because they lack ability. They fail because their **coding interview preparation has no structure**. 
+Most developers preparing for US tech interviews have the technical ability. Their **coding interview preparation has no structure**.
 
 They grind random problems on LeetCode for weeks, burn out on advanced topics that rarely appear in actual loops, and walk into the interview room completely unprepared for system design or behavioral rounds. The result: rejection letters that feel deeply unfair, because the underlying technical knowledge was there all along.
 
@@ -43,7 +43,11 @@ They grind random problems on LeetCode for weeks, burn out on advanced topics th
 
 This article gives you a concrete framework for coding interview preparation: **what to study, when to study it, which resources to trust, and how to know when you're actually ready**. 
 
-Whether you have one week, four weeks, or eight weeks, you will leave with a clear plan you can execute today. If you're a Brazilian developer targeting US tech companies specifically, programs like [Dev na Gringa Training](https://treinamento.robsoncassiano.software/) build exactly this kind of structured interview coaching into their mentorship track, eliminating the guesswork of piecing together a study plan from scratch.
+Whether you have one week, four weeks, or seven weeks, you will leave with a clear plan you can execute today. If you're a Brazilian developer targeting US tech companies specifically, programs like [Dev na Gringa Training](https://treinamento.robsoncassiano.software/) build exactly this kind of structured interview coaching into their mentorship track, eliminating the guesswork of piecing together a study plan from scratch.
+
+## Quick answer
+
+Most candidates need 6 to 8 weeks of structured preparation. If your interview is in one week, use the 1-week triage plan: focus on the highest-yield patterns, run timed mocks, and prepare your behavioral stories. If you have four to seven weeks, follow the pattern-first sequence below and save the final week for mocks and review.
 
 ---
 
@@ -55,11 +59,11 @@ Before you build a prep plan, you must understand what you are optimizing for. U
 
 Most US tech companies run a standardized sequence:
 
-1. **Recruiter Phone Screen (20–30 min):** High-level career overview, visa/contracting status (W2 or B2B/PJ), salary expectations, and communication baseline.
-2. **Online Assessment / OA (60–90 min):** Automated algorithm test, typically hosted on **CodeSignal**, **HackerRank**, or **Karat**.
-3. **Technical Coding Rounds (2 to 3 sessions, 45–60 min each):** Live pair programming on CoderPad or a shared editor solving data structure and algorithm problems with an engineer.
-4. **System Design Session (45–60 min):** Architecture discussion where you clarify requirements, sketch high-level designs, scale bottlenecks, and deep-dive into critical components (databases, caches, message queues). At companies like Amazon, expect Leadership Principles to be tested inside this conversation.
-5. **Behavioral Round (45–60 min):** Deep-dive into past leadership, conflict resolution, ownership, and engineering trade-offs using the STAR framework.
+1. **Recruiter Phone Screen (20 to 30 min):** High-level career overview, visa/contracting status (W2 or B2B/PJ), salary expectations, and communication baseline.
+2. **OA (Online Assessment, automated coding test) (60 to 90 min):** Automated algorithm test, typically hosted on **CodeSignal**, **HackerRank**, or **Karat**.
+3. **Technical Coding Rounds (2 to 3 sessions, 45 to 60 min each):** Live pair programming on CoderPad or a shared editor solving data structure and algorithm problems with an engineer.
+4. **System Design Session (45 to 60 min):** Architecture discussion where you clarify requirements, sketch high-level designs, scale bottlenecks, and deep-dive into critical components (databases, caches, message queues). At companies like Amazon, expect Leadership Principles to be tested inside this conversation.
+5. **Behavioral Round (45 to 60 min):** Deep-dive into past leadership, conflict resolution, ownership, and engineering trade-offs using the STAR (Situation, Task, Action, Result) framework.
 
 ```
 +-------------------------------------------------------------------------+
@@ -80,7 +84,7 @@ Most US tech companies run a standardized sequence:
 |  [ Behavioral Round ] ──────────► STAR Format & Leadership Principles   |
 |          │                                                              |
 |          ▼                                                              |
-|  [ Formal Offer / Contract ] ───► $5k–$10k+/mo ($60k–$120k+/yr)         |
+|  [ Formal Offer / Contract ] ───► $5k to $10k+/mo ($60k to $120k+/yr)   |
 +-------------------------------------------------------------------------+
 ```
 
@@ -99,12 +103,12 @@ US interviewers score candidates on four distinct pillars:
 
 The behavioral round is the most underestimated component of the loop for developers outside the United States. US companies evaluate cultural fit and seniority through structured behavioral frameworks, most commonly the **STAR format**:
 
-- **Situation:** Set the context and business environment briefly (15–20% of time).
+- **Situation:** Set the context and business environment briefly (15 to 20% of time).
 - **Task:** What was your specific responsibility or problem statement?
 - **Action:** What technical or leadership initiatives did *you* personally drive? (60% of time).
 - **Result:** Measurable business impact (e.g., latency dropped by 40%, revenue increased by $1.2M, team delivery velocity doubled).
 
-The most frequent questions center on teamwork, handling disagreements with product managers or senior architects, managing technical debt, and ownership during production outages. Behavioral prep deserves dedicated time in your calendar, not a rushed review the night before.
+The most frequent questions center on teamwork, handling disagreements with product managers or senior architects, managing technical debt, and ownership during production outages. Behavioral prep deserves dedicated time in your calendar. A rushed review the night before is not enough.
 
 ---
 
@@ -153,7 +157,7 @@ If you solve nothing else first, master these ten foundational problems. They co
 
 ### Algorithm Patterns That Appear in Almost Every Interview
 
-Interviewers reuse a small set of patterns rather than inventing novel problems. Your goal is not to memorize solutions; it is to **recognize which pattern a problem triggers within the first 60 seconds of reading it**:
+Interviewers reuse a small set of patterns rather than inventing novel problems. Your goal is to **recognize which pattern a problem triggers within the first 60 seconds of reading it**. Memorizing solutions helps less than pattern recognition:
 
 - **Two Pointers:** Converging from opposite ends of a sorted array or maintaining fast/slow pointers.
 - **Sliding Window:** Finding subarrays/substrings satisfying a specific condition without recalculating from scratch.
@@ -176,7 +180,7 @@ Spending three weeks on advanced 2D DP, multi-dimensional grid games, or bitmask
 
 ---
 
-## Coding Interview Preparation Study Schedule: 1-Week, 4-Week, and 8-Week Plans
+## Coding Interview Preparation Study Schedule: 1-Week, 4-Week, and 7-Week Plans
 
 The right schedule depends on your available timeline. Each plan follows the same core principle: **prioritize pattern recognition over raw volume, and finish with timed repetition and mock interviews.**
 
@@ -190,8 +194,8 @@ The right schedule depends on your available timeline. Each plan follows the sam
 | 4-WEEK PATTERN-FIRST:                                                   |
 | W1: Linear & Hash  ──► W2: Trees & Graphs ──► W3: DP ──► W4: Mocks       |
 +-------------------------------------------------------------------------+
-| 8-WEEK LAYERED DEEP DIVE:                                               |
-| W1-2: Foundations  ──► W3-4: Trees/Graphs ──► W5-6: DP ──► W7-8: Mocks   |
+| 7-WEEK LAYERED DEEP DIVE:                                               |
+| W1-2: Foundations  ──► W3-4: Trees/Graphs ──► W5-6: DP ──► W7: Mocks     |
 +-------------------------------------------------------------------------+
 ```
 
@@ -210,20 +214,20 @@ When an interview is scheduled in 7 days, there is no time for exhaustive explor
 
 The 4-week timeline is ideal for candidates actively applying or scheduling loops 30 days out.
 
-- **Week 1 (Linear Patterns):** Arrays, strings, two pointers, sliding window, and hash tables. Target 12–15 problems.
+- **Week 1 (Linear Patterns):** Arrays, strings, two pointers, sliding window, and hash tables. Target 12 to 15 problems.
 - **Week 2 (Non-Linear Structures):** Binary trees, binary search trees (BST), grid DFS/BFS, and basic graph traversal.
 - **Week 3 (Recursion, Backtracking & 1D DP):** Permutations, subsets, 1D DP memoization and tabulation.
 - **Week 4 (Timed Mocks & Behavioral Polish):** Full timed simulations on CoderPad, system design sketches, and STAR story rehearsals.
 
 #### The Weekly Operating Rhythm:
-- **Monday–Thursday:** Pattern drilling (2 to 4 problems per day, max 30 min per problem).
+- **Monday to Thursday:** Pattern drilling (2 to 4 problems per day, max 30 min per problem).
 - **Friday:** Mistake review and re-solving previously failed problems without hints.
 - **Saturday:** Full timed mock interview under pressure.
 - **Sunday:** Light planning and behavioral storytelling prep.
 
-### The 8-Week Layered Approach (For Comprehensive Mastery)
+### The 7-Week Layered Approach (For Comprehensive Mastery)
 
-For engineers preparing for senior roles at top US tech firms, the 8-week plan builds deep structural intuition:
+For engineers preparing for senior roles at top US tech firms, the 7-week plan builds deep structural intuition:
 
 - **Week 1:** Setup, diagnostic test, and Big-O foundational review.
 - **Week 2:** Arrays, strings, two pointers, and sliding window patterns.
@@ -231,17 +235,16 @@ For engineers preparing for senior roles at top US tech firms, the 8-week plan b
 - **Week 4:** Trees, tree recursion, and BFS level order processing.
 - **Week 5:** Graphs, topological sorting, connected components, and Union-Find basics.
 - **Week 6:** Backtracking, 1D dynamic programming, and heaps (top K elements).
-- **Week 7:** Full mixed-pattern mock interviews and system design fundamentals (caching, load balancing, sharding).
-- **Week 8:** Speed runs, final mistake review, and behavioral STAR calibration.
+- **Week 7:** Full mixed-pattern mock interviews, system design fundamentals (caching, load balancing, sharding), speed runs, final mistake review, and behavioral calibration.
 
 ```
 +-----------------------------------------------------------------------+
-|                 RECOMMENDED TIME ALLOCATION (8-WEEK)                  |
+|                 RECOMMENDED TIME ALLOCATION (7-WEEK)                  |
 +-----------------------------------------------------------------------+
-|  Problem Solving & Pattern Drilling:   40% – 50%                     |
-|  Theory & Complexity Analysis:         20% – 25%                     |
-|  Live Mock Interviews:                 15% – 20%                     |
-|  Behavioral & STAR Preparation:        10% – 15%                     |
+|  Problem Solving & Pattern Drilling:   40% to 50%                    |
+|  Theory & Complexity Analysis:         20% to 25%                    |
+|  Live Mock Interviews:                 15% to 20%                    |
+|  Behavioral & STAR Preparation:        10% to 15%                    |
 +-----------------------------------------------------------------------+
 ```
 
@@ -273,16 +276,16 @@ A curated, deliberate stack consistently outperforms bouncing between dozens of 
 
 ## How to Know You're Ready & The Final Week Protocol
 
-Readiness is not a subjective feeling—it is a verifiable set of operational milestones.
+Readiness is a verifiable set of operational milestones.
 
 ```
 +-----------------------------------------------------------------------+
 |                      READINESS SCORECARD CHECKLIST                    |
 +-----------------------------------------------------------------------+
-| [ ] Solve LeetCode Medium problems in 25–30 minutes without hints     |
+| [ ] Solve LeetCode Medium problems in 25 to 30 minutes without hints  |
 | [ ] Derive Big-O time and space complexity automatically and fluently |
 | [ ] Complete at least 2 mock interviews with positive feedback        |
-| [ ] Have 3–5 verified STAR behavioral stories ready to articulate     |
+| [ ] Have 3 to 5 verified STAR behavioral stories ready to articulate  |
 | [ ] Walk through an end-to-end System Design architecture cleanly     |
 +-----------------------------------------------------------------------+
 ```
@@ -304,9 +307,33 @@ In the final 7 days before your interview:
 
 ---
 
+## Frequently asked questions
+
+### How long does coding interview preparation take?
+
+Most candidates need 6 to 8 weeks of structured preparation, or 150 to 300 focused hours. If you already solve medium problems comfortably, 4 weeks can be enough. The article includes 1-week, 4-week, and 7-week plans.
+
+### How do I prepare for a coding interview in one week?
+
+Use the 1-week triage plan. Cover the highest-yield patterns, run timed mocks, and prepare your behavioral stories. Avoid new topics in the final days. The 1-week section has the daily sequence.
+
+### What should I study first for coding interviews?
+
+Arrays, strings, hash maps, two pointers, sliding window, stacks, queues, binary search, trees, graphs, and dynamic programming basics. The algorithm patterns section lists the high-yield order.
+
+### Is 7 weeks enough for coding interview preparation?
+
+For candidates with working knowledge of data structures, yes. The 7-week plan allocates 150 to 300 focused hours. If your loop is sooner, use the 1-week or 4-week plan.
+
+### Should I spend all my time on LeetCode?
+
+Use LeetCode for pattern practice and volume. Reserve time for mocks, system design, and behavioral stories. A large problem count without structured review does not replace practice under interview conditions.
+
+---
+
 ## Start With the Right Plan, Not Just More Problems
 
-Effective coding interview preparation requires structure, disciplined time management, and milestone tracking. Pick your timeline today (1-week, 4-week, or 8-week), commit to your first pattern session, and practice articulating your engineering decisions out loud.
+Effective coding interview preparation requires structure, disciplined time management, and milestone tracking. Pick your timeline today (1-week, 4-week, or 7-week), commit to your first pattern session, and practice articulating your engineering decisions out loud.
 
 If you want a proven roadmap with personalized mentorship, live mock interviews, and technical English coaching tailored for international developers, explore the [Dev na Gringa Training](https://treinamento.robsoncassiano.software/) track.
 

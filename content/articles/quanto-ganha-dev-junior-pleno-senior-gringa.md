@@ -2,11 +2,12 @@
 title: "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje"
 slug: "quanto-ganha-dev-junior-pleno-senior-gringa"
 date: "2026-09-27"
+updated: "2026-12-24"
 author: "Robson Cassiano"
 category: "Carreira Internacional"
-readTime: "8 min de leitura"
-tags: ["Dev na Gringa", "Salários Tech", "Carreira Internacional", "Glassdoor", "Trabalho Remoto", "Dólar"]
-summary: "Faixas salariais reais para desenvolvedores júnior, pleno e sênior nos EUA e exterior com base no Glassdoor e contratos remotos B2B direto do Brasil."
+readTime: "10 min de leitura"
+tags: ["Dev na Gringa", "Salários Tech", "Carreira Internacional", "Glassdoor", "Trabalho Remoto", "Dólar", "Salário Líquido PJ"]
+summary: "Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora."
 coverImage: "assets/images/robson-cassiano-mentor.jpg"
 canonicalUrl: "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/"
 preSoldTarget: "mentoria"
@@ -71,6 +72,19 @@ Uma dúvida comum em pesquisas salariais diz respeito ao regime de contratação
 
 No Brasil, o desenvolvedor formaliza uma empresa (PJ) e enquadra seus rendimentos no Simples Nacional. Com a utilização do benefício do Fator R (distribuição equilibrada de pró-labore e dividendos) somada às isenções de PIS e COFINS aplicadas à exportação de serviços, a alíquota tributária efetiva final costuma situar-se na faixa de 6% a 10%, preservando a maior parte do rendimento bruto líquido.
 
+## Salário líquido PJ: quanto sobra de um contrato em dólar
+
+O parágrafo anterior resume a tributação. Na prática, o salário líquido de um contrato de pessoa jurídica é o valor que permanece depois do Simples Nacional, da contribuição previdenciária sobre o pró-labore e dos custos contábeis. Em um contrato de US$ 5.000 por mês, com câmbio de R$ 5,20, a receita bruta fica em R$ 26.000. Com alíquota efetiva entre 6% e 10%, o valor após o Simples Nacional fica entre R$ 23.400 e R$ 24.440. Desse valor ainda saem a contribuição previdenciária e os custos contábeis.
+
+O resultado depende de quatro variáveis:
+
+- **Câmbio:** o dólar entra no Brasil pelo valor da transferência. Uma variação de 10% no câmbio muda o líquido na mesma proporção.
+- **Alíquota efetiva:** o Simples Nacional e o Fator R definem o percentual. A faixa de 6% a 10% vale para serviços de tecnologia com folha enquadrada no Fator R e receita de exportação.
+- **Pró-labore e dividendos:** a retirada de pró-labore gera contribuição previdenciária. A distribuição de dividendos segue regras próprias e deve respeitar a contabilidade da empresa.
+- **Custos contábeis:** contador, emissão de nota e manutenção da empresa entram no cálculo do que sobra.
+
+Para simular o seu contrato, use a [calculadora de salário dev na gringa](https://calculadora.robsoncassiano.software/). O resultado é uma estimativa. A alíquota e os custos variam por regime, município e estrutura da empresa. Confirme os números com o seu contador.
+
 ## Perguntas frequentes sobre remuneração na gringa
 
 ### Qual o salário de um desenvolvedor pleno nos EUA?
@@ -81,6 +95,10 @@ Para contratações remotas fora dos EUA, a remuneração de desenvolvedores jú
 
 ### Como um brasileiro consegue emprego nos EUA morando no Brasil?
 O processo seletivo é 100% online. Envolve otimização do perfil no LinkedIn em língua inglesa, formatação de currículo compatível com sistemas ATS (Greenhouse, Workable, Lever), resolução de desafios de código (Live Coding e System Design) e alinhamento comportamental em entrevistas técnicas. O vínculo é estabelecido via contrato comercial internacional PJ com assinatura do formulário fiscal W-8BEN.
+
+### Quanto sobra de um contrato PJ em dólar?
+
+Depende do câmbio, da alíquota efetiva e dos custos. Em um contrato de US$ 5.000 com câmbio de R$ 5,20 e alíquota de 6% a 10%, o valor após o Simples Nacional fica entre R$ 23.400 e R$ 24.440. A contribuição previdenciária e os custos contábeis reduzem o valor final. Use a [calculadora de salário dev na gringa](https://calculadora.robsoncassiano.software/) para simular o seu caso.
 
 ---
 
