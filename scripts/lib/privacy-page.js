@@ -32,13 +32,13 @@ const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-export const PRIVACY_UPDATED = '2026-09-12';
+export const PRIVACY_UPDATED = '2026-12-23';
 
 export function buildPrivacyPage({ stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/privacidade/';
-  const title = 'Política de Privacidade e LGPD do Site | Robson Cassiano';
+  const title = 'Política de Privacidade, LGPD e Dados do Google | Robson Cassiano';
   const description =
-    'Como os dados de contato enviados pelo formulário deste site são coletados, usados, armazenados e eliminados, conforme a LGPD (Lei 13.709/2018).';
+    'Como o site e a ferramenta interna de conteúdo tratam dados de contato e dados do Google Search Console e do Google Ads, conforme a LGPD (Lei 13.709/2018).';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -156,8 +156,9 @@ ${JSON.stringify(jsonLd, null, 2)}
 
     <p class="pv-lead">
       Esta política descreve como os dados enviados pelo formulário de inscrição deste site
-      (eu.robsoncassiano.software) são coletados, usados, armazenados e eliminados, em conformidade
-      com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+      (eu.robsoncassiano.software) e os dados acessados pela ferramenta interna de pesquisa de
+      conteúdo nos serviços do Google são coletados, usados, armazenados e eliminados, em
+      conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
     </p>
 
     <h2>1. Quem é o controlador</h2>
@@ -233,24 +234,62 @@ ${JSON.stringify(jsonLd, null, 2)}
       </tbody>
     </table>
 
-    <h2>6. Com quem os dados são compartilhados</h2>
+    <h2>6. Dados do Google Search Console e do Google Ads</h2>
+    <p>
+      A ferramenta interna de pesquisa de conteúdo usa OAuth (Open Authorization, autorização
+      delegada) para acessar, com a autorização do controlador, dados do Google Search Console e do
+      Google Ads por meio das APIs (Application Programming Interfaces, interfaces de programação de
+      aplicações) do Google. O acesso é concedido pela própria conta do controlador e pode ser
+      revogado a qualquer momento em
+      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Permissões da conta Google</a>.
+    </p>
+    <p>
+      A ferramenta lê dados de desempenho orgânico do site, como consultas, páginas, impressões,
+      cliques, posição média, país, dispositivo, tipo de busca e desempenho em recursos generativos.
+      Também pode ler dados de palavras-chave e anúncios, como ideias de palavras-chave, volume de
+      busca, concorrência, faixas de lance e previsões. O uso é restrito à análise de intenção de
+      busca, ao planejamento e à melhoria de conteúdo do blog.
+    </p>
+    <p>
+      Os dados das APIs do Google são acessados por uma ferramenta local, executada na máquina do
+      controlador. Tokens de acesso e de atualização ficam no chaveiro do sistema operacional. Dados
+      derivados podem ficar em cache local e em registros de auditoria. Esses dados não são
+      armazenados na infraestrutura da Cloudflare que hospeda o site.
+    </p>
+    <p>
+      Os dados das APIs do Google não são vendidos, alugados nem compartilhados para publicidade.
+      O controlador não os usa para perfilamento comportamental nem para treinar modelos de
+      inteligência artificial. Parte do processamento pode ocorrer em ferramentas de análise e
+      geração de conteúdo, incluindo agentes de inteligência artificial, exclusivamente para as
+      finalidades descritas nesta política. Artigos publicados podem sintetizar métricas agregadas;
+      dados brutos da conta não são publicados.
+    </p>
+    <p>
+      O tratamento segue a
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+      incluindo a limitação de uso. A ferramenta é de uso interno do controlador e não é oferecida
+      como serviço a terceiros. Pedidos de acesso, correção ou eliminação podem ser feitos pelo canal
+      indicado no item 13.
+    </p>
+
+    <h2>7. Com quem os dados são compartilhados</h2>
     <p>
       Não vendemos, alugamos nem cedemos os seus dados. Eles são acessíveis apenas a
       <strong>operadores</strong> estritamente necessários à prestação do serviço:
     </p>
     <ul>
-      <li><strong>Cloudflare, Inc.</strong> — hospedagem do site, banco de dados (D1), proteção anti-robô (Turnstile), métricas agregadas e envio dos e-mails.</li>
-      <li><strong>Google LLC</strong> — entrega das fontes tipográficas utilizadas na interface.</li>
+      <li><strong>Cloudflare, Inc.</strong>: hospedagem do site, banco de dados (D1), proteção anti-robô (Turnstile), métricas agregadas e envio dos e-mails.</li>
+      <li><strong>Google LLC</strong>: entrega das fontes tipográficas utilizadas na interface.</li>
     </ul>
     <p>
       Dados também podem ser divulgados se houver obrigação legal ou ordem de autoridade competente.
     </p>
 
-    <h2>7. Por quanto tempo os dados são mantidos</h2>
+    <h2>8. Por quanto tempo os dados são mantidos</h2>
     <p>
       Enquanto a inscrição estiver ativa e você desejar receber os conteúdos. Ao se descadastrar, o
       registro é <strong>marcado como inativo</strong> e todos os envios são interrompidos
-      imediatamente — a marcação é mantida justamente para garantir que nenhuma nova mensagem seja
+      imediatamente. A marcação é mantida justamente para garantir que nenhuma nova mensagem seja
       enviada. Você pode solicitar a <strong>eliminação definitiva</strong> do registro a qualquer
       momento pelo canal do item 1, e ela será executada sem custo.
     </p>
@@ -259,7 +298,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       para fins de auditoria e de comprovação de conformidade.
     </p>
 
-    <h2>8. Seus direitos</h2>
+    <h2>9. Seus direitos</h2>
     <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
     <ul>
       <li>Confirmação da existência de tratamento e acesso aos dados.</li>
@@ -276,7 +315,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       A resposta é enviada em até 15 dias.
     </p>
 
-    <h2>9. Como se descadastrar</h2>
+    <h2>10. Como se descadastrar</h2>
     <p>
       Todo e-mail enviado contém um link de <strong>descadastro em um clique</strong>, compatível com
       o padrão <code>RFC 8058</code> (o botão nativo "Cancelar inscrição" dos principais provedores).
@@ -287,7 +326,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="mailto:contato@robsoncassiano.software">contato@robsoncassiano.software</a>.
     </p>
 
-    <h2>10. Segurança</h2>
+    <h2>11. Segurança</h2>
     <p>
       O site opera integralmente sobre HTTPS. O formulário de inscrição é protegido por
       <strong>Cloudflare Turnstile</strong> e por <strong>limitação de taxa</strong> por origem, e os
@@ -295,14 +334,14 @@ ${JSON.stringify(jsonLd, null, 2)}
       O acesso ao banco de dados é restrito ao próprio serviço.
     </p>
 
-    <h2>11. Alterações desta política</h2>
+    <h2>12. Alterações desta política</h2>
     <p>
       Esta política pode ser atualizada para refletir mudanças no serviço ou na legislação. A data de
       última atualização é sempre exibida no topo desta página. Alterações materiais que afetem os
       seus direitos serão comunicadas por e-mail aos inscritos ativos.
     </p>
 
-    <h2>12. Contato</h2>
+    <h2>13. Contato</h2>
     <p>
       Dúvidas, solicitações ou reclamações sobre privacidade e proteção de dados:
       <a href="mailto:contato@robsoncassiano.software">contato@robsoncassiano.software</a>.
