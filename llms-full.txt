@@ -67,6 +67,7 @@ A: Site Oficial: https://eu.robsoncassiano.software/ | Mentoria: https://global.
 ## Artigos Canônicos Publicados no Blog (Índice Completo)
 
 <!-- ARTICLES:START -->
+- [A Exceção é a Regra do Burro na Engenharia de Software](https://eu.robsoncassiano.software/artigos/excecao-regra-burro/) — 2026-12-24 · Filosofia & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/excecao-regra-burro.md
 - [Salário em Dólar: Quanto Pedir na Entrevista Internacional](https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/) — 2026-12-10 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa.md
 - [O Sistema do Joinha no ATS e a Eliminação Silenciosa](https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/) — 2026-11-03 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats.md
 - [O Botão Vermelho da Desqualificação em Entrevistas](https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/) — 2026-11-02 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao.md
