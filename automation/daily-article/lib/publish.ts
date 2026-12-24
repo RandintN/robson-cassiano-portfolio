@@ -60,6 +60,49 @@ export function gitStatusLines(repoDir: string): string[] {
     .filter((line) => line.trim().length > 0);
 }
 
+export function getCurrentBranch(repoDir: string): string {
+  return runCommand(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], repoDir).stdout;
+}
+
+/**
+ * Volta o clone para master quando estiver em uma branch de artigo automático
+ * e o worktree estiver limpo. Retorna a branch final.
+ */
+export function returnToMaster(repoDir: string): string {
+  const branch = getCurrentBranch(repoDir);
+  if (branch === 'master') return branch;
+  if (!branch.startsWith('content/auto-article-')) return branch;
+  if (gitStatusLines(repoDir).length > 0) return branch;
+  runCommand(['git', 'checkout', 'master'], repoDir);
+  return 'master';
+}
+
+/**
+ * Coloca o clone em master atualizado com <remote>/master antes de gerar o artigo.
+ * Aceita master ou uma branch content/auto-article-* anterior como ponto de partida.
+ */
+export function syncMaster(repoDir: string, remote: string): void {
+  ensureCleanWorktree(repoDir);
+  const branch = getCurrentBranch(repoDir);
+  if (branch !== 'master') {
+    if (!branch.startsWith('content/auto-article-')) {
+      throw new Error('Checkout em ' + branch + '; a rotina exige master ou uma branch content/auto-article-*');
+    }
+    runCommand(['git', 'checkout', 'master'], repoDir);
+  }
+  runCommand(['git', 'fetch', remote, 'master'], repoDir);
+  runCommand(['git', 'merge', '--ff-only', remote + '/master'], repoDir);
+}
+
+/** Verdadeiro quando a branch do dia já tem commit à frente de master. */
+export function autoBranchHasCommits(repoDir: string, today: string): boolean {
+  const branch = 'content/auto-article-' + today;
+  const exists = runCommand(['git', 'rev-parse', '--verify', '--quiet', 'refs/heads/' + branch], repoDir, true);
+  if (exists.exitCode !== 0) return false;
+  const count = runCommand(['git', 'rev-list', '--count', 'master..' + branch], repoDir).stdout;
+  return Number(count) > 0;
+}
+
 export function ensureCleanWorktree(repoDir: string): void {
   const lines = gitStatusLines(repoDir);
   if (lines.length > 0) {
@@ -118,9 +161,15 @@ export async function publishArticle(input: PublishInput): Promise<PublishResult
 
   const branch = config.publishMode === 'pr' ? `content/auto-article-${today}` : 'master';
   if (config.publishMode === 'pr') {
-    const exists = runCommand(['git', 'rev-parse', '--verify', `refs/heads/${branch}`], repoDir, true);
+    if (getCurrentBranch(repoDir) !== 'master') {
+      throw new Error(`PUBLISH_MODE=pr exige partir de master; atual: ${getCurrentBranch(repoDir)}`);
+    }
+    const exists = runCommand(['git', 'rev-parse', '--verify', '--quiet', `refs/heads/${branch}`], repoDir, true);
     if (exists.exitCode === 0) {
-      throw new Error(`Branch ${branch} já existe; remova antes de reexecutar`);
+      if (autoBranchHasCommits(repoDir, today)) {
+        throw new Error(`Branch ${branch} já existe com commits; remova antes de reexecutar`);
+      }
+      runCommand(['git', 'branch', '-D', branch], repoDir);
     }
     runCommand(['git', 'checkout', '-b', branch], repoDir);
   }
@@ -140,6 +189,23 @@ export async function publishArticle(input: PublishInput): Promise<PublishResult
   const commit = runCommand(['git', 'rev-parse', '--short', 'HEAD'], repoDir).stdout;
 
   if (config.publishMode === 'pr') {
+    try {
+      return publishPullRequest({ config, slug, title, candidate, today, validationSummary, branch, commit, staged });
+    } finally {
+      returnToMaster(repoDir);
+    }
+  }
+
+  runCommand(['git', 'push', config.gitRemote, 'master'], repoDir);
+  return { mode: 'direct', branch: 'master', commit, files: staged };
+}
+
+function publishPullRequest(
+  input: PublishInput & { branch: string; commit: string; staged: string[] }
+): PublishResult {
+  const { config, slug, title, candidate, today, validationSummary, branch, commit, staged } = input;
+  const repoDir = config.repoDir;
+  {
     runCommand(['git', 'push', '-u', config.gitRemote, branch], repoDir);
     const prBody = [
       '## Artigo automático',
@@ -175,7 +241,4 @@ export async function publishArticle(input: PublishInput): Promise<PublishResult
     );
     return { mode: 'pr', branch, url: pr.stdout.split('\n').pop()?.trim(), commit, files: staged };
   }
-
-  runCommand(['git', 'push', config.gitRemote, 'master'], repoDir);
-  return { mode: 'direct', branch: 'master', commit, files: staged };
 }

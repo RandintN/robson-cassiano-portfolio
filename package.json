@@ -7,7 +7,7 @@
     "bun": ">=1.5.0"
   },
   "scripts": {
-    "build:css": "bunx @tailwindcss/cli -i src/styles.css -o src/assets/css/styles.css --minify",
+    "build:css": "bunx tailwindcss -i src/styles.css -o src/assets/css/styles.css --minify",
     "dev": "bun run build:css && bunx ng serve",
     "sync": "bun scripts/sync-content.js",
     "db:migrate": "cf d1 migrations apply 0bfffdf2-cba9-4abb-90e4-72325fb1b640",

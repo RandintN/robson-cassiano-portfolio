@@ -18,7 +18,13 @@ import {
   generateArticleForCandidate,
   type GeneratedArticle,
 } from './lib/generate.ts';
-import { ensureCleanWorktree, publishArticle } from './lib/publish.ts';
+import {
+  autoBranchHasCommits,
+  ensureCleanWorktree,
+  publishArticle,
+  returnToMaster,
+  syncMaster,
+} from './lib/publish.ts';
 import {
   acquireLock,
   appendHistory,
@@ -143,7 +149,12 @@ async function main(): Promise<void> {
 
   const release = acquireLock(config.stateDir);
   try {
-    const articles = loadExistingArticles(config.repoDir);
+    if (!dryRun) {
+      ensureCleanWorktree(config.repoDir);
+      returnToMaster(config.repoDir);
+    }
+
+    let articles = loadExistingArticles(config.repoDir);
     const todayArticles = findTodayArticles(articles, today);
     if (todayArticles.length > 0) {
       console.log(`[daily] já existe artigo com data ${today}: ${todayArticles[0].slug}`);
@@ -154,6 +165,17 @@ async function main(): Promise<void> {
     if (history.some((entry) => entry.date === today)) {
       console.log(`[daily] histórico já registra execução em ${today}; nada a fazer`);
       return;
+    }
+
+    if (!dryRun && autoBranchHasCommits(config.repoDir, today)) {
+      console.log(`[daily] branch content/auto-article-${today} já tem commit; nada a fazer`);
+      return;
+    }
+
+    if (!dryRun) {
+      syncMaster(config.repoDir, config.gitRemote);
+      console.log(`[daily] master atualizado com ${config.gitRemote}/master`);
+      articles = loadExistingArticles(config.repoDir);
     }
 
     const historyNormalized = new Set(history.map((entry) => normalizeText(entry.query)));
@@ -273,6 +295,14 @@ async function main(): Promise<void> {
       `[daily] publicado (${result.mode}): ${result.url ?? result.branch} commit=${result.commit}`
     );
   } finally {
+    if (!dryRun) {
+      try {
+        const branch = returnToMaster(config.repoDir);
+        if (branch !== 'master') console.warn('[daily] aviso: clone permanece em ' + branch);
+      } catch (error) {
+        console.warn('[daily] aviso: falha ao voltar para master: ' + (error instanceof Error ? error.message : String(error)));
+      }
+    }
     release();
   }
 }
