@@ -67,6 +67,7 @@ A: Site Oficial: https://eu.robsoncassiano.software/ | Mentoria: https://global.
 ## Artigos Canônicos Publicados no Blog (Índice Completo)
 
 <!-- ARTICLES:START -->
+- [System Design na Entrevista Internacional: Guia e Template](https://eu.robsoncassiano.software/artigos/system-design-entrevista/) — 2026-12-24 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/system-design-entrevista.md
 - [Salário em Dólar: Quanto Pedir na Entrevista Internacional](https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/) — 2026-12-10 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa.md
 - [O Sistema do Joinha no ATS e a Eliminação Silenciosa](https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/) — 2026-11-03 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats.md
 - [O Botão Vermelho da Desqualificação em Entrevistas](https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao/) — 2026-11-02 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/o-botao-vermelho-da-desqualificacao.md

@@ -1,5 +1,33 @@
 [
   {
+    "slug": "system-design-entrevista",
+    "title": "System Design na Entrevista Internacional: Guia e Template",
+    "date": "2026-12-24",
+    "updated": "2026-12-24",
+    "author": "Robson Cassiano",
+    "category": "Carreira & Engenharia",
+    "readTime": "9 min de leitura",
+    "tags": [
+      "System Design",
+      "Entrevistas Internacionais",
+      "Arquitetura de Software",
+      "Carreira"
+    ],
+    "summary": "Guia de System Design para entrevistas internacionais: framework de 6 etapas, entrevista real de PIX, exemplo comentado e template para treinar.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/system-design-entrevista.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/system-design-entrevista/",
+    "youtubeVideoId": "q6MNAxb-_RM",
+    "videoDuration": "PT50M29S",
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Vídeo original no YouTube",
+        "https://youtu.be/q6MNAxb-_RM"
+      ]
+    ]
+  },
+  {
     "slug": "quanto-pedir-salario-dolar-entrevista-gringa",
     "title": "Salário em Dólar: Quanto Pedir na Entrevista Internacional",
     "date": "2026-12-10",
