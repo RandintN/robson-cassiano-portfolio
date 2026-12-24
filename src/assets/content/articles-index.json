@@ -1,5 +1,36 @@
 [
   {
+    "slug": "excecao-regra-burro",
+    "title": "A Exceção é a Regra do Burro na Engenharia de Software",
+    "date": "2026-12-24",
+    "updated": "2026-12-24",
+    "author": "Robson Cassiano",
+    "category": "Filosofia & Engenharia",
+    "readTime": "9 min de leitura",
+    "tags": [
+      "Engenharia de Software",
+      "Arquitetura",
+      "Tomada de Decisão",
+      "Boas Práticas",
+      "Carreira Técnica"
+    ],
+    "summary": "Entenda por que pautar arquitetura de software e decisões de carreira em casos excepcionais compromete entregas, eleva custos e sabota resultados reais.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/default.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/excecao-regra-burro/",
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Fonte",
+        "https://martinfowler.com/bliki/Yagni.html"
+      ],
+      [
+        "Fonte",
+        "https://en.wikipedia.org/wiki/Survivorship_bias"
+      ]
+    ]
+  },
+  {
     "slug": "quanto-pedir-salario-dolar-entrevista-gringa",
     "title": "Salário em Dólar: Quanto Pedir na Entrevista Internacional",
     "date": "2026-12-10",
