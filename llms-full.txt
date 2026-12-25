@@ -67,6 +67,7 @@ A: Site Oficial: https://eu.robsoncassiano.software/ | Mentoria: https://global.
 ## Artigos Canônicos Publicados no Blog (Índice Completo)
 
 <!-- ARTICLES:START -->
+- [Calculadora Devs: Como Calcular Salário PJ e Internacional](https://eu.robsoncassiano.software/artigos/calculadora-devs/) — 2026-12-25 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/calculadora-devs.md
 - [System Design na Entrevista Internacional: Guia e Template](https://eu.robsoncassiano.software/artigos/system-design-entrevista/) — 2026-12-24 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/system-design-entrevista.md
 - [Salário em Dólar: Quanto Pedir na Entrevista Internacional](https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa/) — 2026-12-10 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/quanto-pedir-salario-dolar-entrevista-gringa.md
 - [O Sistema do Joinha no ATS e a Eliminação Silenciosa](https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats/) — 2026-11-03 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/o-sistema-do-joinha-no-ats.md

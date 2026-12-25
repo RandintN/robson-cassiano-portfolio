@@ -1,5 +1,36 @@
 [
   {
+    "slug": "calculadora-devs",
+    "title": "Calculadora Devs: Como Calcular Salário PJ e Internacional",
+    "date": "2026-12-25",
+    "updated": "2026-12-25",
+    "author": "Robson Cassiano",
+    "category": "Carreira & Engenharia",
+    "readTime": "9 min de leitura",
+    "tags": [
+      "Calculadora Devs",
+      "Salário PJ",
+      "Carreira Internacional",
+      "Simples Nacional",
+      "Fator R"
+    ],
+    "summary": "Aprenda a usar a calculadora devs para comparar CLT, PJ e contratos internacionais. Entenda impostos, benefícios e custos para definir seu valor hora real.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/calculadora-devs.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/calculadora-devs/",
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Fonte",
+        "https://www.gov.br/receitafederal/pt-br"
+      ],
+      [
+        "Fonte",
+        "https://www.bcb.gov.br/"
+      ]
+    ]
+  },
+  {
     "slug": "system-design-entrevista",
     "title": "System Design na Entrevista Internacional: Guia e Template",
     "date": "2026-12-24",
