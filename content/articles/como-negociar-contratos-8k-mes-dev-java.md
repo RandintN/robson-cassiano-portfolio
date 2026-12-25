@@ -3,7 +3,7 @@ title: "Como Negociar US$ 8k/mês no Exterior sem Inglês Nativo"
 slug: "como-negociar-contratos-8k-mes-dev-java"
 date: "2026-03-15"
 author: "Robson Cassiano"
-updated: "2026-09-12"
+updated: "2026-12-25"
 category: "Carreira Internacional"
 readTime: "7 min de leitura"
 tags: ["Carreira Remota", "Dólar", "Negociação", "Real English"]
@@ -44,6 +44,10 @@ Por que esse formato funciona:
 - **Ancoragem alta:** estabelece um piso psicológico acima da média local.
 - **Foco em valor entregue:** conecta a remuneração à liderança técnica e ao risco mitigado para o contratante.
 - **Flexibilidade:** a faixa permite fechar termos vantajosos sem fechar portas.
+
+Para ver essa ancoragem aplicada em uma conversa real, gravei uma negociação salarial ao vivo conduzindo esse processo na prática:
+
+**[Assistir no YouTube: Como negociar contrato de trabalho remoto com empresas estrangeiras?](https://youtu.be/YPqkk_9BPik)**
 
 ## Paridade de poder de compra: não converta moeda
 
