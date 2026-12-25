@@ -548,20 +548,37 @@ preSoldTarget: "mentoria"
 [Desenvolvimento textual com subtítulos h2, tópicos analíticos, diagramas textuais em caixas ASCII e conclusão sólida.]`;
 }
 
-async function generateEssayWithAI(
+export function buildValidationRepairPrompt(markdown: string, errors: string[]): string {
+  const errorList = errors.map(err => `- ${err}`).join('\n');
+
+  return `O artigo Markdown abaixo foi reprovado na validação automática de publicação.
+
+ERROS DE VALIDAÇÃO ENCONTRADOS:
+${errorList}
+
+INSTRUÇÕES OBRIGATÓRIAS:
+1. Corrija TODOS os erros listados acima mantendo o restante do conteúdo, da estrutura de headings e do frontmatter YAML intactos.
+2. Conte exatamente os caracteres (incluindo espaços, pontuação e acentos) antes de responder:
+   - title: obrigatoriamente entre 50 e 60 caracteres.
+   - summary: obrigatoriamente entre 140 e 160 caracteres.
+3. Preserve as regras de estilo do texto (sem travessões, sem estruturas contrastivas retóricas, sem placeholders e sem fórmulas de fecho).
+4. Retorne EXCLUSIVAMENTE o arquivo Markdown completo corrigido, iniciando em "---", sem comentários antes ou depois e sem cercar o arquivo inteiro com blocos de código.
+
+ARTIGO MARKDOWN ATUAL:
+${markdown}`;
+}
+
+async function callAiForEssay(
   env: Env,
-  video: YouTubeVideoItem,
-  transcript: string,
-  existingSlugs: Set<string>,
-  siteOrigin: string
-): Promise<{ title: string; slug: string; summary: string; canonicalUrl: string; markdown: string }> {
+  primaryPrompt: string,
+  fallbackPrompt: string
+): Promise<{ rawMarkdown: string; lastAiError: string }> {
   let rawMarkdown = '';
   let lastAiError = '';
   const geminiModel = env.GEMINI_MODEL || 'gemini-3.8-flash';
 
   // 1. Motor Primário: Google Gemini API (AI Studio)
   if (env.GEMINI_API_KEY) {
-    const primaryPrompt = buildEssayPrompt(video, transcript.slice(0, 90000), siteOrigin);
     try {
       const aiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent`, {
         method: 'POST',
@@ -594,9 +611,8 @@ async function generateEssayWithAI(
     }
   }
 
-  // 2. Fallback de contingência: Cloudflare Workers AI no Edge (transcrição reduzida para janela do modelo 3B)
+  // 2. Fallback de contingência: Cloudflare Workers AI no Edge
   if (!rawMarkdown && env.AI) {
-    const fallbackPrompt = buildEssayPrompt(video, transcript.slice(0, 12000), siteOrigin);
     try {
       const aiRes: any = await env.AI.run('@cf/meta/llama-3.2-3b-instruct', {
         messages: [
@@ -606,26 +622,66 @@ async function generateEssayWithAI(
         max_tokens: 4096,
         temperature: 0.3,
       });
-      rawMarkdown = aiRes.response || '';
+      rawMarkdown = aiRes?.response || '';
     } catch (err: any) {
-      lastAiError += ` | Workers AI Error: ${err?.message || err}`;
+      const workersErr = `Workers AI Error: ${err?.message || err}`;
+      lastAiError = lastAiError ? `${lastAiError} | ${workersErr}` : workersErr;
     }
   }
 
-  if (!rawMarkdown) {
-    throw new Error(`Falha ao gerar o ensaio. Detalhes: ${lastAiError}`);
+  return { rawMarkdown, lastAiError };
+}
+
+export async function generateEssayWithAI(
+  env: Env,
+  video: YouTubeVideoItem,
+  transcript: string,
+  existingSlugs: Set<string>,
+  siteOrigin: string
+): Promise<{ title: string; slug: string; summary: string; canonicalUrl: string; markdown: string }> {
+  const primaryPrompt = buildEssayPrompt(video, transcript.slice(0, 90000), siteOrigin);
+  // Transcrição reduzida para caber na janela do modelo 3B de contingência
+  const fallbackPrompt = buildEssayPrompt(video, transcript.slice(0, 12000), siteOrigin);
+
+  const initial = await callAiForEssay(env, primaryPrompt, fallbackPrompt);
+  if (!initial.rawMarkdown) {
+    throw new Error(`Falha ao gerar o ensaio. Detalhes: ${initial.lastAiError}`);
   }
 
-  const essay = normalizeEssayMarkdown(rawMarkdown, video, existingSlugs, siteOrigin);
+  const essay = normalizeEssayMarkdown(initial.rawMarkdown, video, existingSlugs, siteOrigin);
   const validation = validateGeneratedArticle(essay.markdown, {
     fileName: `${essay.slug}.md`,
     canonicalBase: siteOrigin,
   });
-  if (!validation.valid) {
-    throw new Error(`Ensaio gerado reprovado na validação: ${validation.errors.join(' | ')}`);
+  if (validation.valid) {
+    return essay;
   }
 
-  return essay;
+  console.warn(
+    `[EssayValidation] Ensaio '${essay.slug}' reprovado na validação inicial (${validation.errors.join(' | ')}). Iniciando tentativa automática de correção.`
+  );
+
+  const repairPrompt = buildValidationRepairPrompt(essay.markdown, validation.errors);
+  const repair = await callAiForEssay(env, repairPrompt, repairPrompt);
+  if (!repair.rawMarkdown) {
+    const aiDetail = repair.lastAiError ? ` | Detalhes IA: ${repair.lastAiError}` : '';
+    throw new Error(
+      `Ensaio gerado reprovado na validação após tentativa de correção (sem resposta da IA): ${validation.errors.join(' | ')}${aiDetail}`
+    );
+  }
+
+  const repairedEssay = normalizeEssayMarkdown(repair.rawMarkdown, video, existingSlugs, siteOrigin);
+  const repairedValidation = validateGeneratedArticle(repairedEssay.markdown, {
+    fileName: `${repairedEssay.slug}.md`,
+    canonicalBase: siteOrigin,
+  });
+  if (!repairedValidation.valid) {
+    throw new Error(
+      `Ensaio gerado reprovado na validação após tentativa de correção: ${repairedValidation.errors.join(' | ')}`
+    );
+  }
+
+  return repairedEssay;
 }
 
 async function commitArticleToGitHub(env: Env, slug: string, markdown: string, videoTitle: string): Promise<string> {

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it } from 'bun:test';
 import worker from './index';
 import {
   buildSafeSlug,
+  buildValidationRepairPrompt,
+  generateEssayWithAI,
   isShortVideo,
   normalizeEssayMarkdown,
   processAutomatedPublishing,
@@ -177,6 +179,175 @@ Por fim, aplique no código.
     expect(normalized.markdown).not.toContain('–');
     expect(normalized.markdown).not.toMatch(/\breside\b/i);
     expect(normalized.markdown).not.toMatch(/\bPor fim\b/i);
+  });
+});
+
+describe('buildValidationRepairPrompt', () => {
+  it('inclui os erros exatos de validação, limites de caracteres e o markdown atual', () => {
+    const markdown = '---\ntitle: "Título de teste"\nsummary: "Resumo curto"\n---\n\n# Título\n\nConteúdo atual.';
+    const errors = [
+      'como-gestores-pensam-entrevistas-tecnicas.md: summary deve ter 140-160 caracteres (atual 137)',
+      'como-gestores-pensam-entrevistas-tecnicas.md: title deve ter 50-60 caracteres (atual 42)',
+    ];
+
+    const prompt = buildValidationRepairPrompt(markdown, errors);
+
+    expect(prompt).toContain(errors[0]);
+    expect(prompt).toContain(errors[1]);
+    expect(prompt).toContain('50 e 60 caracteres');
+    expect(prompt).toContain('140 e 160 caracteres');
+    expect(prompt).toContain(markdown);
+  });
+});
+
+describe('generateEssayWithAI', () => {
+  const sampleVideo: YouTubeVideoItem = {
+    id: 'vidGest1',
+    title: 'Como gestores pensam em entrevistas técnicas',
+    publishedAt: '2026-12-25',
+    isLive: false,
+    isShort: false,
+    typeLabel: 'VIDEO LONGO',
+    durationSeconds: 1800,
+    durationIso: 'PT30M',
+    privacyStatus: 'public',
+  };
+
+  const validTitle = 'Como Gestores Avaliam Engenheiros em Entrevistas Reais';
+  const shortSummary137 = 'Entenda como gestores avaliam risco, clareza e autonomia em entrevistas técnicas para defender suas decisões de arquitetura com segurança';
+  const validSummary = 'Entenda como gestores avaliam risco, clareza e autonomia em entrevistas técnicas para defender suas decisões de arquitetura com segurança real hoje.';
+
+  function buildArticleMarkdown(summary: string): string {
+    return `---
+title: "${validTitle}"
+slug: "como-gestores-pensam-entrevistas-tecnicas"
+date: "2026-12-25"
+author: "Robson Cassiano"
+category: "Carreira & Engenharia"
+readTime: "8 min de leitura"
+tags: ["Carreira", "Entrevistas"]
+lang: "pt-BR"
+sources: ["https://www.youtube.com/watch?v=vidGest1"]
+summary: "${summary}"
+coverImage: "assets/images/robson-cassiano-mentor.jpg"
+---
+
+# ${validTitle}
+
+Em entrevistas técnicas, gestores examinam como o engenheiro lida com incerteza, restrições de prazo e impacto de decisões em sistemas em produção. Quando o candidato traduz experiência concreta em critérios claros de arquitetura, a conversa ganha objetividade.
+
+## Critérios observados na prática
+
+Explicar trade-offs de banco de dados, filas, observabilidade e custo operacional mostra maturidade técnica. Cada decisão carrega consequências diretas para a equipe e para a estabilidade do produto entregue.`;
+  }
+
+  function createEmptyDbState(): MockDbState {
+    return {
+      publishedVideos: [],
+      subscribers: [],
+      sentEmails: [],
+      newslettersSent: [],
+    };
+  }
+
+  it('faz 1 retry automático quando summary inicial tem 137 caracteres e retorna ensaio válido', async () => {
+    expect(Array.from(shortSummary137).length).toBe(137);
+    expect(Array.from(validSummary).length).toBeGreaterThanOrEqual(140);
+    expect(Array.from(validSummary).length).toBeLessThanOrEqual(160);
+    expect(Array.from(validTitle).length).toBeGreaterThanOrEqual(50);
+    expect(Array.from(validTitle).length).toBeLessThanOrEqual(60);
+
+    let callCount = 0;
+    const capturedPrompts: string[] = [];
+    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      callCount++;
+      const body = JSON.parse(String(init?.body ?? '{}')) as {
+        contents?: Array<{ parts?: Array<{ text?: string }> }>;
+      };
+      capturedPrompts.push(body.contents?.[0]?.parts?.[0]?.text ?? '');
+
+      const text = callCount === 1
+        ? buildArticleMarkdown(shortSummary137)
+        : buildArticleMarkdown(validSummary);
+
+      return new Response(
+        JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }),
+        { status: 200 }
+      );
+    }) as typeof fetch;
+
+    const essay = await generateEssayWithAI(
+      createMockEnv(createEmptyDbState()),
+      sampleVideo,
+      'Transcrição longa sobre entrevistas técnicas e avaliação de risco. '.repeat(20),
+      new Set(),
+      'https://eu.robsoncassiano.software'
+    );
+
+    expect(callCount).toBe(2);
+    expect(capturedPrompts[1]).toContain(
+      'como-gestores-pensam-entrevistas-tecnicas.md: summary deve ter 140-160 caracteres (atual 137)'
+    );
+    expect(capturedPrompts[1]).toContain(shortSummary137);
+    expect(essay.slug).toBe('como-gestores-pensam-entrevistas-tecnicas');
+    expect(essay.summary).toBe(validSummary);
+  });
+
+  it('lança erro contendo "após tentativa de correção" quando geração inicial e retry falham na validação', async () => {
+    let callCount = 0;
+    globalThis.fetch = (async () => {
+      callCount++;
+      return new Response(
+        JSON.stringify({
+          candidates: [{ content: { parts: [{ text: buildArticleMarkdown(shortSummary137) }] } }],
+        }),
+        { status: 200 }
+      );
+    }) as typeof fetch;
+
+    await expect(
+      generateEssayWithAI(
+        createMockEnv(createEmptyDbState()),
+        sampleVideo,
+        'Transcrição longa sobre entrevistas técnicas e avaliação de risco. '.repeat(20),
+        new Set(),
+        'https://eu.robsoncassiano.software'
+      )
+    ).rejects.toThrow(
+      /após tentativa de correção.*como-gestores-pensam-entrevistas-tecnicas\.md: summary deve ter 140-160 caracteres \(atual 137\)/
+    );
+
+    expect(callCount).toBe(2);
+  });
+
+  it('lança erro contendo "após tentativa de correção" quando o retry não retorna resposta da IA', async () => {
+    let callCount = 0;
+    globalThis.fetch = (async () => {
+      callCount++;
+      if (callCount === 1) {
+        return new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: buildArticleMarkdown(shortSummary137) }] } }],
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response('rate limit', { status: 429 });
+    }) as typeof fetch;
+
+    await expect(
+      generateEssayWithAI(
+        createMockEnv(createEmptyDbState()),
+        sampleVideo,
+        'Transcrição longa sobre entrevistas técnicas e avaliação de risco. '.repeat(20),
+        new Set(),
+        'https://eu.robsoncassiano.software'
+      )
+    ).rejects.toThrow(
+      /após tentativa de correção.*summary deve ter 140-160 caracteres \(atual 137\).*429|após tentativa de correção.*summary deve ter 140-160 caracteres \(atual 137\).*rate limit/
+    );
+
+    expect(callCount).toBe(2);
   });
 });
 
