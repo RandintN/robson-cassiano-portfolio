@@ -1,5 +1,5 @@
 ---
-title: "Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias"
+title: "Gemini Notebook e NotebookLM: Entrevistas Tech em 7 Dias"
 slug: "como-usar-gemini-notebook-entrevistas-tecnicas"
 date: "2026-12-26"
 author: "Robson Cassiano"

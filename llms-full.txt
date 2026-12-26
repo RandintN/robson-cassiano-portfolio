@@ -67,7 +67,7 @@ A: Site Oficial: https://eu.robsoncassiano.software/ | Mentoria: https://global.
 ## Artigos Canônicos Publicados no Blog (Índice Completo)
 
 <!-- ARTICLES:START -->
-- [Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias](https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/) — 2026-12-26 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas.md
+- [Gemini Notebook e NotebookLM: Entrevistas Tech em 7 Dias](https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/) — 2026-12-26 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas.md
 - [Spring Boot vs Cassandra: Papéis, Integração e Escala](https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/) — 2026-12-26 · Engenharia de Software. Markdown: https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra.md
 - [Calculadora Devs: Como Calcular Salário PJ e Internacional](https://eu.robsoncassiano.software/artigos/calculadora-devs/) — 2026-12-25 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/calculadora-devs.md
 - [System Design na Entrevista Internacional: Guia e Template](https://eu.robsoncassiano.software/artigos/system-design-entrevista/) — 2026-12-24 · Carreira & Engenharia. Markdown: https://eu.robsoncassiano.software/artigos/system-design-entrevista.md

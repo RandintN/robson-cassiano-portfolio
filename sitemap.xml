@@ -86,7 +86,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
   </url>
 
-  <!-- Artigo: Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias -->
+  <!-- Artigo: Gemini Notebook e NotebookLM: Entrevistas Tech em 7 Dias -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -96,7 +96,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/" />
     <image:image>
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-usar-gemini-notebook-entrevistas-tecnicas.jpg</image:loc>
-      <image:title>Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias</image:title>
+      <image:title>Gemini Notebook e NotebookLM: Entrevistas Tech em 7 Dias</image:title>
       <image:caption>Aprenda a usar o Gemini Notebook (NotebookLM) em um plano de 7 dias para treinar System Design, live coding e inglês com prompt gratuito pronto.</image:caption>
     </image:image>
   </url>
