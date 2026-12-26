@@ -3,6 +3,7 @@ import {
   aggregateGscRows,
   coverageScore,
   isBrandedQuery,
+  isPillarRelevant,
   normalizeText,
   selectCandidates,
   slugifyQuery,
@@ -187,7 +188,7 @@ describe('candidate selection', () => {
     expect(queries).not.toContain('entrevista java senior');
     expect(queries).not.toContain('salario dev');
     expect(queries).not.toContain('texto sem demanda');
-    expect(queries).toContain('a exceção é a regra do burro');
+    expect(queries).not.toContain('a exceção é a regra do burro');
     expect(queries).toContain('engenheiro de software salario');
     expect(queries).toContain('curriculo ats');
 
@@ -199,13 +200,31 @@ describe('candidate selection', () => {
     expect(top.slugHint).toBe('engenheiro-software-salario');
   });
 
-  it('mantém candidato com zero cliques mesmo sem volume do Ads', () => {
+  it('descarta consulta fora do pilar mesmo com zero cliques e impressões no GSC', () => {
     const candidates = selectCandidates(baseInput);
-    const burro = candidates.find((candidate) => candidate.query === 'a exceção é a regra do burro');
-    expect(burro).toBeDefined();
-    expect(burro!.volume).toBe(0);
-    expect(burro!.impressions).toBe(37);
-    expect(burro!.slugHint).toBe('excecao-regra-burro');
+    const queries = candidates.map((candidate) => candidate.query);
+    expect(queries).not.toContain('a exceção é a regra do burro');
+  });
+
+  it('mantém candidato do pilar com zero cliques mesmo sem volume do Ads', () => {
+    const candidates = selectCandidates({
+      ...baseInput,
+      gsc: [
+        ...baseInput.gsc,
+        {
+          query: 'vaga remota backend',
+          impressions: 37,
+          clicks: 0,
+          ctr: 0,
+          position: 10,
+          pages: [],
+        },
+      ],
+    });
+    const item = candidates.find((candidate) => candidate.query === 'vaga remota backend');
+    expect(item).toBeDefined();
+    expect(item!.volume).toBe(0);
+    expect(item!.impressions).toBe(37);
   });
 
   it('evita slugs duplicados entre candidatos', () => {
@@ -221,5 +240,68 @@ describe('candidate selection', () => {
     });
     expect(duplicated).toHaveLength(2);
     expect(duplicated[0].slugHint).not.toBe(duplicated[1].slugHint);
+  });
+});
+
+describe('pillar relevance', () => {
+  it('barra ruído fora do nicho', () => {
+    expect(isPillarRelevant('a exceção e o exemplo do burro')).toBe(false);
+    expect(isPillarRelevant('a exceção é a regra do burro')).toBe(false);
+    expect(isPillarRelevant('klein tools et 310')).toBe(false);
+    expect(isPillarRelevant('credit card')).toBe(false);
+    expect(isPillarRelevant('home theater')).toBe(false);
+  });
+
+  it('aceita as novas frentes de dev na gringa', () => {
+    for (const query of [
+      'fator r',
+      'curriculo em ingles',
+      'entrevista em ingles',
+      'trabalhar no exterior',
+      'blue card europa',
+      'system design entrevista',
+      'live coding',
+    ]) {
+      expect(isPillarRelevant(query)).toBe(true);
+    }
+  });
+
+  it('remove ruído da seleção mesmo com volume ou impressões suficientes', () => {
+    const candidates = selectCandidates({
+      gsc: [
+        {
+          query: 'a exceção e o exemplo do burro',
+          impressions: 83,
+          clicks: 0,
+          ctr: 0,
+          position: 9,
+          pages: [],
+        },
+      ],
+      adsIdeas: [
+        { query: 'klein tools et 310', volume: 320, source: 'ideas' },
+        { query: 'fator r', volume: 5400, source: 'ideas' },
+        { query: 'curriculo em ingles', volume: 2400, source: 'ideas' },
+        { query: 'entrevista em ingles', volume: 1900, source: 'ideas' },
+        { query: 'trabalhar no exterior', volume: 480, source: 'ideas' },
+        { query: 'blue card europa', volume: 400, source: 'ideas' },
+      ],
+      adsHistorical: [],
+      articles: [],
+      historyNormalized: new Set(),
+      existingSlugs: new Set(),
+      minMonthlySearches: 300,
+      minZeroClickImpressions: 30,
+      coverageThreshold: 0.6,
+      today: '2026-12-26',
+    });
+    const queries = candidates.map((candidate) => candidate.query);
+    expect(queries).not.toContain('a exceção e o exemplo do burro');
+    expect(queries).not.toContain('klein tools et 310');
+    expect(queries).toContain('fator r');
+    expect(queries).toContain('curriculo em ingles');
+    expect(queries).toContain('entrevista em ingles');
+    expect(queries).toContain('trabalhar no exterior');
+    expect(queries).toContain('blue card europa');
   });
 });

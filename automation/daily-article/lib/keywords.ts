@@ -73,6 +73,37 @@ const PILLAR_TOKENS = [
   'tecnologia', 'programacao', 'desenvolvedor', 'desenvolvedores', 'engenheiro', 'engenheira',
   'senior', 'junior', 'pleno', 'pj', 'internacional', 'ingles', 'mentoria', 'freelance',
   'clt', 'arquitetura', 'spring', 'springboot', 'api', 'apis', 'cloud', 'cloudflare',
+  // Currículo e entrevista em inglês
+  'resume', 'behavioral', 'coding', 'recrutador', 'recrutadores', 'emprego', 'empregos',
+  // PJ, impostos e recebimento do exterior
+  'cnpj', 'cnae', 'imposto', 'impostos', 'tributacao', 'exterior', 'invoice', 'w8ben',
+  'remessa', 'cambio', 'wise', 'husky', 'exportacao',
+  // Canais de vagas e contractor
+  'contractor', 'deel', 'turing', 'bairesdev', 'toptal', 'wellfound', 'staffing', 'consultoria',
+  // Relocation e vistos
+  'visto', 'vistos', 'relocation', 'imigrar', 'europa', 'portugal', 'alemanha', 'irlanda',
+  'holanda', 'espanha', 'canada',
+];
+
+// Frases do pilar: cobrem termos que, soltos, casariam ruído (card, blue, star, take, home, conta, live, fator).
+export const PILLAR_PHRASES = [
+  'fator r',
+  'simples nacional',
+  'blue card',
+  'take home',
+  'live coding',
+  'living coding',
+  'system design',
+  'conta em dolar',
+  'conta em euro',
+  'cover letter',
+  'behavioral interview',
+  'metodo star',
+  'w 8ben',
+  'exportacao de servicos',
+  'receber do exterior',
+  'anexo iii',
+  'anexo v',
 ];
 
 export const PILLAR_SEEDS = [
@@ -86,6 +117,16 @@ export const PILLAR_SEEDS = [
   'portfolio desenvolvedor',
   'linkedin recrutador tecnologia',
   'ingles para desenvolvedores',
+  'curriculo em ingles',
+  'entrevista em ingles',
+  'fator r simples nacional',
+  'receber em dolar pj',
+  'trabalhar no exterior',
+  'vagas remotas exterior',
+  'abrir cnpj ti',
+  'exportacao de servicos ti',
+  'visto de trabalho europa',
+  'system design entrevista',
 ];
 
 export function normalizeText(value: string): string {
@@ -128,10 +169,19 @@ export function coverageScore(query: string, articles: ArticleDoc[]): { score: n
   return { score: best, slug: bestSlug };
 }
 
-function pillarWeight(query: string): number {
+function matchesPillarPhrase(query: string): boolean {
+  const padded = ' ' + normalizeText(query) + ' ';
+  return PILLAR_PHRASES.some((phrase) => padded.includes(' ' + normalizeText(phrase) + ' '));
+}
+
+/** Verdadeiro quando a consulta casa ao menos um token ou uma frase do pilar. */
+export function isPillarRelevant(query: string): boolean {
   const tokens = tokenize(query);
-  const hasPillar = tokens.some((token) => PILLAR_TOKENS.includes(token));
-  return hasPillar ? 1.2 : 1;
+  return tokens.some((token) => PILLAR_TOKENS.includes(token)) || matchesPillarPhrase(query);
+}
+
+function pillarWeight(query: string): number {
+  return isPillarRelevant(query) ? 1.2 : 1;
 }
 
 export function scoreCandidate(input: {
@@ -297,6 +347,7 @@ export function selectCandidates(input: {
   for (const item of drafts.values()) {
     if (input.historyNormalized.has(item.normalized)) continue;
     if (isBrandedQuery(item.query)) continue;
+    if (!isPillarRelevant(item.query)) continue;
     const normalizedWords = item.normalized.split(' ').filter(Boolean);
     if (normalizedWords.length === 0 || normalizedWords.length > 8) continue;
     const tokens = tokenize(item.query);

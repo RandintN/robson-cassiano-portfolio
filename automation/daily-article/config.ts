@@ -91,7 +91,7 @@ export function loadConfig(): AppConfig {
     coverageThreshold: envNumber('COVERAGE_THRESHOLD', 0.6),
     minWords: envNumber('MIN_WORDS', 1200),
     minInternalLinks: envNumber('MIN_INTERNAL_LINKS', 2),
-    maxSeedKeywords: envNumber('MAX_SEED_KEYWORDS', 20),
+    maxSeedKeywords: envNumber('MAX_SEED_KEYWORDS', 30),
     seedBatchSize: envNumber('SEED_BATCH_SIZE', 10),
     maxHistoricalCandidates: envNumber('MAX_HISTORICAL_CANDIDATES', 30),
     queueMaxAgeDays: envNumber('QUEUE_MAX_AGE_DAYS', 7),
