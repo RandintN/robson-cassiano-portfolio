@@ -8,6 +8,7 @@ import {
   autoBranchHasCommits,
   getCurrentBranch,
   publishArticle,
+  restoreGeneratedCss,
   returnToMaster,
   syncMaster,
 } from './publish.ts';
@@ -206,5 +207,43 @@ describe('publishArticle em PUBLISH_MODE=direct', () => {
     expect(result.mode).toBe('direct');
     expect(getCurrentBranch(repo)).toBe('master');
     expect(git(remote, ['rev-parse', 'master'])).toBe(git(repo, ['rev-parse', 'master']));
+  });
+});
+
+describe('restoreGeneratedCss', () => {
+  const cssPath = 'src/assets/css/styles.css';
+
+  test('descarta o CSS regenerado pelo build e publica o artigo em PR', async () => {
+    commitFile(repo, cssPath, 'css original\n', 'css');
+    git(repo, ['push', 'origin', 'master']);
+    fs.writeFileSync(path.join(repo, cssPath), 'css original\n.classe-do-artigo{}\n');
+    writeNewArticle();
+
+    const result = await publish();
+
+    expect(result.mode).toBe('pr');
+    expect(result.files).toEqual(['content/articles/' + SLUG + '.md']);
+    const committed = git(repo, ['diff', '--name-only', 'master..content/auto-article-' + TODAY]);
+    expect(committed).toBe('content/articles/' + SLUG + '.md');
+    expect(fs.readFileSync(path.join(repo, cssPath), 'utf8')).toBe('css original\n');
+    expect(getCurrentBranch(repo)).toBe('master');
+    expect(git(repo, ['status', '--porcelain'])).toBe('');
+  });
+
+  test('continua recusando outros arquivos inesperados', async () => {
+    commitFile(repo, cssPath, 'css original\n', 'css');
+    fs.writeFileSync(path.join(repo, cssPath), 'css alterado\n');
+    fs.writeFileSync(path.join(repo, 'inesperado.txt'), 'x');
+    writeNewArticle();
+
+    await expect(publish()).rejects.toThrow(/inesperado\.txt/);
+    expect(fs.readFileSync(path.join(repo, cssPath), 'utf8')).toBe('css original\n');
+  });
+
+  test('não mexe no CSS quando ele não é rastreado', () => {
+    fs.mkdirSync(path.join(repo, 'src/assets/css'), { recursive: true });
+    fs.writeFileSync(path.join(repo, cssPath), 'css solto\n');
+    restoreGeneratedCss(repo);
+    expect(fs.readFileSync(path.join(repo, cssPath), 'utf8')).toBe('css solto\n');
   });
 });

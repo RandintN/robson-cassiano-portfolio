@@ -103,6 +103,21 @@ export function autoBranchHasCommits(repoDir: string, today: string): boolean {
   return Number(count) > 0;
 }
 
+const GENERATED_CSS_PATH = 'src/assets/css/styles.css';
+
+/**
+ * Descarta alterações do CSS gerado pelo build do Tailwind antes da checagem
+ * de arquivos permitidos. Não mexe no arquivo quando ele não é rastreado.
+ */
+export function restoreGeneratedCss(repoDir: string): void {
+  const tracked = runCommand(['git', 'ls-files', '--', GENERATED_CSS_PATH], repoDir, true);
+  if (tracked.exitCode !== 0 || tracked.stdout.length === 0) return;
+  const restore = runCommand(['git', 'restore', '--', GENERATED_CSS_PATH], repoDir, true);
+  if (restore.exitCode !== 0) {
+    console.warn('[daily] aviso: falha ao restaurar ' + GENERATED_CSS_PATH + ' após o build');
+  }
+}
+
 export function ensureCleanWorktree(repoDir: string): void {
   const lines = gitStatusLines(repoDir);
   if (lines.length > 0) {
@@ -133,6 +148,10 @@ function parsePorcelainPath(line: string): string {
 export async function publishArticle(input: PublishInput): Promise<PublishResult> {
   const { config, slug, title, candidate, today, validationSummary } = input;
   const repoDir = config.repoDir;
+  // O build regenera o CSS do Tailwind; classes citadas no markdown do artigo
+  // entram no arquivo gerado e não fazem parte do conteúdo publicado.
+  restoreGeneratedCss(repoDir);
+
   const statusLines = gitStatusLines(repoDir);
   if (statusLines.length === 0) {
     throw new Error('Nenhuma alteração encontrada para publicar');
