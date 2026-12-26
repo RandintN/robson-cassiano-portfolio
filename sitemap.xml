@@ -86,6 +86,21 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
   </url>
 
+  <!-- Artigo: Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-usar-gemini-notebook-entrevistas-tecnicas/" />
+    <image:image>
+      <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-usar-gemini-notebook-entrevistas-tecnicas.jpg</image:loc>
+      <image:title>Gemini Notebook: Treine Entrevistas Técnicas em 7 Dias</image:title>
+      <image:caption>Aprenda a usar o Gemini Notebook (NotebookLM) em um plano de 7 dias para treinar System Design, live coding e inglês com prompt gratuito pronto.</image:caption>
+    </image:image>
+  </url>
+
   <!-- Artigo: Spring Boot vs Cassandra: Papéis, Integração e Escala -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/</loc>
@@ -206,21 +221,6 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Como Gestores Pensam em Entrevistas Técnicas e Orçamento -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/" />
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-gestores-pensam-entrevistas-tecnicas.jpg</image:loc>
-      <image:title>Como Gestores Pensam em Entrevistas Técnicas e Orçamento</image:title>
-      <image:caption>Entenda como gestores avaliam orçamento, segurança e suporte N1 a N3 em entrevistas técnicas e como defender código, testes e economia de recursos.</image:caption>
-    </image:image>
-  </url>
-
   <!-- Artigo: Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/</loc>
@@ -233,6 +233,21 @@
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg</image:loc>
       <image:title>Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje</image:title>
       <image:caption>Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Artigo: Como Gestores Pensam em Entrevistas Técnicas e Orçamento -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/</loc>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/" />
+    <image:image>
+      <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-gestores-pensam-entrevistas-tecnicas.jpg</image:loc>
+      <image:title>Como Gestores Pensam em Entrevistas Técnicas e Orçamento</image:title>
+      <image:caption>Entenda como gestores avaliam orçamento, segurança e suporte N1 a N3 em entrevistas técnicas e como defender código, testes e economia de recursos.</image:caption>
     </image:image>
   </url>
 
