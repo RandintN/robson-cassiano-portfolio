@@ -5,7 +5,7 @@
   <!-- Página Principal (Português / Canônico x-default) -->
   <url>
     <loc>https://eu.robsoncassiano.software/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
@@ -21,7 +21,7 @@
   <!-- Dedicated English Portal (International SEO / English Speakers) -->
   <url>
     <loc>https://eu.robsoncassiano.software/en/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/" />
@@ -37,7 +37,7 @@
   <!-- Hub de Artigos (Blog) -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -49,7 +49,7 @@
   <!-- Depoimentos (prova pública com prints de evidência) -->
   <url>
     <loc>https://eu.robsoncassiano.software/depoimentos/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/depoimentos/" />
@@ -60,7 +60,7 @@
   <!-- Testimonials English Mirror (Real Wins / Evidence) -->
   <url>
     <loc>https://eu.robsoncassiano.software/en/testimonials/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eu.robsoncassiano.software/en/testimonials/" />
@@ -71,7 +71,7 @@
   <!-- Política de Privacidade (LGPD): referenciada em todos os e-mails da régua -->
   <url>
     <loc>https://eu.robsoncassiano.software/privacidade/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -79,11 +79,26 @@
   <!-- Página do autor: credenciais e E-E-A-T -->
   <url>
     <loc>https://eu.robsoncassiano.software/sobre/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/sobre/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
+  </url>
+
+  <!-- Artigo: Spring Boot vs Cassandra: Papéis, Integração e Escala -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/" />
+    <image:image>
+      <image:loc>https://eu.robsoncassiano.software/assets/images/og/spring-boot-vs-cassandra.jpg</image:loc>
+      <image:title>Spring Boot vs Cassandra: Papéis, Integração e Escala</image:title>
+      <image:caption>Entenda as diferenças entre Spring Boot e Apache Cassandra, as funções de cada ferramenta na arquitetura e como combinar ambas para sistemas escaláveis.</image:caption>
+    </image:image>
   </url>
 
   <!-- Artigo: Calculadora Devs: Como Calcular Salário PJ e Internacional -->
@@ -191,21 +206,6 @@
     </image:image>
   </url>
 
-  <!-- Artigo: Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje -->
-  <url>
-    <loc>https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
-    <image:image>
-      <image:loc>https://eu.robsoncassiano.software/assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg</image:loc>
-      <image:title>Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje</image:title>
-      <image:caption>Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora.</image:caption>
-    </image:image>
-  </url>
-
   <!-- Artigo: Como Gestores Pensam em Entrevistas Técnicas e Orçamento -->
   <url>
     <loc>https://eu.robsoncassiano.software/artigos/como-gestores-pensam-entrevistas-tecnicas/</loc>
@@ -218,6 +218,21 @@
       <image:loc>https://eu.robsoncassiano.software/assets/images/og/como-gestores-pensam-entrevistas-tecnicas.jpg</image:loc>
       <image:title>Como Gestores Pensam em Entrevistas Técnicas e Orçamento</image:title>
       <image:caption>Entenda como gestores avaliam orçamento, segurança e suporte N1 a N3 em entrevistas técnicas e como defender código, testes e economia de recursos.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Artigo: Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/" />
+    <image:image>
+      <image:loc>https://eu.robsoncassiano.software/assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg</image:loc>
+      <image:title>Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje</image:title>
+      <image:caption>Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora.</image:caption>
     </image:image>
   </url>
 

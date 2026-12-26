@@ -1,5 +1,37 @@
 [
   {
+    "slug": "spring-boot-vs-cassandra",
+    "title": "Spring Boot vs Cassandra: Papéis, Integração e Escala",
+    "date": "2026-12-26",
+    "updated": "2026-12-26",
+    "author": "Robson Cassiano",
+    "category": "Engenharia de Software",
+    "readTime": "9 min de leitura",
+    "tags": [
+      "Spring Boot",
+      "Apache Cassandra",
+      "Arquitetura de Software",
+      "NoSQL",
+      "Java",
+      "System Design"
+    ],
+    "summary": "Entenda as diferenças entre Spring Boot e Apache Cassandra, as funções de cada ferramenta na arquitetura e como combinar ambas para sistemas escaláveis.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/spring-boot-vs-cassandra.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/spring-boot-vs-cassandra/",
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Fonte",
+        "https://spring.io/projects/spring-boot"
+      ],
+      [
+        "Fonte",
+        "https://cassandra.apache.org/_/index.html"
+      ]
+    ]
+  },
+  {
     "slug": "calculadora-devs",
     "title": "Calculadora Devs: Como Calcular Salário PJ e Internacional",
     "date": "2026-12-25",
@@ -207,35 +239,6 @@
     ]
   },
   {
-    "slug": "quanto-ganha-dev-junior-pleno-senior-gringa",
-    "title": "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje",
-    "date": "2026-09-27",
-    "updated": "2026-12-24",
-    "author": "Robson Cassiano",
-    "category": "Carreira Internacional",
-    "readTime": "10 min de leitura",
-    "tags": [
-      "Dev na Gringa",
-      "Salários Tech",
-      "Carreira Internacional",
-      "Glassdoor",
-      "Trabalho Remoto",
-      "Dólar",
-      "Salário Líquido PJ"
-    ],
-    "summary": "Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora.",
-    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
-    "ogImage": "assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg",
-    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/",
-    "lang": "pt-BR",
-    "sources": [
-      [
-        "Levels.fyi",
-        "https://www.levels.fyi/"
-      ]
-    ]
-  },
-  {
     "slug": "como-gestores-pensam-entrevistas-tecnicas",
     "title": "Como Gestores Pensam em Entrevistas Técnicas e Orçamento",
     "date": "2026-09-27",
@@ -261,6 +264,35 @@
       [
         "Vídeo original no YouTube",
         "https://www.youtube.com/watch?v=Cx9bum1cw5Q"
+      ]
+    ]
+  },
+  {
+    "slug": "quanto-ganha-dev-junior-pleno-senior-gringa",
+    "title": "Quanto Ganha Dev Júnior, Pleno e Sênior na Gringa Hoje",
+    "date": "2026-09-27",
+    "updated": "2026-12-24",
+    "author": "Robson Cassiano",
+    "category": "Carreira Internacional",
+    "readTime": "10 min de leitura",
+    "tags": [
+      "Dev na Gringa",
+      "Salários Tech",
+      "Carreira Internacional",
+      "Glassdoor",
+      "Trabalho Remoto",
+      "Dólar",
+      "Salário Líquido PJ"
+    ],
+    "summary": "Faixas salariais para desenvolvedores júnior, pleno e sênior na gringa, com exemplo de salário líquido de pessoa jurídica e link para a calculadora.",
+    "coverImage": "assets/images/robson-cassiano-mentor.jpg",
+    "ogImage": "assets/images/og/quanto-ganha-dev-junior-pleno-senior-gringa.jpg",
+    "canonicalUrl": "https://eu.robsoncassiano.software/artigos/quanto-ganha-dev-junior-pleno-senior-gringa/",
+    "lang": "pt-BR",
+    "sources": [
+      [
+        "Levels.fyi",
+        "https://www.levels.fyi/"
       ]
     ]
   },
