@@ -67,6 +67,25 @@ export class ContentService {
     return ['all', ...Array.from(set)];
   });
 
+  readonly categoryLabelsEn = computed(() => {
+    const map = new Map<string, string>();
+    const translations = this.articlesEnData();
+    for (const article of this.articlesData()) {
+      const enCategory = translations[article.slug]?.category;
+      if (enCategory && !map.has(article.category)) {
+        map.set(article.category, enCategory);
+      }
+    }
+    return map;
+  });
+
+  categoryLabel(category: string, lang: 'br' | 'en'): string {
+    if (lang === 'en') {
+      return this.categoryLabelsEn().get(category) || category;
+    }
+    return category;
+  }
+
   constructor() {
     void this.loadArticles();
   }

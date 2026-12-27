@@ -120,5 +120,13 @@
   "ROLE_TEACHER_LINK_TEXT": "Access Real English Course",
   "ROLE_PHILOSOPHER_LINK_TEXT": "Explore Academia Atlântico",
   "SEO_TITLE": "Robson Cassiano: Senior Java Backend Engineer | 2026",
-  "SEO_DESCRIPTION": "Senior Software Engineer with 10+ years architecting high-throughput Java/Spring systems and resilient PostgreSQL databases for global enterprises."
+  "SEO_DESCRIPTION": "Senior Software Engineer with 10+ years architecting high-throughput Java/Spring systems and resilient PostgreSQL databases for global enterprises.",
+  "NAV_MAIN_LABEL": "Primary",
+  "LANG_SWITCH_LABEL": "Select language",
+  "ARTICLES_ALL_CATEGORY": "All Articles",
+  "SOCIAL_X_CARD_LABEL": "Robson Cassiano's X profile",
+  "NEWSLETTER_SECTION_LABEL": "VIP list signup and free playbook access",
+  "STICKY_MOBILE_ARIA": "Shortcut to international advisory",
+  "FOOTER_ABOUT": "About the author (PT)",
+  "FOOTER_PRIVACY": "Privacy Policy (PT)"
 }

@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Página não encontrada (404) | Robson Cassiano</title>
+  <title>Página não encontrada (404) | Page not found | Robson Cassiano</title>
   <meta name="robots" content="noindex, follow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="https://eu.robsoncassiano.software/404.html" />
@@ -56,6 +56,10 @@
     .primary:hover { background: linear-gradient(to right, #f6e0a4, #dfb15b); }
     .ghost { background: #141418; color: #f4f4f6; border: 1px solid #252530; }
     .ghost:hover { border-color: rgba(223, 177, 91, 0.6); color: #dfb15b; }
+    .divider { height: 1px; background: #252530; margin: 2.25rem 0; }
+    .en-block h2 { font-size: clamp(1.35rem, 3.5vw, 1.85rem); line-height: 1.2; margin: 0 0 0.75rem; }
+    .en-block h2 span { color: #dfb15b; }
+    .en-block p { margin-bottom: 1.5rem; }
   </style>
 </head>
 
@@ -70,8 +74,24 @@
     </p>
     <div class="actions">
       <a class="primary" href="/">Voltar ao início</a>
-      <a class="ghost" href="/#artigos">Ver todos os artigos</a>
+      <a class="ghost" href="/artigos/">Ver todos os artigos</a>
     </div>
+
+    <div class="divider" role="presentation"></div>
+
+    <section class="en-block" lang="en" aria-label="Error 404 in English">
+      <span class="badge">Error 404</span>
+      <h2>This <span>page</span> does not exist.</h2>
+      <p>
+        The link may be broken or the address may have been mistyped.
+        Return to the English portal to explore capabilities, real testimonials,
+        and engineering essays.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/en/" hreflang="en">Go to English home</a>
+        <a class="ghost" href="/en/testimonials/" hreflang="en">View testimonials</a>
+      </div>
+    </section>
   </main>
 </body>
 

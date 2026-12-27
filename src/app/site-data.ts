@@ -57,17 +57,18 @@ export const PROOF_NUMBERS = [1, 2, 3, 4] as const;
 export const FAQ_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export function buildNavItems(lang: 'br' | 'en'): NavItem[] {
+  const hashBase = lang === 'en' ? '/en/' : '';
   return [
-    { href: '#sobre', labelKey: 'NAV_ABOUT' },
-    { href: '#atuacao', labelKey: 'NAV_ROLES' },
-    { href: '#artigos', labelKey: 'NAV_ARTICLES' },
+    { href: `${hashBase}#sobre`, labelKey: 'NAV_ABOUT' },
+    { href: `${hashBase}#atuacao`, labelKey: 'NAV_ROLES' },
+    { href: `${hashBase}#artigos`, labelKey: 'NAV_ARTICLES' },
     {
       href: lang === 'en' ? '/en/testimonials/' : '/depoimentos/',
       labelKey: 'NAV_TESTIMONIALS',
       hreflang: lang === 'en' ? 'en' : 'pt-BR',
     },
-    { href: '#comparativo', labelKey: 'NAV_COMPARISON' },
-    { href: '#faq', labelKey: 'NAV_FAQ' },
-    { href: '#contato', labelKey: 'NAV_CONTACT' },
+    { href: `${hashBase}#comparativo`, labelKey: 'NAV_COMPARISON' },
+    { href: `${hashBase}#faq`, labelKey: 'NAV_FAQ' },
+    { href: `${hashBase}#contato`, labelKey: 'NAV_CONTACT' },
   ];
 }

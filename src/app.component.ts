@@ -54,10 +54,17 @@ export class AppComponent {
       this.metaService.updateTag({ property: 'og:site_name', content: 'Robson Cassiano' });
       this.metaService.updateTag({ property: 'og:title', content: title });
       this.metaService.updateTag({ property: 'og:description', content: description });
-      const isEnUrl = typeof window !== 'undefined' ? window.location.pathname.startsWith('/en') : !isBr;
-      this.metaService.updateTag({ property: 'og:url', content: isEnUrl ? 'https://eu.robsoncassiano.software/en/' : 'https://eu.robsoncassiano.software/' });
+      const isEn = !isBr;
+      const alternateLocale = isEn ? 'pt_BR' : 'en_US';
+      const canonicalUrl = isEn ? 'https://eu.robsoncassiano.software/en/' : 'https://eu.robsoncassiano.software/';
+      const markdownUrl = isEn
+        ? 'https://eu.robsoncassiano.software/index-en.md'
+        : 'https://eu.robsoncassiano.software/index.md';
+
+      this.metaService.updateTag({ property: 'og:url', content: canonicalUrl });
       this.metaService.updateTag({ property: 'og:image', content: this.fullCanonicalImageUrl });
       this.metaService.updateTag({ property: 'og:locale', content: locale });
+      this.metaService.updateTag({ property: 'og:locale:alternate', content: alternateLocale });
 
       this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
       this.metaService.updateTag({ name: 'twitter:title', content: title });
@@ -69,7 +76,11 @@ export class AppComponent {
       if (typeof document !== 'undefined') {
         const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
         if (canonical) {
-          canonical.href = isEnUrl ? 'https://eu.robsoncassiano.software/en/' : 'https://eu.robsoncassiano.software/';
+          canonical.href = canonicalUrl;
+        }
+        const mdAlternate = document.querySelector('link[rel="alternate"][type="text/markdown"]') as HTMLLinkElement;
+        if (mdAlternate) {
+          mdAlternate.href = markdownUrl;
         }
       }
 

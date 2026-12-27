@@ -146,18 +146,22 @@ export function resolveEnclosure(article, assetsRoot = path.resolve('src')) {
 }
 
 export function renderArticleFeedHtml(article) {
+  const isEn = article?.lang === 'en';
   const rawContent = String(article?.content || '').replace(/^#\s+[^\n]+\n+/, '');
   const rendered = absolutizeHtmlUrls(renderMarkdown(rawContent)).trim();
   const canonicalUrl = article?.canonicalUrl || `${SITE_URL}/artigos/${article?.slug}/`;
 
   const parts = [rendered];
   if (article?.youtubeVideoId) {
+    const label = isEn ? 'Original broadcast:' : 'Gravação original:';
+    const linkText = isEn ? 'Watch the broadcast on YouTube' : 'Assistir transmissão no YouTube';
     parts.push(
-      `<p><strong>Gravação original:</strong> <a href="https://www.youtube.com/watch?v=${escapeXml(article.youtubeVideoId)}">Assistir transmissão no YouTube</a></p>`
+      `<p><strong>${label}</strong> <a href="https://www.youtube.com/watch?v=${escapeXml(article.youtubeVideoId)}">${linkText}</a></p>`
     );
   }
+  const footerPrefix = isEn ? 'Originally published at' : 'Publicado originalmente em';
   parts.push(
-    `<hr /><p>Publicado originalmente em <a href="${escapeXml(canonicalUrl)}">eu.robsoncassiano.software</a>.</p>`
+    `<hr /><p>${footerPrefix} <a href="${escapeXml(canonicalUrl)}">eu.robsoncassiano.software</a>.</p>`
   );
   return parts.filter(Boolean).join('\n');
 }

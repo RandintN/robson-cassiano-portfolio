@@ -101,8 +101,9 @@ export const ARTICLE_SOURCES = {
   ],
 };
 
-export function renderArticleSourcesHtml(sources) {
+export function renderArticleSourcesHtml(sources, lang = 'pt-BR') {
   if (!sources?.length) return '';
+  const heading = lang === 'en' ? 'Sources and references' : 'Fontes e referências';
   const escape = (value) =>
     String(value)
       .replace(/&/g, '&amp;')
@@ -115,15 +116,16 @@ export function renderArticleSourcesHtml(sources) {
     .join('\n          ');
 
   return `
-      <section class="article-sources" aria-label="Fontes e referências">
-        <h2>Fontes e referências</h2>
+      <section class="article-sources" aria-label="${heading}">
+        <h2>${heading}</h2>
         <ul>
           ${items}
         </ul>
       </section>`;
 }
 
-export function renderArticleSourcesMarkdown(sources) {
+export function renderArticleSourcesMarkdown(sources, lang = 'pt-BR') {
   if (!sources?.length) return '';
-  return `\n\n## Fontes e referências\n\n${sources.map(([label, url]) => `- [${label}](${url})`).join('\n')}\n`;
+  const heading = lang === 'en' ? 'Sources and references' : 'Fontes e referências';
+  return `\n\n## ${heading}\n\n${sources.map(([label, url]) => `- [${label}](${url})`).join('\n')}\n`;
 }

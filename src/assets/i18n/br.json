@@ -120,5 +120,13 @@
   "ROLE_TEACHER_LINK_TEXT": "Acessar Curso Real English",
   "ROLE_PHILOSOPHER_LINK_TEXT": "Conhecer a Academia Atlântico",
   "SEO_TITLE": "Robson Cassiano: Dev Java Sênior & Mentor 30k+ | 2026",
-  "SEO_DESCRIPTION": "Engenheiro Java sênior e mentor de carreiras internacionais. Veja cases reais, arquitetura backend, entrevistas em inglês e o método para contratos em dólar."
+  "SEO_DESCRIPTION": "Engenheiro Java sênior e mentor de carreiras internacionais. Veja cases reais, arquitetura backend, entrevistas em inglês e o método para contratos em dólar.",
+  "NAV_MAIN_LABEL": "Principal",
+  "LANG_SWITCH_LABEL": "Selecionar idioma",
+  "ARTICLES_ALL_CATEGORY": "Todos os Artigos",
+  "SOCIAL_X_CARD_LABEL": "Perfil de Robson Cassiano no X",
+  "NEWSLETTER_SECTION_LABEL": "Inscrição na lista VIP e acesso ao e-book",
+  "STICKY_MOBILE_ARIA": "Atalho para mentoria internacional",
+  "FOOTER_ABOUT": "Sobre o autor",
+  "FOOTER_PRIVACY": "Política de Privacidade"
 }

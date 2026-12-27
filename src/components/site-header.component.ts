@@ -21,7 +21,11 @@ export class SiteHeaderComponent {
     ...BOOK_BANNER.copy[this.currentLanguage()],
   }));
 
-  changeLanguage(lang: Language) {
+  switchLanguage(event: MouseEvent, lang: Language) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
     this.languageService.setLanguage(lang);
   }
 }

@@ -23,35 +23,37 @@
         class="w-9 h-9 object-contain [scale:1] group-hover:[scale:1.05] transition-[scale] drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
       <div class="flex flex-col">
         <span class="font-bold text-xl tracking-tight text-white">Robson<span class="text-[#dfb15b]">Cassiano</span></span>
-        <span class="text-[10px] tracking-widest uppercase font-semibold text-[#967432] font-mono">迅貫 · Jinkan</span>
+        <span class="text-[10px] tracking-widest uppercase font-semibold text-[#967432] font-mono"><span lang="ja">迅貫</span> · Jinkan</span>
       </div>
     </a>
 
-    <div class="flex md:hidden items-center gap-2 text-slate-400">
-      <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" [attr.aria-pressed]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
-      <span class="text-[#252530]">|</span>
-      <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" [attr.aria-pressed]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
-    </div>
+    <nav [attr.aria-label]="'LANG_SWITCH_LABEL' | translate" class="flex md:hidden items-center gap-1 text-slate-400">
+      <a href="/" lang="pt-BR" hreflang="pt-BR" [attr.aria-current]="currentLanguage() === 'br' ? 'page' : null" (click)="switchLanguage($event, 'br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" class="lang-toggle-link hover:text-[#dfb15b] transition-colors font-bold">PT</a>
+      <span class="text-[#252530]" aria-hidden="true">|</span>
+      <a href="/en/" lang="en" hreflang="en" [attr.aria-current]="currentLanguage() === 'en' ? 'page' : null" (click)="switchLanguage($event, 'en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" class="lang-toggle-link hover:text-[#dfb15b] transition-colors font-bold">EN</a>
+    </nav>
 
     <!-- gap-x-8 + flex-wrap: com sete itens (mais o seletor de idioma) a linha
-         precisa de ~1000px. Sem wrap, entre 768px e ~1000px o seletor BR|EN e o
+         precisa de ~1000px. Sem wrap, entre 768px e ~1000px o seletor PT|EN e o
          botão Contato saíam da viewport, já que a nav liga em md (768px). -->
-    <nav aria-label="Navegação Principal" class="hidden md:flex flex-wrap justify-end items-center gap-x-8 gap-y-3 text-sm font-medium text-slate-400">
-      @for (item of navItems(); track item.labelKey) {
-        @if (item.labelKey === 'NAV_CONTACT') {
-          <a [href]="item.href"
-            class="px-5 py-2.5 bg-gradient-to-r from-[#dfb15b] to-[#c99839] text-[#08080a] rounded-full hover:from-[#f6e0a4] hover:to-[#dfb15b] transition-all font-extrabold shadow-lg shadow-[#dfb15b]/20 hover:shadow-[#dfb15b]/35">{{ item.labelKey | translate }}</a>
-        } @else {
-          <a [href]="item.href" [attr.hreflang]="item.hreflang || null" class="hover:text-[#dfb15b] transition-colors">{{ item.labelKey | translate }}</a>
+    <div class="hidden md:flex flex-wrap justify-end items-center gap-x-8 gap-y-3 text-sm font-medium text-slate-400">
+      <nav [attr.aria-label]="'NAV_MAIN_LABEL' | translate" class="flex flex-wrap justify-end items-center gap-x-8 gap-y-3">
+        @for (item of navItems(); track item.labelKey) {
+          @if (item.labelKey === 'NAV_CONTACT') {
+            <a [href]="item.href"
+              class="px-5 py-2.5 bg-gradient-to-r from-[#dfb15b] to-[#c99839] text-[#08080a] rounded-full hover:from-[#f6e0a4] hover:to-[#dfb15b] transition-all font-extrabold shadow-lg shadow-[#dfb15b]/20 hover:shadow-[#dfb15b]/35">{{ item.labelKey | translate }}</a>
+          } @else {
+            <a [href]="item.href" [attr.hreflang]="item.hreflang || null" class="hover:text-[#dfb15b] transition-colors">{{ item.labelKey | translate }}</a>
+          }
         }
-      }
+      </nav>
 
-      <div class="flex items-center gap-2 ml-4 border-l border-[#252530] pl-4">
-        <button (click)="changeLanguage('br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" [attr.aria-pressed]="currentLanguage() === 'br'" aria-label="BR - Português" class="hover:text-[#dfb15b] transition-colors font-bold">BR</button>
-        <span class="text-[#252530]">|</span>
-        <button (click)="changeLanguage('en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" [attr.aria-pressed]="currentLanguage() === 'en'" aria-label="EN - English" class="hover:text-[#dfb15b] transition-colors font-bold">EN</button>
-      </div>
-    </nav>
+      <nav [attr.aria-label]="'LANG_SWITCH_LABEL' | translate" class="flex items-center gap-1 ml-2 border-l border-[#252530] pl-4">
+        <a href="/" lang="pt-BR" hreflang="pt-BR" [attr.aria-current]="currentLanguage() === 'br' ? 'page' : null" (click)="switchLanguage($event, 'br')" [class.text-[#dfb15b]]="currentLanguage() === 'br'" class="lang-toggle-link hover:text-[#dfb15b] transition-colors font-bold">PT</a>
+        <span class="text-[#252530]" aria-hidden="true">|</span>
+        <a href="/en/" lang="en" hreflang="en" [attr.aria-current]="currentLanguage() === 'en' ? 'page' : null" (click)="switchLanguage($event, 'en')" [class.text-[#dfb15b]]="currentLanguage() === 'en'" class="lang-toggle-link hover:text-[#dfb15b] transition-colors font-bold">EN</a>
+      </nav>
+    </div>
   </header>
 
   <!-- Breadcrumb Navigation -->

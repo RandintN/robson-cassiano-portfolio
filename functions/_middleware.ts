@@ -18,6 +18,7 @@ function markdownVariant(pathname: string): string | null {
   if (clean === "/en") return "/index-en.md";
   if (clean === "/artigos") return "/artigos/index.md";
   if (clean === "/depoimentos") return "/depoimentos/index.md";
+  if (clean === "/en/testimonials") return "/en/testimonials/index.md";
   const article = /^\/artigos\/([a-z0-9-]+)$/i.exec(clean);
   if (article) return `/artigos/${article[1]}.md`;
   return null;
@@ -29,6 +30,7 @@ function canonicalOf(mdPath: string): string {
   if (mdPath === "/index-en.md") return `${SITE_URL}/en/`;
   if (mdPath === "/artigos/index.md") return `${SITE_URL}/artigos/`;
   if (mdPath === "/depoimentos/index.md") return `${SITE_URL}/depoimentos/`;
+  if (mdPath === "/en/testimonials/index.md") return `${SITE_URL}/en/testimonials/`;
   const article = /^\/artigos\/(.+)\.md$/i.exec(mdPath);
   if (article) return `${SITE_URL}/artigos/${article[1]}/`;
   return SITE_URL;
@@ -56,7 +58,9 @@ export const onRequest: PagesFunction<Env> = async (context) => {
         const mdText = await mdResponse.text();
         const tokenCount = Math.round(mdText.length / 4);
         const langMatch = mdText.match(/^- Language:\s*(\S+)/m);
-        const contentLanguage = langMatch?.[1] || (mdPath === "/index-en.md" ? "en" : "pt-BR");
+        const contentLanguage =
+          langMatch?.[1] ||
+          (mdPath === "/index-en.md" || mdPath === "/en/testimonials/index.md" ? "en" : "pt-BR");
  
         return new Response(mdText, {
           status: 200,

@@ -106,27 +106,105 @@ function wrapResponsiveTables(html, isEn) {
 }
 
 for (const art of articles) {
+  const isEnArticle = art.lang === 'en';
+  const articleLang = isEnArticle ? 'en' : 'pt-BR';
+  const ui = isEnArticle
+    ? {
+        homeHref: '/en/',
+        homeLabel: 'Home',
+        blogHref: '/artigos/',
+        blogLabel: 'Blog (PT)',
+        langSwitchHref: '/artigos/',
+        langSwitchHreflang: 'pt-BR',
+        langSwitchTitle: 'Read articles in Portuguese',
+        langSwitchLabel: 'PT',
+        backHref: '/en/#artigos',
+        backPrefix: 'All ',
+        backLabel: 'Articles',
+        videoBadge: 'Original Broadcast',
+        videoPrompt: 'Want to go deeper? Watch the live session behind this essay:',
+        videoIframeTitle: 'Original Broadcast - Robson Cassiano',
+        videoObjectPrefix: 'Original Broadcast',
+        authorSubtitle: 'Software Engineer at Epic Games & Cambridge CELTA Certified Teacher',
+        authorHrefLang: 'pt-BR',
+        bannerLang: 'en',
+        ctaBadge: 'International Technical Advisory',
+        ctaTitle: 'Land Global Senior Engineering Roles ($5k–$12k/mo)',
+        ctaDesc: 'Work directly on <strong class="text-white">system design, technical English, and international contract negotiation</strong> with someone shipping enterprise Java in production.',
+        ctaPrimary: 'Explore Advisory & Real Cases',
+        ctaEbook: 'Download Free Playbook',
+        ctaMore: 'Explore More Articles',
+        footerRights: 'All rights reserved.',
+        testimonialsHref: '/en/testimonials/',
+        testimonialsLabel: 'Testimonials',
+        privacyLabel: 'Privacy Policy (PT)',
+        privacyHreflang: 'pt-BR',
+        capture: {
+          badge: '🎁 Free Ebook & VIP Briefing',
+          title: 'Download Free Playbook: 7 Simple Steps to Land a Global Remote Dev Job',
+          description: "Subscribe for free to get the '7 Simple Steps' playbook, along with architectural insights and international engineering models.",
+          button: 'Download Free Ebook',
+        },
+      }
+    : {
+        homeHref: '/',
+        homeLabel: 'Início',
+        blogHref: '/artigos/',
+        blogLabel: 'Blog',
+        langSwitchHref: '/en/',
+        langSwitchHreflang: 'en',
+        langSwitchTitle: 'Read the English portfolio',
+        langSwitchLabel: 'EN',
+        backHref: '/#artigos',
+        backPrefix: 'Todos os ',
+        backLabel: 'Artigos',
+        videoBadge: 'Gravação Original',
+        videoPrompt: '🎥 Quer se aprofundar? Assista à transmissão que deu origem a este ensaio:',
+        videoIframeTitle: 'Transmissão Original - Robson Cassiano',
+        videoObjectPrefix: 'Transmissão Original',
+        authorSubtitle: 'Software Engineer na Epic Games & Cambridge CELTA Certified Teacher',
+        authorHrefLang: null,
+        bannerLang: 'br',
+        ctaBadge: 'Mentoria Internacional',
+        ctaTitle: 'Conquiste Contratos de R$ 30k a R$ 60k+/mês como Dev Sênior no Exterior',
+        ctaDesc: 'No programa <strong class="text-white">Descomplica DEV Na Gringa</strong>, você domina entrevistas técnicas em inglês ("Real English"), negociação salarial em moeda forte (USD/EUR) e posicionamento estratégico global.',
+        ctaPrimary: 'Conhecer o Método 30k+ & Casos Reais',
+        ctaEbook: 'Baixar E-book Gratuito',
+        ctaMore: 'Explorar Outros Artigos',
+        footerRights: 'Todos os direitos reservados.',
+        testimonialsHref: '/depoimentos/',
+        testimonialsLabel: 'Depoimentos',
+        privacyLabel: 'Política de Privacidade',
+        privacyHreflang: null,
+        capture: {
+          badge: '📬 Acesso Exclusivo & E-book Gratuito',
+          title: 'Conquiste Vagas Internacionais de R$ 30k+/mês',
+          description: 'Receba o e-book 7 Passos Simples DEV na Gringa e acompanhe os bastidores de arquitetura de grandes sistemas globais.',
+          button: 'Garantir Meu Acesso VIP',
+        },
+      };
+
   let rawContent = art.content || '';
   rawContent = rawContent.replace(/^#\s+[^\n]+\n+/, '');
   let articleHtml = renderMarkdown(rawContent);
   articleHtml = injectLocalImageDimensions(articleHtml);
-  articleHtml = wrapResponsiveTables(articleHtml, art.lang === 'en');
+  articleHtml = wrapResponsiveTables(articleHtml, isEnArticle);
   const sources = Array.isArray(art.sources) && art.sources.length
     ? art.sources
     : (ARTICLE_SOURCES[art.slug] || []);
-  const sourcesHtml = renderArticleSourcesHtml(sources);
+  const sourcesHtml = renderArticleSourcesHtml(sources, articleLang);
 
   if (art.youtubeVideoId) {
     const videoCallout = `
       <div class="article-video-callout">
         <div class="flex items-center gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20 uppercase tracking-wider">Gravação Original</span>
-          <span class="text-xs text-slate-300 font-semibold">🎥 Quer se aprofundar? Assista à transmissão que deu origem a este ensaio:</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20 uppercase tracking-wider">${ui.videoBadge}</span>
+          <span class="text-xs text-slate-300 font-semibold">${ui.videoPrompt}</span>
         </div>
         <div class="video-wrapper">
           <iframe 
             src="https://www.youtube.com/embed/${art.youtubeVideoId}?rel=0" 
-            title="Transmissão Original - Robson Cassiano" 
+            title="${ui.videoIframeTitle}" 
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
@@ -164,7 +242,6 @@ for (const art of articles) {
       : `https://eu.robsoncassiano.software/${String(value).replace(/^\/+/, '')}`;
 
   const canonicalUrl = `https://eu.robsoncassiano.software/artigos/${art.slug}/`;
-  const articleLang = art.lang === 'en' ? 'en' : 'pt-BR';
   const ogLocale = articleLang === 'en' ? 'en_US' : 'pt_BR';
   const ogLocaleAlt = articleLang === 'en' ? 'pt_BR' : 'en_US';
   const coverImageUrl = toAbsoluteUrl(art.coverImage || '');
@@ -233,7 +310,7 @@ for (const art of articles) {
     const videoObject = {
       "@type": "VideoObject",
       "@id": `${canonicalUrl}#video`,
-      "name": `Transmissão Original: ${art.title}`,
+      "name": `${ui.videoObjectPrefix}: ${art.title}`,
       "description": art.summary,
       "thumbnailUrl": `https://i.ytimg.com/vi/${art.youtubeVideoId}/hqdefault.jpg`,
       "uploadDate": `${art.date}T10:00:00-03:00`,
@@ -389,12 +466,12 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>
 <body class="min-h-screen antialiased selection:bg-[#dfb15b] selection:text-[#08080a] bg-[#08080a] text-[#f4f4f6]">
 
-  ${buildBookBanner('br')}
+  ${buildBookBanner(ui.bannerLang)}
 
   <!-- Header -->
   <header class="border-b border-[#252530] bg-[#08080a]/90 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
+      <a href="${ui.homeHref}" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
         <img
           src="/assets/icons/logo-header.webp"
           width="36"
@@ -403,13 +480,13 @@ ${JSON.stringify(jsonLd, null, 2)}
           class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 object-contain group-hover:scale-105 transition-transform drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
         <div class="flex flex-col min-w-0">
           <span class="font-bold text-base sm:text-lg tracking-tight text-white group-hover:text-[#dfb15b] transition-colors whitespace-nowrap">Robson<span class="text-[#dfb15b]">Cassiano</span></span>
-          <span class="text-[9px] tracking-widest uppercase font-semibold text-[#967432] font-mono whitespace-nowrap">迅貫 · Jinkan</span>
+          <span class="text-[9px] tracking-widest uppercase font-semibold text-[#967432] font-mono whitespace-nowrap"><span lang="ja">迅貫</span> · Jinkan</span>
         </div>
       </a>
       <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-        <a href="/en/" hreflang="en" title="Read the English portfolio" class="text-xs sm:text-sm font-bold text-slate-400 hover:text-[#dfb15b] transition-colors border border-[#252530] hover:border-[#dfb15b]/40 rounded-lg px-2.5 sm:px-3 py-1.5 whitespace-nowrap">EN</a>
-        <a href="/#artigos" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#dfb15b] transition-colors flex items-center gap-1.5 whitespace-nowrap group">
-          <span class="group-hover:-translate-x-1 transition-transform" aria-hidden="true">&larr;</span> <span><span class="hidden sm:inline">Todos os </span>Artigos</span>
+        <a href="${ui.langSwitchHref}" hreflang="${ui.langSwitchHreflang}" lang="${ui.langSwitchHreflang}" title="${ui.langSwitchTitle}" class="text-xs sm:text-sm font-bold text-slate-400 hover:text-[#dfb15b] transition-colors border border-[#252530] hover:border-[#dfb15b]/40 rounded-lg px-2.5 sm:px-3 py-1.5 whitespace-nowrap">${ui.langSwitchLabel}</a>
+        <a href="${ui.backHref}" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#dfb15b] transition-colors flex items-center gap-1.5 whitespace-nowrap group">
+          <span class="group-hover:-translate-x-1 transition-transform" aria-hidden="true">&larr;</span> <span><span class="hidden sm:inline">${ui.backPrefix}</span>${ui.backLabel}</span>
         </a>
       </div>
     </div>
@@ -418,9 +495,9 @@ ${JSON.stringify(jsonLd, null, 2)}
   <!-- Breadcrumb -->
   <nav aria-label="Breadcrumb" class="max-w-4xl mx-auto px-6 pt-6">
     <ol class="flex items-center gap-2 text-xs text-slate-400">
-      <li><a href="/" class="hover:text-[#dfb15b] transition-colors">Início</a></li>
+      <li><a href="${ui.homeHref}" class="hover:text-[#dfb15b] transition-colors">${ui.homeLabel}</a></li>
       <li>/</li>
-      <li><a href="/artigos/" class="hover:text-[#dfb15b] transition-colors">Blog</a></li>
+      <li><a href="${ui.blogHref}"${isEnArticle ? ' hreflang="pt-BR"' : ''} class="hover:text-[#dfb15b] transition-colors">${ui.blogLabel}</a></li>
       <li>/</li>
       <li class="text-[#dfb15b] truncate max-w-xs">${art.title}</li>
     </ol>
@@ -454,8 +531,8 @@ ${JSON.stringify(jsonLd, null, 2)}
          <div class="flex items-center gap-4 pt-4 border-t border-[#252530]">
            <img src="https://storage.robsoncassiano.software/Robson-Cassiano.webp" width="48" height="48" alt="Robson Cassiano" class="w-12 h-12 rounded-full border border-[#dfb15b]/30 object-cover shadow-md shadow-[#dfb15b]/10">
            <div>
-             <a href="/sobre/" class="text-base font-bold text-white block hover:text-[#dfb15b] transition-colors">Robson Cassiano</a>
-             <span class="text-xs text-slate-400 block">Software Engineer na Epic Games & Cambridge CELTA Certified Teacher</span>
+             <a href="/sobre/"${ui.authorHrefLang ? ` hreflang="${ui.authorHrefLang}"` : ''} class="text-base font-bold text-white block hover:text-[#dfb15b] transition-colors">Robson Cassiano</a>
+             <span class="text-xs text-slate-400 block">${ui.authorSubtitle}</span>
            </div>
          </div>
       </header>
@@ -469,24 +546,24 @@ ${JSON.stringify(jsonLd, null, 2)}
       <!-- Pre-Sold Authority / Mentorship Banner -->
       <section class="mt-12 p-8 rounded-2xl bg-gradient-to-b from-[#141418] to-[#0e0e12] border border-[#dfb15b]/30 shadow-2xl shadow-[#dfb15b]/5 relative overflow-hidden">
         <div class="inline-block px-3 py-1 rounded-full bg-[#dfb15b]/10 border border-[#dfb15b]/25 text-[#dfb15b] text-xs font-bold mb-3 uppercase tracking-wider">
-          Mentoria Executiva Internacional
+          ${ui.ctaBadge}
         </div>
         <h3 class="text-2xl font-bold text-white mb-3">
-          Conquiste Contratos de R$ 30k a R$ 60k+/mês como Dev Sênior no Exterior
+          ${ui.ctaTitle}
         </h3>
         <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-          No programa <strong class="text-white">Descomplica DEV Na Gringa</strong>, você domina entrevistas técnicas em inglês ("Real English"), negociação salarial em moeda forte (USD/EUR) e posicionamento estratégico global.
+          ${ui.ctaDesc}
         </p>
         <div class="flex flex-wrap gap-4">
           <a href="https://global.robsoncassiano.software/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-gradient-to-r from-[#dfb15b] to-[#c99839] hover:from-[#f6e0a4] hover:to-[#dfb15b] text-[#08080a] font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-[#dfb15b]/20 hover:shadow-[#dfb15b]/35 inline-flex items-center gap-2">
-            <span>Conhecer o Método 30k+ &amp; Casos Reais</span>
-            <span>&rarr;</span>
+            <span>${ui.ctaPrimary}</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
           <a href="https://robsoncassiano.software/7-passos-simples-dev-na-gringa" data-capture-open target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#16161c] hover:bg-[#1f1f27] border border-[#252530] hover:border-[#dfb15b]/40 text-[#dfb15b] hover:text-[#f6e0a4] text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer">
-            <span>📖 Baixar E-book Gratuito</span>
+            <span>📖 ${ui.ctaEbook}</span>
           </a>
-          <a href="/#artigos" class="px-5 py-3 rounded-xl bg-[#16161c] hover:bg-[#1f1f27] border border-[#252530] hover:border-[#dfb15b]/40 text-slate-300 hover:text-white text-sm font-semibold transition-colors">
-            Explorar Outros Artigos
+          <a href="${ui.backHref}" class="px-5 py-3 rounded-xl bg-[#16161c] hover:bg-[#1f1f27] border border-[#252530] hover:border-[#dfb15b]/40 text-slate-300 hover:text-white text-sm font-semibold transition-colors">
+            ${ui.ctaMore}
           </a>
         </div>
       </section>
@@ -496,8 +573,8 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   <!-- Footer -->
   <footer class="border-t border-[#252530] py-10 mt-16 bg-[#08080a] text-center text-xs text-slate-500">
-    <p>© ${new Date().getFullYear()} Robson Cassiano. Todos os direitos reservados.</p>
-    <p class="mt-2"><a href="/" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">eu.robsoncassiano.software</a> | <a href="https://global.robsoncassiano.software/" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">global.robsoncassiano.software</a> | <a href="/depoimentos/" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Depoimentos</a> | <a href="/privacidade/" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Política de Privacidade</a> | <a href="/rss.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">RSS</a> | <a href="/atom.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Atom</a></p>
+    <p>© ${new Date().getFullYear()} Robson Cassiano. ${ui.footerRights}</p>
+    <p class="mt-2"><a href="${ui.homeHref}" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">eu.robsoncassiano.software</a> | <a href="https://global.robsoncassiano.software/" class="text-[#dfb15b] hover:text-[#f6e0a4] hover:underline transition-colors">global.robsoncassiano.software</a> | <a href="${ui.testimonialsHref}" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">${ui.testimonialsLabel}</a> | <a href="/privacidade/"${ui.privacyHreflang ? ` hreflang="${ui.privacyHreflang}"` : ''} class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">${ui.privacyLabel}</a> | <a href="/rss.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">RSS</a> | <a href="/atom.xml" class="text-slate-400 hover:text-[#dfb15b] hover:underline transition-colors">Atom</a></p>
   </footer>
 
   <!-- Sovereign Cloudflare Lead Capture Modal (lazy, fora da dobra) -->
@@ -508,10 +585,10 @@ ${JSON.stringify(jsonLd, null, 2)}
         source: 'artigo-' + art.slug,
         mode: 'modal',
         lang: articleLang === 'en' ? 'en' : 'pt-BR',
-        badge: '📬 Acesso Exclusivo & E-book Gratuito',
-        title: 'Conquiste Vagas Internacionais de R$ 30k+/mês',
-        description: 'Receba o e-book 7 Passos Simples DEV na Gringa e acompanhe os bastidores de arquitetura de grandes sistemas globais.',
-        button: 'Garantir Meu Acesso VIP'
+        badge: ui.capture.badge,
+        title: ui.capture.title,
+        description: ui.capture.description,
+        button: ui.capture.button
       })};
       let loaded = false;
       const loadCapture = () => {
@@ -566,7 +643,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   if (art.youtubeVideoId) {
     markdownMeta.push(`- Original broadcast: https://www.youtube.com/watch?v=${art.youtubeVideoId}`);
   }
-  const markdownDoc = `${markdownMeta.join('\n')}\n\n---\n\n${markdownBody}${renderArticleSourcesMarkdown(sources)}`;
+  const markdownDoc = `${markdownMeta.join('\n')}\n\n---\n\n${markdownBody}${renderArticleSourcesMarkdown(sources, articleLang)}`;
   await Bun.write(path.join(distDir, 'artigos', `${art.slug}.md`), markdownDoc);
 }
 

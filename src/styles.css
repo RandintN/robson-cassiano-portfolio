@@ -248,6 +248,30 @@
   }
 }
 
+/* Seletor de idioma: alvo mínimo WCAG 2.5.8 (24px) e 44px em dispositivos de toque */
+.lang-toggle-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding-inline: 0.35rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.lang-toggle-link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+@media (pointer: coarse) {
+  .lang-toggle-link {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

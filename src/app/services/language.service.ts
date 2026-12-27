@@ -46,8 +46,6 @@ export class LanguageService {
   }
 
   setLanguage(lang: Language) {
-    this.currentLanguage.set(lang);
-
     if (typeof window !== 'undefined') {
       const currentPath = window.location.pathname;
       const hash = window.location.hash || '';
@@ -58,6 +56,8 @@ export class LanguageService {
         window.history.pushState(null, '', '/' + hash);
       }
     }
+
+    this.currentLanguage.set(lang);
   }
 
   translate(key: string): string {

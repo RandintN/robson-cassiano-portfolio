@@ -1,5 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
-import { LanguageService } from '../app/services/language.service';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, effect, inject } from '@angular/core';
+import { Language, LanguageService } from '../app/services/language.service';
 
 @Component({
   selector: 'app-capture-embed',
@@ -20,6 +20,19 @@ import { LanguageService } from '../app/services/language.service';
 export class CaptureEmbedComponent implements AfterViewInit, OnDestroy {
   private readonly languageService = inject(LanguageService);
   private observer?: IntersectionObserver;
+  private mutationObserver?: MutationObserver;
+  private mountedLang: Language | null = null;
+  private isActivated = false;
+
+  constructor() {
+    effect(() => {
+      const lang = this.languageService.language();
+      if (!this.isActivated || this.mountedLang === lang || typeof window === 'undefined') {
+        return;
+      }
+      this.reloadCaptureEmbed(lang);
+    });
+  }
 
   ngAfterViewInit() {
     if (typeof window === 'undefined') return;
@@ -47,29 +60,49 @@ export class CaptureEmbedComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.observer?.disconnect();
+    this.mutationObserver?.disconnect();
+  }
+
+  private reloadCaptureEmbed(lang: Language) {
+    const container = document.getElementById('newsletter-container');
+    if (!container) return;
+    this.mutationObserver?.disconnect();
+    this.mutationObserver = undefined;
+    document.querySelectorAll('script[src*="capture.robsoncassiano.software/embed.js"]').forEach((el) => el.remove());
+    container.replaceChildren();
+    this.injectScript(container, lang);
   }
 
   private activateCaptureEmbed() {
     const container = document.getElementById('newsletter-container');
     if (!container) return;
 
+    this.isActivated = true;
+
+    if (document.querySelector('script[src*="capture.robsoncassiano.software/embed.js"]')) {
+      this.mountedLang = this.languageService.language();
+      return;
+    }
+
+    this.injectScript(container, this.languageService.language());
+  }
+
+  private injectScript(container: HTMLElement, lang: Language) {
     const removeSkeleton = () => {
       const skeleton = document.getElementById('newsletter-skeleton');
       if (skeleton) skeleton.remove();
     };
 
-    const mutationObserver = new MutationObserver(() => {
+    this.mutationObserver?.disconnect();
+    this.mutationObserver = new MutationObserver(() => {
       const hasOtherChildren = Array.from(container.children).some((child) => child.id !== 'newsletter-skeleton');
       if (hasOtherChildren) {
         removeSkeleton();
-        mutationObserver.disconnect();
+        this.mutationObserver?.disconnect();
+        this.mutationObserver = undefined;
       }
     });
-    mutationObserver.observe(container, { childList: true });
-
-    if (document.querySelector('script[src*="capture.robsoncassiano.software/embed.js"]')) {
-      return;
-    }
+    this.mutationObserver.observe(container, { childList: true });
 
     const script = document.createElement('script');
     script.src = 'https://capture.robsoncassiano.software/embed.js?v=3';
@@ -82,7 +115,7 @@ export class CaptureEmbedComponent implements AfterViewInit, OnDestroy {
     script.setAttribute('data-site', 'portfolio');
     // Os textos internos do SDK (placeholders, autocorreção de e-mail, estados de
     // carregamento/erro/sucesso) vêm do dicionário do próprio embed.
-    script.setAttribute('data-lang', this.languageService.language() === 'en' ? 'en' : 'pt-BR');
+    script.setAttribute('data-lang', lang === 'en' ? 'en' : 'pt-BR');
 
     script.onload = removeSkeleton;
 
@@ -90,6 +123,7 @@ export class CaptureEmbedComponent implements AfterViewInit, OnDestroy {
     script.setAttribute('data-title', this.languageService.translate('NEWSLETTER_TITLE'));
     script.setAttribute('data-description', this.languageService.translate('NEWSLETTER_DESC'));
     script.setAttribute('data-button', this.languageService.translate('NEWSLETTER_BUTTON'));
+    this.mountedLang = lang;
     document.body.appendChild(script);
   }
 }

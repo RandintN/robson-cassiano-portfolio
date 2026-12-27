@@ -42,7 +42,7 @@
               [class.hover:border-[#dfb15b]/40]="contentService.selectedCategory() !== cat"
               class="px-4 py-2 rounded-full border border-[#252530] text-xs font-semibold transition-all"
             >
-              {{ cat === 'all' ? 'Todos os Artigos' : cat }}
+              {{ cat === 'all' ? ('ARTICLES_ALL_CATEGORY' | translate) : contentService.categoryLabel(cat, languageService.language()) }}
             </button>
           }
         </div>

@@ -50,20 +50,20 @@
         <p class="text-xs text-slate-400">
            <a href="/artigos/" class="hover:text-[#dfb15b] transition-colors">Blog</a>
            ·
-           <a href="/sobre/" class="hover:text-[#dfb15b] transition-colors">Sobre o autor</a>
+           <a href="/sobre/" [attr.hreflang]="currentLanguage() === 'en' ? 'pt-BR' : null" class="hover:text-[#dfb15b] transition-colors">{{ 'FOOTER_ABOUT' | translate }}</a>
            ·
            <a href="/rss.xml" class="hover:text-[#dfb15b] transition-colors">RSS</a>
           ·
           <a href="/atom.xml" class="hover:text-[#dfb15b] transition-colors">Atom</a>
           ·
-          <a href="/privacidade/" class="hover:text-[#dfb15b] transition-colors">{{ currentLanguage() === 'en' ? 'Privacy Policy' : 'Política de Privacidade' }}</a>
+          <a href="/privacidade/" [attr.hreflang]="currentLanguage() === 'en' ? 'pt-BR' : null" class="hover:text-[#dfb15b] transition-colors">{{ 'FOOTER_PRIVACY' | translate }}</a>
         </p>
       </div>
     </div>
   </footer>
 
   <!-- ================= CRO: STICKY MOBILE CTA BAR ================= -->
-  <aside aria-label="CTA Flutuante Mobile"
+  <aside [attr.aria-label]="'STICKY_MOBILE_ARIA' | translate"
     class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#08080a]/95 backdrop-blur-md border-t border-[#252530] p-3 px-4 flex items-center justify-between shadow-2xl">
     <div class="flex flex-col">
       <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">{{ 'HERO_BADGE' | translate }}</span>

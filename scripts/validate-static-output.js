@@ -148,9 +148,10 @@ for (const [file, lang, minText] of [
       shellNav[0].includes(`href="${expectedDepHref}"`) && shellNav[0].includes(`hreflang="${expectedHreflang}"`),
       shellNav[0].replace(/\s+/g, ' ').slice(0, 200)
     );
+    const expectedArticlesHref = isEnShell ? '/en/#artigos' : '#artigos';
     check(
       `${file}: depoimentos vem logo depois dos artigos na nav`,
-      new RegExp(`href="#artigos"[^>]*>[\\s\\S]*?<a href="${expectedDepHref.replace(/\//g, '\\/')}"`).test(shellNav[0])
+      new RegExp(`href="${expectedArticlesHref.replace(/\//g, '\\/')}"[^>]*>[\\s\\S]*?<a href="${expectedDepHref.replace(/\//g, '\\/')}"`).test(shellNav[0])
     );
   }
 
@@ -421,7 +422,8 @@ for (const article of articles) {
   if (markdown) {
     check(`${article.slug}.md: canonical declarada`, markdown.includes(`Canonical URL: ${canonical}`));
     check(`${article.slug}.md: corpo não vazio`, markdown.split('\n').length > 20);
-    check(`${article.slug}.md: fontes externas`, /## Fontes e referências/.test(markdown) && /https:\/\//.test(markdown));
+    const expectedSourcesHeading = article.lang === 'en' ? /## Sources and references/ : /## Fontes e referências/;
+    check(`${article.slug}.md: fontes externas`, expectedSourcesHeading.test(markdown) && /https:\/\//.test(markdown));
   }
   const sourcesSection = (html.match(/<section class="article-sources"[\s\S]*?<\/section>/) || [''])[0];
   check(`${article.slug}: fontes externas no HTML`, /href="https:\/\//.test(sourcesSection));
@@ -803,6 +805,31 @@ for (const [pageRel, pageLang] of bannerTargets) {
 const privacyHtml = read(path.join(distDir, 'privacidade', 'index.html'));
 if (privacyHtml) {
   check('privacidade/index.html: sem faixa promocional do livro', !privacyHtml.includes('class="book-banner"'));
+}
+
+// ---------------------------------------------------------------------------
+// 8. Paridade i18n, artigos em inglês e 404 bilíngue (Fase 1).
+// ---------------------------------------------------------------------------
+const brKeys = Object.keys(i18nBr);
+const enKeys = Object.keys(i18nEn);
+const onlyBr = brKeys.filter((k) => !(k in i18nEn));
+const onlyEn = enKeys.filter((k) => !(k in i18nBr));
+check('i18n: paridade total de chaves entre br.json e en.json', onlyBr.length === 0 && onlyEn.length === 0, `onlyBr=${onlyBr.join(',')} onlyEn=${onlyEn.join(',')}`);
+
+for (const art of articles.filter((a) => a.lang === 'en')) {
+  const rel = path.join('artigos', art.slug, 'index.html');
+  const html = read(path.join(distDir, rel));
+  if (!html) continue;
+  check(`${rel}: artigo EN usa faixa Book (PT)`, html.includes('Book (PT)'));
+  check(`${rel}: artigo EN localiza rodapé e CTA`, html.includes('All rights reserved.') && html.includes('Privacy Policy (PT)') && !html.includes('Todos os direitos reservados.'));
+  check(`${rel}: artigo EN localiza fontes e referências`, !html.includes('Fontes e referências'));
+  check(`${rel}: artigo EN não vaza modal de captura em PT`, !html.includes('Garantir Meu Acesso VIP'));
+  check(`${rel}: artigo EN não vaza metadados de leitura/categoria em PT`, !html.includes('min de leitura') && !html.includes('Carreira &amp; Engenharia') && !html.includes('Carreira & Engenharia'));
+}
+
+const notFoundHtml = read(path.join(distDir, '404.html'));
+if (notFoundHtml) {
+  check('404.html: inclui bloco em inglês e link para /en/', notFoundHtml.includes('lang="en"') && notFoundHtml.includes('href="/en/"'));
 }
 
 // ---------------------------------------------------------------------------
