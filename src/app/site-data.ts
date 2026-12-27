@@ -12,6 +12,38 @@ export interface NavItem {
   hreflang?: string;
 }
 
+export interface BookBannerCopy {
+  ariaLabel: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  cta: string;
+  newTabHint: string;
+}
+
+export const BOOK_BANNER = {
+  url: 'https://link.amazon/B0bDaLRlW',
+  rel: 'noopener noreferrer sponsored',
+  copy: {
+    br: {
+      ariaLabel: 'Livro na Amazon',
+      badge: 'Livro',
+      title: 'Receba Sua Oferta em Dólar',
+      subtitle: 'Guia de carreira internacional para devs',
+      cta: 'Ver na Amazon',
+      newTabHint: '(abre em nova aba)',
+    },
+    en: {
+      ariaLabel: 'Book on Amazon',
+      badge: 'Book (PT)',
+      title: 'Receba Sua Oferta em Dólar',
+      subtitle: 'International tech career guide for devs',
+      cta: 'View on Amazon',
+      newTabHint: '(opens in a new tab)',
+    },
+  } satisfies Record<'br' | 'en', BookBannerCopy>,
+} as const;
+
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/robsoncassiano-software/' },
   { id: 'github', name: 'GitHub', url: 'https://github.com/randintn' },

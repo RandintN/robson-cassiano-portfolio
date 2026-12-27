@@ -20,6 +20,7 @@ import {
   profilePageIdFor,
   PERSON_ID,
 } from '../../src/app/structured-data.ts';
+import { buildBookBanner } from './book-banner.js';
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -498,6 +499,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   <link rel="stylesheet" href="${stylesHref}">
   <style>
+    html { scroll-padding-top: 5rem; }
     body { background-color: #08080a; color: #cbd5e1; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; line-height: 1.7; }
     .dep-wrap { max-width: 68rem; margin: 0 auto; padding: 0 24px; }
     .dep-header { border-bottom: 1px solid #252530; position: sticky; top: 0; background: #08080a; z-index: 20; }
@@ -653,6 +655,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   </style>
 </head>
 <body>
+  ${buildBookBanner(isEn ? 'en' : 'br')}
   <header class="dep-header">
     <div class="dep-header-in">
       <a class="dep-brand" href="${breadcrumbHomeUrl}"><span>Robson<em>Cassiano</em></span></a>

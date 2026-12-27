@@ -13,6 +13,7 @@
  */
 
 import { FAQ_NUMBERS, PROOF_NUMBERS, SOCIAL_LINKS, buildNavItems } from '../../src/app/site-data.ts';
+import { BOOK_BANNER_CSS, buildBookBanner } from './book-banner.js';
 import {
   buildHomeProfilePage,
   buildOrganization,
@@ -49,8 +50,8 @@ export const shellInline = (value) =>
 const SHELL_CSS = `
 #static-shell{background-color:#08080a;color:#f4f4f6;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;min-height:100vh}
 #static-shell *{box-sizing:border-box}
-#static-shell a{color:#dfb15b;text-decoration:none}
-#static-shell a:hover{color:#f6e0a4}
+#static-shell a:not(.book-banner__link){color:#dfb15b;text-decoration:none}
+#static-shell a:not(.book-banner__link):hover{color:#f6e0a4}
 #static-shell .ss-wrap{max-width:64rem;margin:0 auto;padding:0 24px}
 #static-shell .ss-header{border-bottom:1px solid #252530;position:sticky;top:0;background:#08080a;z-index:10}
 #static-shell .ss-header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;max-width:64rem;margin:0 auto}
@@ -148,7 +149,9 @@ export function buildStaticShell({ lang, t, articles, translations = {} }) {
     .join('\n');
 
   return `<div id="static-shell" lang="${isEn ? 'en' : 'pt-BR'}">
-    <style>${SHELL_CSS}</style>
+    <style>${SHELL_CSS}${BOOK_BANNER_CSS}</style>
+
+    ${buildBookBanner(lang)}
 
     <header class="ss-header">
       <div class="ss-header-in">
@@ -342,6 +345,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   <link rel="stylesheet" href="${stylesHref}">
   <style>
+    html { scroll-padding-top: 5rem; }
     body { background-color: #08080a; color: #cbd5e1; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; }
     .hub-wrap { max-width: 64rem; margin: 0 auto; padding: 0 24px; }
     .hub-header { border-bottom: 1px solid #252530; position: sticky; top: 0; background: #08080a; z-index: 20; }
@@ -368,6 +372,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   </style>
 </head>
 <body>
+  ${buildBookBanner('br')}
   <header class="hub-header">
     <div class="hub-header-in">
       <a class="hub-brand" href="/"><span>Robson<em>Cassiano</em></span></a>

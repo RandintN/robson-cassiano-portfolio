@@ -21,6 +21,7 @@ import {
 } from './lib/static-shell.js';
  import { buildPrivacyPage } from './lib/privacy-page.js';
 import { buildAuthorPage } from './lib/author-page.js';
+import { buildBookBanner } from './lib/book-banner.js';
 import { ARTICLE_SOURCES, renderArticleSourcesHtml, renderArticleSourcesMarkdown } from './lib/article-sources.js';
 import { buildTestimonialsPage, buildTestimonialsMarkdown, readWebpDimensions } from './lib/testimonials-page.js';
 import { buildRssFeed, buildAtomFeed } from './lib/feeds.js';
@@ -94,11 +95,22 @@ const escapeAttr = (value = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
+function wrapResponsiveTables(html, isEn) {
+  const label = isEn
+    ? 'Data table (scroll horizontally if needed)'
+    : 'Tabela de dados (role horizontalmente se necessário)';
+  return html.replace(
+    /<table\b[\s\S]*?<\/table>/gi,
+    (table) => `<div class="article-table-wrap" tabindex="0" role="region" aria-label="${label}">${table}</div>`
+  );
+}
+
 for (const art of articles) {
   let rawContent = art.content || '';
   rawContent = rawContent.replace(/^#\s+[^\n]+\n+/, '');
   let articleHtml = renderMarkdown(rawContent);
   articleHtml = injectLocalImageDimensions(articleHtml);
+  articleHtml = wrapResponsiveTables(articleHtml, art.lang === 'en');
   const sources = Array.isArray(art.sources) && art.sources.length
     ? art.sources
     : (ARTICLE_SOURCES[art.slug] || []);
@@ -337,6 +349,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     }
   </script>
   <style>
+    html { scroll-padding-top: 5rem; }
     body { background-color: #08080a; color: #cbd5e1; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     .article-body h1 { font-size: 1.875rem; font-weight: 800; color: #ffffff; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3; }
     .article-body h2 { font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-top: 2rem; margin-bottom: 0.75rem; border-left: 4px solid #dfb15b; padding-left: 0.75rem; }
@@ -352,7 +365,9 @@ ${JSON.stringify(jsonLd, null, 2)}
     .article-body pre { background: #0e0e12; border: 1px solid #252530; border-radius: 0.75rem; padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; font-family: ui-monospace, monospace; font-size: 0.9rem; color: #f8fafc; }
     .article-body code { font-family: ui-monospace, monospace; font-size: 0.875rem; color: #dfb15b; background: rgba(20, 20, 24, 0.9); padding: 0.2rem 0.4rem; border-radius: 0.25rem; }
     .article-body pre code { color: #f8fafc; background: transparent; padding: 0; }
-    .article-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; border: 1px solid #252530; border-radius: 0.75rem; overflow: hidden; }
+    .article-table-wrap { overflow-x: auto; max-inline-size: 100%; margin: 1.5rem 0; border: 1px solid #252530; border-radius: 0.75rem; -webkit-overflow-scrolling: touch; }
+    .article-table-wrap:focus-visible { outline: 2px solid #dfb15b; outline-offset: 2px; }
+    .article-body table { width: 100%; border-collapse: collapse; margin: 0; border-style: hidden; }
     .article-body th { background-color: #16161c; color: #ffffff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid #252530; font-size: 0.9rem; }
     .article-body td { padding: 0.75rem 1rem; border: 1px solid #252530; color: #cbd5e1; font-size: 0.95rem; }
     .article-body tr:nth-child(even) { background-color: rgba(22, 22, 28, 0.4); }
@@ -374,25 +389,27 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>
 <body class="min-h-screen antialiased selection:bg-[#dfb15b] selection:text-[#08080a] bg-[#08080a] text-[#f4f4f6]">
 
+  ${buildBookBanner('br')}
+
   <!-- Header -->
   <header class="border-b border-[#252530] bg-[#08080a]/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
         <img
           src="/assets/icons/logo-header.webp"
           width="36"
           height="36"
           alt="Robson Cassiano"
-          class="w-9 h-9 object-contain group-hover:scale-105 transition-transform drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
-        <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-tight text-white group-hover:text-[#dfb15b] transition-colors">Robson<span class="text-[#dfb15b]">Cassiano</span></span>
-          <span class="text-[9px] tracking-widest uppercase font-semibold text-[#967432] font-mono">迅貫 · Jinkan</span>
+          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 object-contain group-hover:scale-105 transition-transform drop-shadow-[0_2px_10px_rgba(223,177,91,0.25)]" />
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white group-hover:text-[#dfb15b] transition-colors whitespace-nowrap">Robson<span class="text-[#dfb15b]">Cassiano</span></span>
+          <span class="text-[9px] tracking-widest uppercase font-semibold text-[#967432] font-mono whitespace-nowrap">迅貫 · Jinkan</span>
         </div>
       </a>
-      <div class="flex items-center gap-4">
-        <a href="/en/" hreflang="en" title="Read the English portfolio" class="text-sm font-bold text-slate-400 hover:text-[#dfb15b] transition-colors border border-[#252530] hover:border-[#dfb15b]/40 rounded-lg px-3 py-1.5">EN</a>
-        <a href="/#artigos" class="text-sm font-semibold text-slate-300 hover:text-[#dfb15b] transition-colors flex items-center gap-1.5 group">
-          <span class="group-hover:-translate-x-1 transition-transform">&larr;</span> <span>Todos os Artigos</span>
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+        <a href="/en/" hreflang="en" title="Read the English portfolio" class="text-xs sm:text-sm font-bold text-slate-400 hover:text-[#dfb15b] transition-colors border border-[#252530] hover:border-[#dfb15b]/40 rounded-lg px-2.5 sm:px-3 py-1.5 whitespace-nowrap">EN</a>
+        <a href="/#artigos" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#dfb15b] transition-colors flex items-center gap-1.5 whitespace-nowrap group">
+          <span class="group-hover:-translate-x-1 transition-transform" aria-hidden="true">&larr;</span> <span><span class="hidden sm:inline">Todos os </span>Artigos</span>
         </a>
       </div>
     </div>

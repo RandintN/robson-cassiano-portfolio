@@ -774,6 +774,38 @@ if (distHeaders) {
 }
 
 // ---------------------------------------------------------------------------
+// 7. Faixa superior fixa (estática) do livro na Amazon em todas as páginas editoriais.
+// ---------------------------------------------------------------------------
+const BOOK_URL = 'https://link.amazon/B0bDaLRlW';
+const bannerTargets = [
+  ['index.html', 'br'],
+  [path.join('en', 'index.html'), 'en'],
+  [path.join('artigos', 'index.html'), 'br'],
+  ...articles.map((art) => [path.join('artigos', art.slug, 'index.html'), 'br']),
+  [path.join('sobre', 'index.html'), 'br'],
+  [path.join('depoimentos', 'index.html'), 'br'],
+  [path.join('en', 'testimonials', 'index.html'), 'en'],
+];
+for (const [pageRel, pageLang] of bannerTargets) {
+  const html = read(path.join(distDir, pageRel));
+  if (!html) continue;
+  const bannerIdx = html.indexOf('<aside class="book-banner"');
+  const headerIdx = html.indexOf('<header');
+  check(`${pageRel}: faixa do livro presente antes do header`, bannerIdx !== -1 && (headerIdx === -1 || bannerIdx < headerIdx));
+  check(
+    `${pageRel}: faixa do livro aponta para ${BOOK_URL} com rel sponsored`,
+    html.includes(`href="${BOOK_URL}"`) && /rel="[^"]*\bsponsored\b[^"]*"/.test(html)
+  );
+  if (pageLang === 'en') {
+    check(`${pageRel}: faixa do livro identifica edição em português`, html.includes('Book (PT)'));
+  }
+}
+const privacyHtml = read(path.join(distDir, 'privacidade', 'index.html'));
+if (privacyHtml) {
+  check('privacidade/index.html: sem faixa promocional do livro', !privacyHtml.includes('class="book-banner"'));
+}
+
+// ---------------------------------------------------------------------------
 const label = problems.length === 0 ? 'OK' : 'FALHOU';
 console.log(`\n${problems.length === 0 ? '✓' : '✗'} Validação do build: ${label} (${checks.total} verificações)`);
 if (problems.length) {

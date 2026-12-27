@@ -1,3 +1,17 @@
+  <!-- Book Announcement Bar -->
+  <aside class="book-banner" [attr.aria-label]="bookBanner().ariaLabel">
+    <a class="book-banner__link" [href]="bookBanner().url" target="_blank" [attr.rel]="bookBanner().rel">
+      <span class="book-banner__badge">{{ bookBanner().badge }}</span>
+      <span class="book-banner__text">
+        <strong class="book-banner__title">{{ bookBanner().title }}</strong>
+        <span class="book-banner__sep" aria-hidden="true">·</span>
+        <span class="book-banner__sub">{{ bookBanner().subtitle }}</span>
+      </span>
+      <span class="book-banner__cta">{{ bookBanner().cta }} <span class="book-banner__arrow" aria-hidden="true">&rarr;</span></span>
+      <span class="book-banner__sr"> {{ bookBanner().newTabHint }}</span>
+    </a>
+  </aside>
+
   <!-- Header -->
   <header class="container mx-auto px-6 py-6 flex justify-between items-center z-10">
     <a [href]="navPrefix() || '/'" class="flex items-center gap-3 group">

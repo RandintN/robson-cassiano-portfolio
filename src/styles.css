@@ -119,6 +119,135 @@
   scale: 1.01;
 }
 
+/*
+ * Faixa superior do livro (manter em sincronia com BOOK_BANNER_CSS em scripts/lib/book-banner.js).
+ * Estática no fluxo normal acima do <header> para evitar empilhar duas barras sticky.
+ */
+.book-banner {
+  width: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(223, 177, 91, 0.04),
+      rgba(223, 177, 91, 0.11) 50%,
+      rgba(223, 177, 91, 0.04)
+    ),
+    var(--color-obsidian);
+  border-bottom: 1px solid rgba(223, 177, 91, 0.24);
+  font-family: var(--font-sans);
+}
+
+.book-banner a.book-banner__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  color: #f4f4f6;
+  text-decoration: none;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.book-banner a.book-banner__link:hover {
+  background: rgba(223, 177, 91, 0.08);
+  color: #f4f4f6;
+}
+
+.book-banner a.book-banner__link:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+.book-banner .book-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 177, 91, 0.45);
+  background: rgba(223, 177, 91, 0.12);
+  color: var(--color-gold);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.book-banner .book-banner__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.book-banner .book-banner__title {
+  color: #f4f4f6;
+  font-weight: 700;
+}
+
+.book-banner .book-banner__sep {
+  color: #90909a;
+}
+
+.book-banner .book-banner__sub {
+  color: #d4d4dc;
+}
+
+.book-banner .book-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-gold);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.book-banner a.book-banner__link:hover .book-banner__cta {
+  color: var(--color-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book-banner .book-banner__arrow {
+  display: inline-block;
+  transition: translate 0.2s ease;
+}
+
+.book-banner a.book-banner__link:hover .book-banner__arrow {
+  translate: 2px 0;
+}
+
+.book-banner .book-banner__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 639px) {
+  .book-banner a.book-banner__link {
+    font-size: 0.75rem;
+    gap: 0.25rem 0.5rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .book-banner .book-banner__sep,
+  .book-banner .book-banner__sub {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
