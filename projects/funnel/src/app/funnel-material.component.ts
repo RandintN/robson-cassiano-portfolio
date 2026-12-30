@@ -85,15 +85,15 @@ import { FUNNEL } from './funnel.config';
               <span class="text-slate-400">Pede com as palavras que quiser. Não precisa saber quem vai fazer.</span>
             </div>
             <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 px-5 py-4">
-              <strong class="text-white">👑 Mestre Arsenal</strong>
+              <strong class="text-white">⚔️ Mestre Arsenal</strong>
               <span class="text-slate-400">É o líder geral. Passa para o líder daquele projeto.</span>
             </div>
             <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 px-5 py-4">
-              <strong class="text-white">👑 Líder do projeto</strong>
+              <strong class="text-white">🛡️ Líder do projeto</strong>
               <span class="text-slate-400">Divide entre os bots e confere o que eles fizeram.</span>
             </div>
             <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 px-5 py-4">
-              <strong class="text-white">Bots</strong>
+              <strong class="text-white">🗡️ Bots</strong>
               <span class="text-slate-400">Cada um cuida de uma coisa só.</span>
             </div>
             <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 px-5 py-4">
@@ -106,20 +106,20 @@ import { FUNNEL } from './funnel.config';
             <div class="border-b border-[#252530] px-5 py-3 font-mono text-xs text-slate-400">como fica o seu T3</div>
             <div class="p-5 space-y-2 text-sm">
               <div class="rounded-lg border border-[#252530] bg-[#08080a] px-4 py-3 font-semibold text-white">
-                👑 Mestre Arsenal <span class="font-normal text-slate-400">só falo com ele</span>
+                ⚔️ Mestre Arsenal <span class="font-normal text-slate-400">só falo com ele</span>
               </div>
               <div class="pt-2 font-semibold text-[#dfb15b]">Descomplica DEV Na Gringa</div>
-              <div class="pl-4 text-slate-300">👑 Regente <span class="text-slate-500">líder do projeto</span></div>
-              <div class="pl-4 text-slate-400">Aulas <span class="text-slate-500">conteúdo</span></div>
-              <div class="pl-4 text-slate-400">Alunos <span class="text-slate-500">suporte</span></div>
+              <div class="pl-4 text-slate-300">🛡️ Regente <span class="text-slate-500">líder do projeto</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Aulas <span class="text-slate-500">conteúdo</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Alunos <span class="text-slate-500">suporte</span></div>
               <div class="pt-2 font-semibold text-[#dfb15b]">Portfólio</div>
-              <div class="pl-4 text-slate-300">👑 Regente <span class="text-slate-500">líder do projeto</span></div>
-              <div class="pl-4 text-slate-400">Artigos <span class="text-slate-500">conteúdo</span></div>
-              <div class="pl-4 text-slate-400">Site <span class="text-slate-500">código</span></div>
+              <div class="pl-4 text-slate-300">🛡️ Regente <span class="text-slate-500">líder do projeto</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Artigos <span class="text-slate-500">conteúdo</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Site <span class="text-slate-500">código</span></div>
               <div class="pt-2 font-semibold text-[#dfb15b]">Simple Software</div>
-              <div class="pl-4 text-slate-300">👑 Regente <span class="text-slate-500">líder do projeto</span></div>
-              <div class="pl-4 text-slate-400">Projetos <span class="text-slate-500">entrega</span></div>
-              <div class="pl-4 text-slate-400">Clientes <span class="text-slate-500">relacionamento</span></div>
+              <div class="pl-4 text-slate-300">🛡️ Regente <span class="text-slate-500">líder do projeto</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Projetos <span class="text-slate-500">entrega</span></div>
+              <div class="pl-4 text-slate-400">🗡️ Clientes <span class="text-slate-500">relacionamento</span></div>
             </div>
           </div>
         </div>
@@ -127,7 +127,7 @@ import { FUNNEL } from './funnel.config';
 
       <section id="pecas">
         <p class="text-xs font-bold uppercase tracking-wider text-[#dfb15b] mb-3">O que tem por trás</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Os grupos e a coroa são a parte bonita.</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Os grupos e o arsenal são a parte bonita.</h2>
         <p class="mt-2 text-slate-400 max-w-2xl">
           O que faz funcionar são arquivos de texto numa pasta do seu computador. O {{ config.materialName }} cria todos.
         </p>
@@ -138,7 +138,7 @@ import { FUNNEL } from './funnel.config';
             <p class="text-slate-400">Um por projeto, com ícone e cor. Bateu o olho, achou.</p>
           </article>
           <article class="grid gap-1 px-5 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-            <h3 class="font-bold text-white">Líderes 👑</h3>
+            <h3 class="font-bold text-white">Líderes 🛡️</h3>
             <p class="text-slate-400">Um por projeto. Sem líder, quem vira gerente dos bots é você.</p>
           </article>
           <article class="grid gap-1 px-5 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
