@@ -264,6 +264,14 @@ const sitemapEntries = [
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eu.robsoncassiano.software/sobre/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eu.robsoncassiano.software/sobre/" />
+  </url>`,
+
+  `  <!-- Funil /t3/: Mestre Arsenal -->
+  <url>
+    <loc>https://eu.robsoncassiano.software/t3/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>`
 ];
 
@@ -299,7 +307,7 @@ ${sitemapEntries.join('\n\n')}
 `;
 
 await Bun.write(targetSitemap, sitemapXml);
-console.log(`✓ Gerado sitemap.xml dinâmico com ${articles.length + 7} URLs indexáveis.`);
+console.log(`✓ Gerado sitemap.xml dinâmico com ${articles.length + 8} URLs indexáveis.`);
 
 // 3. Atualizar dinamicamente os índices de artigos dos documentos para agentes de
 // IA (GEO / AI Discovery): llms.txt, llms-full.txt e os espelhos em markdown.

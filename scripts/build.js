@@ -5,6 +5,7 @@ const stages = [
   { name: 'sincronização de conteúdo', command: ['bun', 'scripts/sync-content.js'] },
   { name: 'geração de imagens OG', command: ['bun', 'scripts/generate-og-images.js'] },
   { name: 'build Angular', command: ['bunx', 'ng', 'build'] },
+  { name: 'build do funil', command: ['bunx', 'ng', 'build', 'funnel'] },
   { name: 'geração estática', command: ['bun', 'scripts/generate-static-articles.js'] },
   { name: 'validação estática', command: ['bun', 'scripts/validate-static-output.js'] },
   { name: 'validação de links internos', command: ['bun', 'scripts/check-links.js'] },

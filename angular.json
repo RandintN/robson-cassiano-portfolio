@@ -70,6 +70,53 @@
           "defaultConfiguration": "development"
         }
       }
+    },
+    "funnel": {
+      "projectType": "application",
+      "root": "projects/funnel",
+      "sourceRoot": "projects/funnel/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": {
+              "base": "dist/t3",
+              "browser": "."
+            },
+            "index": "projects/funnel/src/index.html",
+            "browser": "projects/funnel/src/main.ts",
+            "tsConfig": "projects/funnel/tsconfig.app.json",
+            "styles": ["src/assets/css/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 3001
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "funnel:build:production"
+            },
+            "development": {
+              "buildTarget": "funnel:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
     }
   },
   "cli": {

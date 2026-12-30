@@ -479,8 +479,9 @@ check('hub: markdown twin', fs.existsSync(path.join(distDir, 'artigos', 'index.m
 
 const sitemap = read(path.join(distDir, 'sitemap.xml'));
 const locs = count(sitemap, /<loc>/g);
-check(`sitemap: ${articles.length + 7} URLs`, locs === articles.length + 7, `${locs}`);
+check(`sitemap: ${articles.length + 8} URLs`, locs === articles.length + 8, `${locs}`);
 check('sitemap: hub presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/artigos/</loc>'));
+check('sitemap: funil /t3/ presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/t3/</loc>'));
 check('sitemap: privacidade presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/privacidade/</loc>'));
 check('sitemap: sobre presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/sobre/</loc>'));
 check('sitemap: depoimentos presente', sitemap.includes('<loc>https://eu.robsoncassiano.software/depoimentos/</loc>'));

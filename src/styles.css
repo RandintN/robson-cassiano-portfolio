@@ -5,6 +5,8 @@
 @source "../src/**/*.ts";
 @source "../scripts/generate-static-articles.js";
 @source "../content/**/*.md";
+@source "../projects/funnel/**/*.html";
+@source "../projects/funnel/**/*.ts";
 
 /*
  * Fonte self-hosted (Inter variável, subsets latin e latin-ext).

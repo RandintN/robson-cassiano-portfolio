@@ -32,7 +32,7 @@ const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-export const PRIVACY_UPDATED = '2026-12-23';
+export const PRIVACY_UPDATED = '2026-12-30';
 
 export function buildPrivacyPage({ stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/privacidade/';
@@ -171,8 +171,8 @@ ${JSON.stringify(jsonLd, null, 2)}
 
     <h2>2. Quais dados são coletados</h2>
     <p>
-      Apenas os dados fornecidos voluntariamente no formulário, mais informações técnicas mínimas
-      geradas no momento da inscrição:
+      Os dados fornecidos voluntariamente no formulário, os eventos técnicos do funil /t3/ e informações
+      mínimas geradas no momento da inscrição ou da compra:
     </p>
     <table>
       <thead>
@@ -185,6 +185,8 @@ ${JSON.stringify(jsonLd, null, 2)}
         <tr><td>País de origem (duas letras)</td><td>Derivado do IP pela Cloudflare no momento da requisição</td><td>Sim</td></tr>
         <tr><td>Datas de inscrição e de descadastro</td><td>Geradas automaticamente</td><td>Sim</td></tr>
         <tr><td>Estado do envio (etapa da sequência, status)</td><td>Gerado automaticamente</td><td>Sim</td></tr>
+        <tr><td>Eventos do funil /t3/ (tipo de evento, identificador anônimo do visitante e origem)</td><td>Gerado automaticamente no navegador</td><td>Não</td></tr>
+        <tr><td>E-mail, valor e identificador da transação em compras</td><td>Recebido do webhook da Hotmart</td><td>Não</td></tr>
       </tbody>
     </table>
     <p>
@@ -228,6 +230,8 @@ ${JSON.stringify(jsonLd, null, 2)}
         <tr><td><code>__cf_bm</code> e correlatos</td><td>Cookie de segurança</td><td>Distingue tráfego humano de automatizado. Definido pela Cloudflare.</td></tr>
         <tr><td>Cloudflare Turnstile</td><td>Desafio anti-robô</td><td>Protege o formulário de inscrição contra envio automatizado, processando sinais do dispositivo no momento do desafio.</td></tr>
         <tr><td><code>rc_embed_subscribed</code>, <code>rc_embed_dismissed</code></td><td>Armazenamento local</td><td>Evita exibir novamente o formulário ou o convite já respondido/dispensado.</td></tr>
+        <tr><td><code>rc_funnel_de</code>, <code>rc_funnel_vid</code></td><td>Armazenamento local</td><td>Guarda a origem da visita e um identificador anônimo do funil para atribuição de eventos.</td></tr>
+        <tr><td><code>rc_funnel_unlocked</code>, <code>rc_funnel_post</code>, <code>rc_funnel_repost</code></td><td>Armazenamento de sessão</td><td>Mantém o desbloqueio do material enquanto a aba estiver aberta.</td></tr>
         <tr><td>Cloudflare Web Analytics</td><td>Métricas agregadas</td><td>Contagem anônima de visitas e desempenho, sem cookies e sem identificação individual, conforme a documentação da Cloudflare.</td></tr>
         <tr><td>Google Fonts</td><td>Recurso externo</td><td>Carrega as fontes tipográficas do site; a requisição é feita aos servidores do Google, que registra o IP do visitante para entregar o arquivo.</td></tr>
         <tr><td>Miniaturas e vídeos do YouTube</td><td>Recurso externo</td><td>As miniaturas são carregadas do domínio do YouTube; o player incorporado só é carregado após o seu clique.</td></tr>
@@ -279,6 +283,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     </p>
     <ul>
       <li><strong>Cloudflare, Inc.</strong>: hospedagem do site, banco de dados (D1), proteção anti-robô (Turnstile), métricas agregadas e envio dos e-mails.</li>
+      <li><strong>Hotmart</strong>: processamento de pagamentos e envio do webhook de compra do treinamento. A Hotmart trata os dados de pagamento conforme a própria política de privacidade.</li>
       <li><strong>Google LLC</strong>: entrega das fontes tipográficas utilizadas na interface.</li>
     </ul>
     <p>

@@ -1,3 +1,6 @@
+# Funil /t3/ (garante barra final)
+/t3 /t3/ 301
+
 # 301 — Consolidação do cluster "Polyworking" (artigos duplicados removidos)
 # Gerado a partir de: git log --diff-filter=D --name-only -- 'content/articles/*.md'
 # Cada slug é listado com e sem trailing slash (Cloudflare Pages faz match exato).
