@@ -38,7 +38,7 @@ import { FunnelOfferComponent } from './funnel-offer.component';
       </header>
 
       <main id="conteudo" tabindex="-1" class="container mx-auto px-6 pb-20 pt-8">
-        <section class="mb-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.55fr)]">
+        <section class="mb-12 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#dfb15b]/30 bg-[#141418] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-[#dfb15b]">
               <span class="h-2 w-2 rounded-full bg-[#dfb15b]"></span>
@@ -64,16 +64,16 @@ import { FunnelOfferComponent } from './funnel-offer.component';
           </div>
 
           <div class="flex justify-center lg:justify-end">
-            <div class="relative h-64 w-64 lg:h-80 lg:w-80">
-              <div class="absolute inset-0 rotate-6 rounded-3xl bg-[#dfb15b] opacity-15 blur-sm"></div>
-              <div class="absolute inset-0 -rotate-3 rounded-3xl border border-[#dfb15b]/25 bg-[#141418] shadow-2xl"></div>
+            <div class="relative w-full max-w-2xl">
+              <div class="absolute inset-0 rotate-3 rounded-3xl bg-[#dfb15b] opacity-15 blur-sm"></div>
+              <div class="absolute inset-0 -rotate-2 rounded-3xl border border-[#dfb15b]/25 bg-[#141418] shadow-2xl"></div>
               <img
-                ngSrc="https://storage.robsoncassiano.software/Robson-Cassiano.webp"
-                width="344"
-                height="344"
+                ngSrc="https://storage.robsoncassiano.software/mestre-arsenal-t3-code.webp"
+                width="814"
+                height="767"
                 priority
-                alt="Robson Cassiano, engenheiro de software sênior e mentor internacional"
-                class="relative h-full w-full rounded-2xl border-2 border-[#dfb15b]/30 object-cover shadow-2xl"
+                alt="Conversa no T3 Code em que o Mestre Arsenal organiza cinco projetos em grupos, cada um com o seu líder, e pergunta quais trabalhos se repetem toda semana"
+                class="relative h-auto w-full rounded-2xl border-2 border-[#dfb15b]/30 shadow-2xl"
               />
             </div>
           </div>
