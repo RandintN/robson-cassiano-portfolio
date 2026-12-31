@@ -231,7 +231,6 @@ ${JSON.stringify(jsonLd, null, 2)}
         <tr><td>Cloudflare Turnstile</td><td>Desafio anti-robô</td><td>Protege o formulário de inscrição contra envio automatizado, processando sinais do dispositivo no momento do desafio.</td></tr>
         <tr><td><code>rc_embed_subscribed</code>, <code>rc_embed_dismissed</code></td><td>Armazenamento local</td><td>Evita exibir novamente o formulário ou o convite já respondido/dispensado.</td></tr>
         <tr><td><code>rc_funnel_de</code>, <code>rc_funnel_vid</code></td><td>Armazenamento local</td><td>Guarda a origem da visita e um identificador anônimo do funil para atribuição de eventos.</td></tr>
-        <tr><td><code>rc_funnel_unlocked</code>, <code>rc_funnel_post</code>, <code>rc_funnel_repost</code></td><td>Armazenamento de sessão</td><td>Mantém o desbloqueio do material enquanto a aba estiver aberta.</td></tr>
         <tr><td>Cloudflare Web Analytics</td><td>Métricas agregadas</td><td>Contagem anônima de visitas e desempenho, sem cookies e sem identificação individual, conforme a documentação da Cloudflare.</td></tr>
         <tr><td>Google Fonts</td><td>Recurso externo</td><td>Carrega as fontes tipográficas do site; a requisição é feita aos servidores do Google, que registra o IP do visitante para entregar o arquivo.</td></tr>
         <tr><td>Miniaturas e vídeos do YouTube</td><td>Recurso externo</td><td>As miniaturas são carregadas do domínio do YouTube; o player incorporado só é carregado após o seu clique.</td></tr>

@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FUNNEL } from './funnel.config';
+import { FunnelService } from './funnel.service';
 
 @Component({
   selector: 'app-funnel-material',
   template: `
     <div class="space-y-16">
       <section id="instalar" class="rounded-2xl border border-[#252530] bg-[#0e0e12] p-6 sm:p-8">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#dfb15b] mb-3">Material liberado</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#dfb15b] mb-3">Download gratuito</p>
         <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Instale o {{ config.materialName }}</h2>
         <p class="text-slate-300 leading-relaxed max-w-3xl">
           O {{ config.materialName }} organiza o seu T3 Code como um time: um líder geral, um líder por projeto e os
@@ -35,6 +36,7 @@ import { FUNNEL } from './funnel.config';
               </p>
               <a
                 [href]="config.materialUrl"
+                (click)="onDownload()"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#dfb15b] to-[#c99839] px-5 py-3 font-extrabold text-[#08080a] transition-all hover:from-[#f6e0a4] hover:to-[#dfb15b]"
@@ -246,7 +248,7 @@ import { FUNNEL } from './funnel.config';
       <section class="rounded-2xl border border-[#dfb15b]/25 bg-[#141418] p-6 sm:p-8">
         <h2 class="text-2xl font-bold text-white">Montou o seu?</h2>
         <p class="mt-2 text-slate-400 max-w-2xl">
-          Posta o print e me marca no X. E se você curte esse tipo de conteúdo, me segue por lá.
+          Posta o print e me marca no X. Se achou útil, repostar o post fixado no meu perfil ajuda outras pessoas a encontrar, mas é opcional.
         </p>
         <a
           [href]="config.xProfileUrl"
@@ -263,8 +265,13 @@ import { FUNNEL } from './funnel.config';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FunnelMaterialComponent {
+  private readonly funnel = inject(FunnelService);
   readonly config = FUNNEL;
   readonly copied = signal<string | null>(null);
+
+  onDownload(): void {
+    this.funnel.track('download');
+  }
 
   async copy(text: string, id: string): Promise<void> {
     try {

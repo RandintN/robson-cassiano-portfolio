@@ -7,6 +7,7 @@ const ALLOWED_EVENTS = new Set([
   'gate_post_valid',
   'repost_click',
   'unlock',
+  'download',
   'offer_view',
   'lead',
   'checkout_click',

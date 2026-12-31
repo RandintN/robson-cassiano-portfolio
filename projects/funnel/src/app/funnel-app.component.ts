@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { FUNNEL } from './funnel.config';
 import { FunnelService } from './funnel.service';
-import { FunnelGateComponent } from './funnel-gate.component';
 import { FunnelMaterialComponent } from './funnel-material.component';
 import { FunnelOfferComponent } from './funnel-offer.component';
 
 @Component({
   selector: 'app-funnel-root',
-  imports: [NgOptimizedImage, FunnelGateComponent, FunnelMaterialComponent, FunnelOfferComponent],
+  imports: [NgOptimizedImage, FunnelMaterialComponent, FunnelOfferComponent],
   template: `
     <div class="min-h-screen bg-[#08080a] text-[#f4f4f6] relative overflow-hidden">
       <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
@@ -45,22 +44,20 @@ import { FunnelOfferComponent } from './funnel-offer.component';
               T3 Code · {{ config.materialName }}
             </div>
 
-            @if (!unlocked()) {
-              <h1 id="titulo" tabindex="-1" class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Seu T3 Code organizado como um <span class="text-[#dfb15b]">time</span>.
-              </h1>
-              <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-                O {{ config.materialName }} monta a estrutura: um líder geral, um líder por projeto e os agentes de cada
-                frente. Você fala com o líder geral e ele delega.
-              </p>
-            } @else {
-              <h1 id="titulo" tabindex="-1" class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Pronto, <span class="text-[#dfb15b]">liberado</span>.
-              </h1>
-              <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-                Baixe o {{ config.materialName }} e siga os 3 passos para colocar o seu T3 Code no ritmo.
-              </p>
-            }
+            <h1 id="titulo" tabindex="-1" class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+              Seu T3 Code organizado como um <span class="text-[#dfb15b]">time</span>.
+            </h1>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+              O {{ config.materialName }} monta a estrutura: um líder geral, um líder por projeto e os agentes de cada
+              frente. Você fala com o líder geral e ele delega.
+            </p>
+            <a
+              href="/t3/#instalar"
+              class="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#dfb15b] to-[#c99839] px-5 py-3 font-extrabold text-[#08080a] transition-all hover:from-[#f6e0a4] hover:to-[#dfb15b]"
+            >
+              Baixar e instalar
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
           <div class="flex justify-center lg:justify-end">
@@ -79,18 +76,10 @@ import { FunnelOfferComponent } from './funnel-offer.component';
           </div>
         </section>
 
-        @if (!unlocked()) {
-          <div class="mx-auto max-w-3xl">
-            <app-funnel-gate (unlocked)="onUnlocked()" />
-          </div>
-        }
-
-        @if (unlocked()) {
-          <app-funnel-material />
-          <div class="mt-16">
-            <app-funnel-offer />
-          </div>
-        }
+        <app-funnel-material />
+        <div class="mt-16">
+          <app-funnel-offer />
+        </div>
       </main>
 
       <footer class="border-t border-[#252530] bg-[#08080a] py-8">
@@ -114,20 +103,7 @@ export class FunnelAppComponent implements OnInit {
   readonly config = FUNNEL;
   readonly year = new Date().getFullYear();
 
-  readonly unlocked = signal(false);
-
   ngOnInit(): void {
-    if (this.funnel.isUnlocked()) {
-      this.unlocked.set(true);
-    }
     this.funnel.track('page_view');
-  }
-
-  onUnlocked(): void {
-    this.unlocked.set(true);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => document.getElementById('titulo')?.focus({ preventScroll: true }), 0);
-    }
   }
 }

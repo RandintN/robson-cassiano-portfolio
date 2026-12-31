@@ -3,18 +3,13 @@ import { FUNNEL } from './funnel.config';
 
 type FunnelEvent =
   | 'page_view'
-  | 'gate_post_valid'
-  | 'repost_click'
-  | 'unlock'
+  | 'download'
   | 'offer_view'
   | 'lead'
   | 'checkout_click'
   | 'purchase';
 
 const KEYS = {
-  unlocked: 'rc_funnel_unlocked',
-  post: 'rc_funnel_post',
-  repost: 'rc_funnel_repost',
   source: 'rc_funnel_de',
   visitor: 'rc_funnel_vid',
 } as const;
@@ -23,46 +18,6 @@ const KEYS = {
 export class FunnelService {
   private get hasWindow(): boolean {
     return typeof window !== 'undefined';
-  }
-
-  isUnlocked(): boolean {
-    return this.sessionGet(KEYS.unlocked) === '1';
-  }
-
-  unlock(postId: string): void {
-    this.sessionSet(KEYS.unlocked, '1');
-    this.sessionSet(KEYS.post, postId);
-  }
-
-  savedPostId(): string | null {
-    return this.sessionGet(KEYS.post);
-  }
-
-  isReposted(postId: string): boolean {
-    return this.sessionGet(KEYS.repost) === postId;
-  }
-
-  markReposted(postId: string): void {
-    this.sessionSet(KEYS.repost, postId);
-  }
-
-  resetGate(): void {
-    this.sessionRemove(KEYS.unlocked);
-    this.sessionRemove(KEYS.post);
-    this.sessionRemove(KEYS.repost);
-  }
-
-  extractPostId(raw: string): string | null {
-    const value = String(raw ?? '').trim();
-    if (!value) return null;
-    const match = value.match(
-      /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/RobsonDev\/status\/(\d{10,20})(?:[/?#].*)?$/i
-    );
-    return match?.[1] ?? null;
-  }
-
-  repostIntentUrl(postId: string): string {
-    return `https://x.com/intent/retweet?tweet_id=${encodeURIComponent(postId)}`;
   }
 
   track(event: FunnelEvent, meta?: Record<string, unknown>): void {
@@ -130,30 +85,6 @@ export class FunnelService {
       this.localSet(KEYS.visitor, v);
     }
     return { v: v ?? '', de };
-  }
-
-  private sessionGet(key: string): string | null {
-    try {
-      return this.hasWindow ? window.sessionStorage.getItem(key) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private sessionSet(key: string, value: string): void {
-    try {
-      if (this.hasWindow) window.sessionStorage.setItem(key, value);
-    } catch {
-      // Storage can be disabled.
-    }
-  }
-
-  private sessionRemove(key: string): void {
-    try {
-      if (this.hasWindow) window.sessionStorage.removeItem(key);
-    } catch {
-      // Storage can be disabled.
-    }
   }
 
   private localGet(key: string): string | null {

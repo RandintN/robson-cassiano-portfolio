@@ -2,7 +2,7 @@ export const FUNNEL = {
   path: '/t3/',
   title: 'Mestre Arsenal: organize seu T3 Code como um time',
   description:
-    'Baixe o Mestre Arsenal, o pacote que organiza seu T3 Code com um líder geral, um líder por projeto e agentes especializados. Libere após repostar no X.',
+    'Baixe o Mestre Arsenal, o pacote que organiza seu T3 Code com um líder geral, um líder por projeto e agentes especializados. Download gratuito.',
   canonical: 'https://eu.robsoncassiano.software/t3/',
   photo: 'https://storage.robsoncassiano.software/Robson-Cassiano.webp',
   logo: '/assets/icons/logo-header.webp',
