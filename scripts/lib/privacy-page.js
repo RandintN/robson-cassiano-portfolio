@@ -6,13 +6,13 @@
  * (LGPD art. 9º requires informing the data subject how their data is handled).
  *
  * The content is derived strictly from what the code actually does:
- *   - subscribers table (migrations/): email, name, status, source, ip_country,
+ *   - subscribers table (migrations/): email, name, phone, status, source, ip_country,
  *     sequence state, created_at/unsubscribed_at.
  *   - capture-worker: raw IP is used only for rate limiting and is NOT stored;
  *     only the two-letter country (cf-ipcountry) is persisted.
  *   - unsubscribe sets status='unsubscribed' (it does not delete the row).
  *   - front-end processors: Cloudflare (Pages, D1, Turnstile, Web Analytics),
- *     Google Fonts, YouTube thumbnails.
+ *     PostHog (scripts/lib/posthog-snippet.js and consent-client.js), Google Fonts, YouTube thumbnails.
  * Nothing about the controller's registry data is invented: identity is given as
  * the entity already declared in the site's structured data plus a real contact.
  */
@@ -32,7 +32,7 @@ const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-export const PRIVACY_UPDATED = '2026-12-30';
+export const PRIVACY_UPDATED = '2027-01-01';
 
 export function buildPrivacyPage({ stylesHref }) {
   const canonicalUrl = 'https://eu.robsoncassiano.software/privacidade/';
@@ -181,19 +181,25 @@ ${JSON.stringify(jsonLd, null, 2)}
       <tbody>
         <tr><td>Endereço de e-mail</td><td>Informado por você no formulário</td><td>Sim</td></tr>
         <tr><td>Primeiro nome</td><td>Informado por você no formulário</td><td>Não</td></tr>
+        <tr><td>WhatsApp ou telefone</td><td>Informado por você no formulário</td><td>Não</td></tr>
         <tr><td>Página de origem da inscrição</td><td>Coletado automaticamente (ex.: <code>article_cta</code>)</td><td>Sim</td></tr>
         <tr><td>País de origem (duas letras)</td><td>Derivado do IP pela Cloudflare no momento da requisição</td><td>Sim</td></tr>
         <tr><td>Datas de inscrição e de descadastro</td><td>Geradas automaticamente</td><td>Sim</td></tr>
         <tr><td>Estado do envio (etapa da sequência, status)</td><td>Gerado automaticamente</td><td>Sim</td></tr>
         <tr><td>Eventos do funil /t3/ (tipo de evento, identificador anônimo do visitante e origem)</td><td>Gerado automaticamente no navegador</td><td>Não</td></tr>
+        <tr><td>Dados de navegação (páginas visitadas, cliques, origem da visita, tipo de dispositivo e navegador, localização aproximada e identificador aleatório do navegador)</td><td>Gerado automaticamente no navegador e enviado ao PostHog</td><td>Não</td></tr>
+        <tr><td>Gravação da navegação neste site (movimentos, cliques, rolagem e páginas exibidas, sem o que você digita)</td><td>Gerada no navegador, só se você aceitar a medição detalhada</td><td>Não</td></tr>
+        <tr><td>Ligação entre a navegação e o seu e-mail</td><td>Feita na inscrição, só se você aceitar a medição detalhada</td><td>Não</td></tr>
         <tr><td>E-mail, valor e identificador da transação em compras</td><td>Recebido do webhook da Hotmart</td><td>Não</td></tr>
       </tbody>
     </table>
     <p>
-      <strong>Não armazenamos o seu endereço IP.</strong> O IP é usado exclusivamente, em memória,
-      para limitar a taxa de requisições e bloquear abusos, e é descartado em seguida. Também não
-      coletamos dados sensíveis (art. 5º, II da LGPD), não fazemos perfilamento comportamental e não
-      usamos os seus dados para treinar modelos de inteligência artificial.
+      <strong>Não armazenamos o seu endereço IP em nosso banco de dados.</strong> O IP é usado exclusivamente, em memória,
+      para limitar a taxa de requisições e bloquear abusos, e é descartado em seguida. O PostHog,
+      descrito no item 5, recebe o IP na conexão e o usa para estimar a localização. Também não
+      coletamos dados sensíveis (art. 5º, II da LGPD) e não usamos os seus dados para treinar modelos
+      de inteligência artificial. Só analisamos o comportamento de uma pessoa identificada se ela
+      aceitar a medição detalhada, e não tomamos decisões automatizadas com base nisso.
     </p>
 
     <h2>3. Para que usamos os dados e com qual base legal</h2>
@@ -201,9 +207,30 @@ ${JSON.stringify(jsonLd, null, 2)}
       <li><strong>Enviar o material solicitado</strong> (e-book e acesso aos conteúdos) e a sequência de e-mails educativos de 7 dias.</li>
       <li><strong>Comunicar novos ensaios e materiais</strong> publicados no site, quando você optar por receber.</li>
       <li><strong>Garantir a segurança e a integridade do serviço</strong> (prevenção de fraude, abuso e envio automatizado).</li>
+      <li><strong>Medir o uso do site</strong> (visitas, cliques, downloads e origem do acesso) para melhorar o conteúdo.</li>
+      <li><strong>Entender o caminho até a inscrição ou a compra</strong>, se você aceitar a medição detalhada: reconhecer a mesma pessoa entre os sites de Robson Cassiano, ver onde a navegação trava e saber quais conteúdos interessam a cada inscrito.</li>
     </ul>
     <p>
-      A base legal é o <strong>seu consentimento</strong> (art. 7º, I da LGPD), manifestado no ato da
+      Para a <strong>medição detalhada</strong> (cookie entre sites, gravação da navegação e ligação com
+      o e-mail), a base legal é o <strong>seu consentimento</strong>, dado no botão "Aceitar" do aviso.
+      Recusar não muda nada no funcionamento do site, e você pode mudar de ideia quando quiser:
+    </p>
+    <p>
+      <button type="button" data-consent-open style="min-height: 2.75rem; padding: 0 1.125rem; border: 1px solid #dfb15b; border-radius: 0.625rem; background: #0e0e12; color: #f6e0a4; font-weight: 700; cursor: pointer;">Rever minha escolha de medição</button>
+    </p>
+    <p>
+      Ao retirar o aceite, a gravação para, o cookie do PostHog é apagado e um novo identificador é
+      criado. Os outros sites de Robson Cassiano, como o
+      do treinamento, têm medição, cookies e política próprios. Para
+      eliminar também o que já foi registrado, escreva para o canal indicado no item 1.
+    </p>
+    <p>
+      Para a <strong>medição básica</strong>, a base legal é o <strong>legítimo interesse</strong> (art. 7º, IX da LGPD).
+      Você pode se opor ativando a opção "Não rastrear" (Do Not Track) do navegador, que o site
+      respeita, ou escrevendo para o canal indicado no item 1.
+    </p>
+    <p>
+      Para a inscrição, a base legal é o <strong>seu consentimento</strong> (art. 7º, I da LGPD), manifestado no ato da
       inscrição. Você pode revogá-lo a qualquer momento, sem qualquer prejuízo, pelo link de
       descadastro presente em todos os e-mails ou por solicitação ao canal indicado no item 1.
     </p>
@@ -214,13 +241,15 @@ ${JSON.stringify(jsonLd, null, 2)}
       infraestrutura da Cloudflare, Inc. Como a Cloudflare opera uma rede global distribuída, os
       dados podem ser processados em servidores fora do Brasil, o que caracteriza transferência
       internacional de dados (arts. 33 a 36 da LGPD). A Cloudflare mantém cláusulas contratuais e
-      compromissos de proteção de dados para seus serviços.
+      compromissos de proteção de dados para seus serviços. Os dados de navegação são processados
+      pelo PostHog em servidores nos Estados Unidos.
     </p>
 
     <h2>5. Cookies e armazenamento local</h2>
     <p>
-      Este site <strong>não usa cookies de publicidade, de rastreamento ou de redes sociais</strong>.
-      O que existe é o mínimo necessário para o funcionamento e a segurança:
+      Este site <strong>não cria cookies de publicidade nem de redes sociais</strong>. O cookie de medição
+      só é criado <strong>se você aceitar</strong>. O que existe serve ao funcionamento, à segurança e à
+      medição de uso do site:
     </p>
     <table>
       <thead>
@@ -232,6 +261,11 @@ ${JSON.stringify(jsonLd, null, 2)}
         <tr><td><code>rc_embed_subscribed</code>, <code>rc_embed_dismissed</code></td><td>Armazenamento local</td><td>Evita exibir novamente o formulário ou o convite já respondido/dispensado.</td></tr>
         <tr><td><code>rc_funnel_de</code>, <code>rc_funnel_vid</code></td><td>Armazenamento local</td><td>Guarda a origem da visita e um identificador anônimo do funil para atribuição de eventos.</td></tr>
         <tr><td>Cloudflare Web Analytics</td><td>Métricas agregadas</td><td>Contagem anônima de visitas e desempenho, sem cookies e sem identificação individual, conforme a documentação da Cloudflare.</td></tr>
+        <tr><td>PostHog (chaves iniciadas por <code>ph_</code>)</td><td>Armazenamento local</td><td>Medição básica, sem aceite: visitas, cliques e downloads com um identificador aleatório, sem cookies, sem gravação e sem o seu e-mail.</td></tr>
+        <tr><td>PostHog (cookie iniciado por <code>ph_</code>)</td><td>Cookie, só com o seu aceite</td><td>Reconhece o mesmo navegador nos endereços terminados em robsoncassiano.software, como o do treinamento. Dura até 1 ano ou até você retirar o aceite.</td></tr>
+        <tr><td><code>rc_consent</code></td><td>Cookie necessário, 1 ano</td><td>Guarda a sua resposta ao aviso de medição.</td></tr>
+        <tr><td>Google Tag Manager (<code>_gcl_ls</code>)</td><td>Recurso externo e armazenamento local</td><td>Carregado sem nenhuma etiqueta de medição ou de anúncio ativa neste site. O Google recebe o IP do visitante para entregar o arquivo.</td></tr>
+        <tr><td><code>cf_zaraz_client</code></td><td>Cookie técnico</td><td>Usado pelo gerenciador de etiquetas da Cloudflare. Neste site, ele não envia dados para Google Analytics, Meta ou Clarity.</td></tr>
         <tr><td>Google Fonts</td><td>Recurso externo</td><td>Carrega as fontes tipográficas do site; a requisição é feita aos servidores do Google, que registra o IP do visitante para entregar o arquivo.</td></tr>
         <tr><td>Miniaturas e vídeos do YouTube</td><td>Recurso externo</td><td>As miniaturas são carregadas do domínio do YouTube; o player incorporado só é carregado após o seu clique.</td></tr>
       </tbody>
@@ -282,8 +316,9 @@ ${JSON.stringify(jsonLd, null, 2)}
     </p>
     <ul>
       <li><strong>Cloudflare, Inc.</strong>: hospedagem do site, banco de dados (D1), proteção anti-robô (Turnstile), métricas agregadas e envio dos e-mails.</li>
+      <li><strong>PostHog, Inc.</strong>: medição de uso do site e, com o seu aceite, gravação da navegação e ligação com o seu e-mail.</li>
       <li><strong>Hotmart</strong>: processamento de pagamentos e envio do webhook de compra do treinamento. A Hotmart trata os dados de pagamento conforme a própria política de privacidade.</li>
-      <li><strong>Google LLC</strong>: entrega das fontes tipográficas utilizadas na interface.</li>
+      <li><strong>Google LLC</strong>: entrega das fontes tipográficas e do Google Tag Manager.</li>
     </ul>
     <p>
       Dados também podem ser divulgados se houver obrigação legal ou ordem de autoridade competente.

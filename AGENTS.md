@@ -29,6 +29,11 @@ This project is a high-performance **Portfolio + Sovereign Headless CMS + Email 
 - **Regra dos proxies:** repassar a política CORS do worker. O `_middleware` não reescreve respostas de `/api/*`, então fixar `Access-Control-Allow-Origin` no proxy apaga a origem restrita do worker.
 - **Database:** Cloudflare D1 SQL database versionado em `migrations/`, acessada pelos workers.
 
+### Medição (PostHog)
+- `scripts/inject-posthog.js` inclui o PostHog e o aviso de medição em todo HTML de `dist/`. Só inicia em `eu.robsoncassiano.software`.
+- Sem aceite: sem cookies de medição, sem gravação, sem e-mail. Com aceite (`rc_consent=all`): cookie entre sites, gravação e ligação com o e-mail. Mudou o que é coletado? Atualize junto o aviso (`scripts/lib/consent-client.js`) e `/privacidade/` (`scripts/lib/privacy-page.js`).
+- Meta, Google Analytics e Clarity estão bloqueados neste domínio no Zaraz (gatilho "Portfólio - só PostHog").
+
 ### 4. Agentic Web Standards (`llms.txt`, `llms-full.txt`, `index.md`)
 - **AI Discovery:** Full semantic documentation optimized for LLMs, AI agents, and Answer Engines (ChatGPT Search, Claude, Perplexity, Gemini).
 - **Edge Headers:** `_headers` serves `index.md`, `llms.txt`, and `llms-full.txt` with `Content-Type: text/markdown` and `Access-Control-Allow-Origin: *`.

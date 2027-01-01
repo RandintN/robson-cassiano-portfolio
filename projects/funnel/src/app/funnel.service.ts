@@ -9,6 +9,10 @@ type FunnelEvent =
   | 'checkout_click'
   | 'purchase';
 
+type PosthogWindow = Window & {
+  posthog?: { capture(event: string, properties?: Record<string, unknown>): void };
+};
+
 const KEYS = {
   source: 'rc_funnel_de',
   visitor: 'rc_funnel_vid',
@@ -22,6 +26,14 @@ export class FunnelService {
 
   track(event: FunnelEvent, meta?: Record<string, unknown>): void {
     if (!this.hasWindow) return;
+    // O PostHog já registra a visita sozinho ($pageview).
+    if (event !== 'page_view') {
+      try {
+        (window as PosthogWindow).posthog?.capture(`funnel_${event}`, { funnel: 't3' });
+      } catch {
+        // Tracking never blocks the funnel.
+      }
+    }
     const { v, de } = this.attribution();
     const payload = JSON.stringify({ e: event, v, de, meta: meta ?? {} });
     try {

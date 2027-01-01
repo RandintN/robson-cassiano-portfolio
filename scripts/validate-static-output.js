@@ -497,7 +497,7 @@ const privacy = read(path.join(distDir, 'privacidade', 'index.html'));
 check('privacidade: canonical', privacy.includes('rel="canonical" href="https://eu.robsoncassiano.software/privacidade/"'));
 check('privacidade: indexável', /name="robots" content="index, follow/.test(privacy));
 check('privacidade: um único <h1>', count(privacy, /<h1[\s>]/g) === 1);
-for (const disclosure of ['LGPD', 'consentimento', 'Cloudflare', 'contato@robsoncassiano.software', 'Turnstile', 'descadastr']) {
+for (const disclosure of ['PostHog', 'WhatsApp', 'data-consent-open', 'rc_consent', 'LGPD', 'consentimento', 'Cloudflare', 'contato@robsoncassiano.software', 'Turnstile', 'descadastr']) {
   check(`privacidade: divulga "${disclosure}"`, privacy.toLowerCase().includes(disclosure.toLowerCase()));
 }
 check('privacidade: sem AggregateRating/Review', !/aggregateRating|"@type":\s*"Review"/i.test(privacy));
@@ -669,6 +669,12 @@ function collectHtml(dir) {
 
 const generatedHtml = collectHtml(distDir);
 check('nenhum hreflang pt duplicado', !generatedHtml.some((file) => /hreflang="pt"/.test(fs.readFileSync(file, 'utf8'))));
+const withoutPosthog = generatedHtml.filter((file) => count(fs.readFileSync(file, 'utf8'), /id="posthog-snippet"/g) !== 1);
+check(
+  'PostHog presente uma vez em cada página',
+  withoutPosthog.length === 0,
+  withoutPosthog.map((f) => path.relative(distDir, f)).join(', ')
+);
 const offenders = generatedHtml.filter((file) => FORBIDDEN_SCHEMA.test(fs.readFileSync(file, 'utf8')));
 check(
   'nenhum markup de review/avaliação própria em páginas geradas',

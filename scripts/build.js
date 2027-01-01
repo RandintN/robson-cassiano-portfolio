@@ -7,6 +7,7 @@ const stages = [
   { name: 'build Angular', command: ['bunx', 'ng', 'build'] },
   { name: 'build do funil', command: ['bunx', 'ng', 'build', 'funnel'] },
   { name: 'geração estática', command: ['bun', 'scripts/generate-static-articles.js'] },
+  { name: 'PostHog', command: ['bun', 'scripts/inject-posthog.js'] },
   { name: 'validação estática', command: ['bun', 'scripts/validate-static-output.js'] },
   { name: 'validação de links internos', command: ['bun', 'scripts/check-links.js'] },
   { name: 'orçamento de assets', command: ['bun', 'scripts/check-assets-budget.js'] },
